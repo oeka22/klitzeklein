@@ -10,6 +10,7 @@ Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.j
 - **Antippen:** benutzen (Herd, Kühlschrank, Lampen, Schaukel …)
 - **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
 - **In eine Figur schlüpfen:** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
+- **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“
 - **Rucksack:** nimmt Figuren und kleine Sachen an andere Orte mit, keine Möbel
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
@@ -54,6 +55,7 @@ Ein neuer Gegenstand ist ein neuer `def`-Eintrag. Seine Eigenschaften (`food`, `
 - [x] Kochen, Füttern, Licht, Verkleiden
 - [x] Figuren-Editor, vier Orte, Speichern
 - [x] Rückgängig
+- [x] Anime-Figuren mit Mimik
 - [x] Aus der Sicht einer Figur spielen
 - [ ] Test und Feinschliff auf echter Quest 3S
 - [ ] Multiplayer: Server, Raumcode, Avatare
