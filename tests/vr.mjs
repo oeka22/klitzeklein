@@ -1,0 +1,49 @@
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(360,280,true);
+const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);
+await p.waitForSelector('#vr:not([hidden])');await E(()=>{dev.position.set(.2,1.5,.3);dev.controllers.right.position.set(.4,1.2,0);dev.controllers.left.position.set(0,1.1,0);
+ window.V3=KK.T.Vector3;window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];
+ // Weltpunkt -> lokaler Raum der Brille
+ window.toL=v=>KK.rig.worldToLocal(v.clone());window.put=(v,s='right')=>{const l=toL(v);dev.controllers[s].position.set(l.x,l.y,l.z)};
+ window.aimAt=(v,s='right')=>{const l=toL(v),c=dev.controllers[s];const h=KK.hands.find(h=>h.src?.handedness===s);const from=new V3(c.position.x,c.position.y,c.position.z);const m=new KK.T.Matrix4().lookAt(from,l,new V3(0,1,0));const q=new KK.T.Quaternion().setFromRotationMatrix(m);c.quaternion.set(q.x,q.y,q.z,q.w)}});
+await p.click('#vr');await W(4000);
+const pruefung={
+ 'Session':x=>x[0]&&x[1]===10&&x[3],
+ 'nah gegriffen':x=>x[0]==="apfel",
+ 'gefuettert':x=>x===1,
+ 'Kuehlschrank per Strahl':x=>x===true,
+ 'Tafel':x=>x===1,
+ 'lebensgross':x=>x[0]==="life"&&x[1]===1,
+ 'teleport':x=>Math.abs(x[0]+1.2)<.1,
+ 'zurueck':x=>x===1,
+ 'klein':x=>x[0]==="doll"&&x[1]===10,
+ 'Hand':x=>x[0],
+ 'Pinch haelt':x=>x[0]==="teddy",
+ 'Ende':x=>!x[0]&&x[1]===1&&x[2]===0,
+};
+const T=(n,x)=>pruefe(n,!!pruefung[n](x),x);
+T('Session',await E(()=>[KK.R.xr.isPresenting,KK.rig.scale.x,KK.rig.position.toArray(),KK.panel.visible,KK.hands.map(h=>h.src?.handedness),KK.R.info.render.calls]));
+
+const trig=(v,s='right')=>E(([v,s])=>dev.controllers[s].updateButtonValue('trigger',v),[v,s]);
+await E(()=>put(KK.wp(KK.V[F('apfel',1).id])));await W(700);await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),D=toL(KK.wp(KK.V[F('apfel',1).id])).sub(toL(h.tip())),l=dev.controllers.right.position;window.OFF=D;l.set(l.x+D.x,l.y+D.y,l.z+D.z)});await W(900);await trig(1);await W(1200);
+T('nah gegriffen',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));
+await E(()=>put(KK.mouth(F('figur'))));await W(900);await trig(0);await W(900);
+T('gefuettert',await E(()=>Object.values(KK.W.items).filter(i=>i.type==='apfel'&&i.place==='home').length));
+// Strahl: Kuehlschrank kurz antippen
+await E(()=>{dev.controllers.right.position.set(.35,1.25,.1);aimAt(KK.wp(KK.V[F('kuehlschrank').id]).add(new V3(0,1,.4)))});await W(900);
+await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(1200);
+T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
+// Tafel: "Reingehen"
+const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
+T('Tafel',await press('Reingehen'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
+T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
+await E(()=>aimAt(new V3(-1.2,.1,1.2)));await W(800);await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(2500);
+T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));
+// Welt ziehen im Puppenhausmodus + Handtracking
+T('zurueck',await press('Zum Puppenhaus'));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
+T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
+await E(()=>{dev.primaryInputMode='hand'});await W(1500);await E(()=>{const l=toL(KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0)));dev.hands.right.position.set(l.x,l.y,l.z)});await W(1200);
+const d=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.tip(),g=KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0));const l=dev.hands.right.position,D=toL(g).sub(toL(t));dev.hands.right.position.set(l.x+D.x,l.y+D.y,l.z+D.z);return[!!h.src.hand,t.toArray()]});T('Hand',d);await W(900);
+await E(()=>dev.hands.right.updatePinchValue(1));await W(1300);T('Pinch haelt',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));await E(()=>dev.hands.right.updatePinchValue(0));await W(800);
+await E(()=>KK.R.xr.getSession().end());await W(1500);T('Ende',await E(()=>[KK.R.xr.isPresenting,KK.rig.scale.x,KK.held.size]));
+await ende(b);

@@ -1,0 +1,56 @@
+# Klitzeklein
+
+Ein digitales 3D-Puppenhaus zum freien Spielen, ohne Punkte und ohne Verlieren. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
+
+Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.js 0.170.0 wird von jsDelivr geladen.
+
+## Spielen
+
+- **Ziehen:** Figuren, Möbel und Dinge bewegen
+- **Antippen:** benutzen (Herd, Kühlschrank, Lampen, Schaukel …)
+- **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
+- **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
+- **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
+
+## Lokal starten
+
+```sh
+npm install
+npm start
+```
+
+Danach `http://localhost:8080` öffnen. In der Brille braucht WebXR eine HTTPS-Adresse, zum Beispiel GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+
+## Tests
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER). Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+
+## Aufbau von `index.html`
+
+| Abschnitt | Inhalt |
+| --- | --- |
+| 1 | Weltzustand als JSON, `dispatch(op)`, Transport `net` |
+| 2 | Baukasten für die 3D-Formen |
+| 3 | Gegenstände und Figuren (`def(...)`) |
+| 4 | Orte und Startausstattung (`P`) |
+| 5–6 | Szene, Effekte, Ton |
+| 7 | Spielregeln: greifen, ablegen, benutzen, kochen |
+| 8–10 | Bildschirmsteuerung, Menü, WebXR |
+| 11 | Hauptschleife |
+
+Ein neuer Gegenstand ist ein neuer `def`-Eintrag. Seine Eigenschaften (`food`, `cook`, `seats`, `wear`, `toggle`, `lamp` …) bestimmen das Verhalten.
+
+## Stand
+
+- [x] Prototyp mit greifbaren Figuren und Dingen
+- [x] Kochen, Füttern, Licht, Verkleiden
+- [x] Figuren-Editor, vier Orte, Speichern
+- [ ] Test und Feinschliff auf echter Quest 3S
+- [ ] Multiplayer: Server, Raumcode, Avatare
+
+Für Multiplayer laufen alle Weltänderungen schon als Nachrichten durch `dispatch(op)`. Ein Server-Transport ersetzt `net.send` und `net.live` und gibt ankommende Nachrichten an `receive(op)`.
