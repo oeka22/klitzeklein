@@ -23,6 +23,8 @@ body.night h1{color:#fff}
 #top div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .go{background:var(--coral);color:#fff;box-shadow:0 4px 0 #b43423}
 #vr{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #c9921a}
+#undo{width:48px;padding:0;display:grid;place-items:center;box-shadow:0 4px 0 #4a1f4533}
+#undo:disabled{opacity:.45;cursor:default}
 #low{bottom:0;flex-direction:column;align-items:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #rooms{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
 #rooms button{flex:none;background:#fffaf0d9;border-radius:99px}
@@ -49,7 +51,7 @@ body.night h1{color:#fff}
 <canvas id="c" aria-label="3D-Puppenhaus"></canvas>
 <div class="hud" id="top">
   <h1>Klitzeklein<small id="where">Zuhause</small></h1>
-  <div><button id="vr" hidden>In die Brille</button><button id="mode" class="go">Reingehen</button></div>
+  <div><button id="vr" hidden>In die Brille</button><button id="undo" aria-label="Rückgängig" title="Rückgängig (Strg+Z)" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 9l5 5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="mode" class="go">Reingehen</button></div>
 </div>
 <div id="toast" role="status">Die Spielwelt wird aufgebaut …</div>
 <div class="hud" id="low">
@@ -95,7 +97,30 @@ const rootOf=it=>{while(it.parent&&W.items[it.parent])it=W.items[it.parent];retu
    host      – nur ein Client rechnet Zeitabläufe wie das Kochen
    Ankommende Änderungen: receive(op). Beim Beitreten: loadWorld(json). */
 const net={host:true,send(op){},live(msg){}};
-function dispatch(op){op.by=me;receive(op);net.send(op)}
+function dispatch(op,join){op.by=me;if(!undoing)record(op,join);receive(op);net.send(op)}
+
+/* Rückgängig: zu jeder eigenen Änderung wird die Gegenänderung gemerkt. Was in einem Rutsch passiert, gehört zusammen.
+   join: spätere Folge (Rutschen, Garwerden) gehört zur Aktion, die das Ding dorthin gebracht hat.
+   Zurückgenommen wird über normale Ops, so sehen es später auch Mitspieler; fremde Aktionen bleiben unberührt. */
+const hist=[];let undoing=false,grpNow=null;
+const tree4=id=>[W.items[id],...kids(id).flatMap(k=>tree4(k.id))];
+function inverse(op){const it=W.items[op.id];switch(op.t){
+  case'add':return[{t:'del',id:op.item.id}];
+  case'del':return it?tree4(op.id).map(i=>({t:'add',item:structuredClone(i)})):[];
+  case'put':return it?[{t:'put',id:op.id,place:it.place,parent:it.parent,slot:it.slot,p:[...it.p],r:it.r}]:[];
+  case'set':return it?[{t:'set',id:op.id,k:op.k,v:it.s?.[op.k]??null}]:[];
+  case'look':return it?[{t:'look',id:op.id,look:{...it.look},name:it.name}]:[];
+  case'world':return[{t:'world',k:op.k,v:W[op.k]}]}return[]}
+function record(op,join){const inv=inverse(op);if(!inv.length)return;const id=op.id??op.item?.id;
+  if(join){hist.findLast(g=>g.ids.has(id))?.inv.unshift(...inv);return}
+  if(!grpNow){grpNow={inv:[],ids:new Set,place};hist.push(grpNow);if(hist.length>60)hist.shift();setTimeout(()=>grpNow=null,0)}
+  grpNow.inv.unshift(...inv);if(id)grpNow.ids.add(id)}
+const possible=o=>{if(o.t==='add'){const i=o.item;return!W.items[i.id]&&(!i.parent||!!W.items[i.parent])}
+  if(o.t==='world')return true;if(!W.items[o.id])return false;
+  return o.t!=='put'||!o.parent||!!W.items[o.parent]&&(o.slot==null||!kids(o.parent).some(k=>k.slot===o.slot&&k.id!==o.id))};
+function undo(){if(held.size||undoing||!hist.length)return false;grpNow=null;const g=hist.pop();undoing=true;
+  try{if(g.world){W=g.world;rebuildAll();select(null);save()}else for(const o of g.inv)if(possible(o))dispatch(o)}finally{undoing=false}
+  if(g.place!==place)goPlace(g.place);tone(620,.1,'sine',.14,0,380);uiSoon();return true}
 function receive(op){const before=op.id&&W.items[op.id];const gone=op.t==='del'?[op.id]:null;reduce(W,op);show(op,gone,before);save()}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}
 function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(W))}catch{}}
@@ -441,7 +466,7 @@ function drop(id){const o=V[id],it=W.items[id];held.delete(id);mark.visible=fals
       dispatch({t:'put',id,place,parent:c.id,slot:s,p:[0,0,0],r:0});if(d.wear){emote(c.id,'jump');snd.yay()}else snd.put();return}}
   if(d.cook){const pan=near(here().filter(c=>D[c.type].pan&&!hidden(V[c.id])),c=>wp(V[c.id]).add(new T.Vector3(0,.12,0)),.3);if(pan){const n=kids(pan.id).length;dispatch({t:'put',id,place,parent:pan.id,slot:null,p:[n?Math.sin(n*2.4)*.07:0,.02+n*.012,n?Math.cos(n*2.4)*.07:0],r:y});snd.put();if(on(W.items[pan.parent]??{}))noise(.4,.1,5200);return}}
   if(d.char){const l=[];here().forEach(f=>{if(D[f.type].seats&&!inside(V[f.id],id)&&!hidden(V[f.id]))freeSeats(f).forEach(i=>l.push({f,i}))});const s=near(l,e=>seatPos(e.f,e.i),.62);
-    if(s){dispatch({t:'put',id,place,parent:s.f.id,slot:s.i,p:[0,0,0],r:0});snd.put();const g=D[s.f.type].slide;if(g)setTimeout(()=>{const c=W.items[id];if(!c||c.parent!==s.f.id||held.has(id))return;snd.slide();const e=V[s.f.id].localToWorld(new T.Vector3(...g));dispatch({t:'put',id,place:rootOf(s.f).place,p:e.toArray(),r:yawOf(V[s.f.id]),d:.9});setTimeout(()=>{emote(id,'jump');snd.yay()},950)},650);return}}
+    if(s){dispatch({t:'put',id,place,parent:s.f.id,slot:s.i,p:[0,0,0],r:0});snd.put();const g=D[s.f.type].slide;if(g)setTimeout(()=>{const c=W.items[id];if(!c||c.parent!==s.f.id||held.has(id))return;snd.slide();const e=V[s.f.id].localToWorld(new T.Vector3(...g));dispatch({t:'put',id,place:rootOf(s.f).place,p:e.toArray(),r:yawOf(V[s.f.id]),d:.9},true);setTimeout(()=>{emote(id,'jump');snd.yay()},950)},650);return}}
   putWorld(id,p,y);snd.put();if(d.bounce)puff('stern',wp(o),2)}
 function clampP(p){p.x=T.MathUtils.clamp(p.x,-5.3,5.3);p.z=T.MathUtils.clamp(p.z,-3.1,3.1);return p}
 function putWorld(id,p,y){const o=V[id];clampP(p);y??=yawOf(o);const u=under(p,o),par=u.it&&!D[u.it.type].char?u.it:null;
@@ -463,7 +488,7 @@ function use(id){const it=W.items[id];if(!it)return;const d=D[it.type],o=V[id],p
 const hops=new Map,emo=new Map;const hop=(o,h=.18)=>hops.set(o.userData.vis,{t:0,h});const emote=(id,k)=>emo.set(id,{k,t:0});
 /* Kochen: nur der Host rechnet, das Ergebnis geht als "set" an alle */
 const heat={};function cook(dt){for(const s of Object.values(W.items)){if(!D[s.type].stove||!on(s))continue;for(const pan of kids(s.id)){if(!D[pan.type].pan||held.has(pan.id))continue;for(const f of kids(pan.id)){if(!D[f.type].cook||f.s?.cooked)continue;heat[f.id]=(heat[f.id]||0)+dt;if(rootOf(s).place===place&&Math.random()<.5){puff('dampf',wp(V[pan.id]).add(new T.Vector3(0,.18,0)),1,.12);noise(.25,.05,5200)}
-  if(net.host&&heat[f.id]>4){delete heat[f.id];dispatch({t:'set',id:f.id,k:'cooked',v:true});if(rootOf(s).place===place){snd.ding();puff('stern',wp(V[pan.id]).add(new T.Vector3(0,.25,0)),5)}}}}}}
+  if(net.host&&heat[f.id]>4){delete heat[f.id];dispatch({t:'set',id:f.id,k:'cooked',v:true},true);if(rootOf(s).place===place){snd.ding();puff('stern',wp(V[pan.id]).add(new T.Vector3(0,.25,0)),5)}}}}}}
 function spin(id){const it=W.items[id];if(!it)return;if(typeof it.slot==='string'||typeof it.slot==='number')return;dispatch({t:'put',id,place:it.place,parent:it.parent,p:it.p,r:it.r+Math.PI/4,d:.18});snd.click()}
 function spawnPoint(){if(mode==='life'||R.xr.isPresenting&&mode==='life'){const d=new T.Vector3;cam.getWorldDirection(d);if(R.xr.isPresenting)R.xr.getCamera().getWorldDirection(d);d.y=0;d.normalize();const p=R.xr.isPresenting?wp(R.xr.getCamera()):cam.getWorldPosition(new T.Vector3);return clampP(p.addScaledVector(d,1.3).setY(life.y+.9))}
   const r=P[place].rooms.find(r=>r[0]===focus)??P[place].rooms[0];return new T.Vector3(r[2]+(Math.random()-.5)*1.2,r[3]+.8,1.1+Math.random()*.4)}
@@ -524,7 +549,7 @@ function holdAt(id,x,y){aim(x,y);const o=V[id],it=W.items[id],d=D[it.type],h=cas
   else if(h.it&&d.char&&freeSeats(h.it).length){const s=freeSeats(h.it).map(i=>seatPos(h.it,i)).sort((a,b)=>a.distanceTo(h.p)-b.distanceTo(h.p))[0];p=s.distanceTo(h.p)<1.4?s:h.p.clone()}
   else if(h.n.y>.5)p=h.p.clone();else p=h.p.clone().addScaledVector(h.n,Math.min(.4,radOf(o)+.02));
   if(!mag&&(!h?.it||!D[h.it.type].char))p.y+=.06;clampP(p);if(!mag&&mode==='life'&&h&&h.d>4.5){p.copy(ray.ray.at(3,new T.Vector3))}o.position.copy(p);showMark(id);dirty();net.live({t:'drag',id,p:p.toArray()})}
-const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;if(e.code==='KeyR'&&selId)drag?.on?V[drag.id].rotateY(H/2):spin(selId);if(e.code==='Escape'){openSheet(null);select(null)}});addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
+const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}keys[e.code]=1;if(e.code==='KeyR'&&selId)drag?.on?V[drag.id].rotateY(H/2):spin(selId);if(e.code==='Escape'){openSheet(null);select(null)}});addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 function walkKeys(dt){if(mode!=='life')return;const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||0)-(keys.KeyA||0),r=(keys.ArrowLeft||0)-(keys.ArrowRight||0);life.yaw+=r*dt*1.8;if(f||s){const c=Math.cos(life.yaw),n=Math.sin(life.yaw);walkTo(lifeT.x+(-n*f+c*s)*dt*2.4,lifeT.z+(-c*f-n*s)*dt*2.4)}}
 
 /* ============================================================
@@ -546,20 +571,21 @@ function model(tab){const rows=[];
   if(tab==='kiste'){const cs=[...new Set(Object.values(D).map(d=>d.cat))].filter(c=>c!=='Figur'&&c!=='Draußen');rows.push({b:cs.map(c=>({l:c,on:c===cat,f:()=>{cat=c;uiSoon()}}))},{h:'Antippen zum Hinstellen',b:Object.values(D).filter(d=>d.cat===cat&&!d.fixed).map(d=>({l:d.n,f:()=>spawn(d.t)}))})}
   if(tab==='tasche'){const l=Object.values(W.items).filter(i=>i.place==='bag'&&!i.parent);rows.push({h:l.length?'Antippen zum Auspacken':'Der Rucksack ist leer. Tippe eine Figur oder ein Ding an und wähle „Einpacken“, um es an einen anderen Ort mitzunehmen.',b:l.map(i=>({l:nameOf(i),f:()=>fromBag(i.id)}))})}
   if(tab==='mehr'){rows.push({h:'Tageszeit',b:[{l:'Tag',on:!W.night,f:()=>dispatch({t:'world',k:'night',v:false})},{l:'Nacht',on:W.night,f:()=>dispatch({t:'world',k:'night',v:true})}]},{h:'Ton',b:[{l:'An',on:!mute,f:()=>setMute(false)},{l:'Aus',on:mute,f:()=>setMute(true)}]},
-    {h:ask?'Wirklich alles zurücksetzen? Eigene Figuren gehen verloren.':'Spielstand wird auf diesem Gerät automatisch gespeichert.',b:ask?[{l:'Ja, neu anfangen',f:()=>{ask=false;seedWorld();rebuildAll();select(null);save()}},{l:'Nein',f:()=>{ask=false;uiSoon()}}]:[{l:'Neu anfangen',f:()=>{ask=true;uiSoon()}}]})}
+    {h:ask?'Wirklich alles zurücksetzen? Eigene Figuren verschwinden. Rückgängig geht nur, solange das Spiel offen ist.':'Spielstand wird auf diesem Gerät automatisch gespeichert.',b:ask?[{l:'Ja, neu anfangen',f:()=>{ask=false;hist.push({world:W,place,ids:new Set});seedWorld();rebuildAll();select(null);save()}},{l:'Nein',f:()=>{ask=false;uiSoon()}}]:[{l:'Neu anfangen',f:()=>{ask=true;uiSoon()}}]})}
   return rows}
 function setMute(m){mute=m;try{localStorage.setItem(KEY+'-mute',m?'1':'0')}catch{}uiSoon()}
 function openSheet(t){const was=sheet;sheet=t;ask=false;if(t==='figur')closeUp();else if(was==='figur')fit();uiSoon()}
 function closeUp(){const it=W.items[selId];if(mode!=='doll'||!it||!D[it.type].char||it.place==='bag'||rootOf(it).place!==place)return;wp(V[selId],orbT.t);orbT.d=7;orbT.t.y-=W2<H2?.35:.2;orbT.az=T.MathUtils.clamp(yawOf(V[selId]),-.7,.7);orbT.po=.1}
 let uiT=0;function uiSoon(){if(uiT)return;uiT=setTimeout(()=>{uiT=0;ui()},0)}
 const btn=b=>{const e=document.createElement('button');if(b.c){e.className='sw';e.style.background=b.c;e.setAttribute('aria-label','Farbe '+b.l)}else e.textContent=b.l;if(b.on){e.classList.add('on');e.setAttribute('aria-pressed','true')}e.onclick=()=>{audio();b.f()};return e};
-function ui(){$('where').textContent=P[place].n;$('mode').textContent=mode==='doll'?'Reingehen':'Puppenhaus';
+function ui(){$('undo').disabled=!hist.length;$('where').textContent=P[place].n;$('mode').textContent=mode==='doll'?'Reingehen':'Puppenhaus';
   $('tabs').replaceChildren(...Object.entries(TABS).map(([k,l])=>btn({l,on:sheet===k,f:()=>openSheet(sheet===k?null:k)})));
   const rl=$('rooms').scrollLeft;$('rooms').hidden=!!sheet;$('rooms').replaceChildren(...[...(mode==='doll'?[{l:'Alles',on:!focus,f:()=>{focus=null;fit();uiSoon()}}]:[]),...P[place].rooms.map(r=>({l:r[1],on:focus===r[0],f:()=>goRoom(r[0])}))].map(btn));$('rooms').scrollLeft=rl;
   const s=selActs(),se=$('sel');se.hidden=!s||!s.a.length||sheet==='figur';if(!se.hidden){const n=document.createElement('b');n.textContent=s.n;se.replaceChildren(n,...s.a.map(btn))}
   const sh=$('sheet');sh.hidden=!sheet;if(sheet&&document.activeElement?.id!=='fname'){const st=sh.dataset.t===sheet+selId?sh.scrollTop:0;sh.dataset.t=sheet+selId;sh.replaceChildren(...model(sheet).flatMap(r=>{const o=[];if(r.input!==undefined){const i=document.createElement('input');i.id='fname';i.value=r.input;i.maxLength=16;i.setAttribute('aria-label','Name der Figur');i.onchange=()=>{dispatch({t:'look',id:r.id,look:{},name:i.value.trim()||'Figur'})};i.onkeydown=e=>{if(e.key==='Enter')i.blur()};i.onblur=()=>uiSoon();const d=document.createElement('div');d.className='row';d.append(i);return[d]}
     if(r.h){const h=document.createElement('h2');h.textContent=r.h;o.push(h)}const d=document.createElement('div');d.className='row';d.append(...r.b.map(btn));o.push(d);return o}));sh.scrollTop=st}
   if(R.xr.isPresenting)drawPanel()}
+$('undo').onclick=()=>{audio();undo()};
 $('mode').onclick=()=>{audio();setMode(mode==='doll'?'life':'doll')};
 let hintT;const toast=(t,ms)=>{$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(hintT);if(ms)hintT=setTimeout(()=>$('toast').style.opacity=0,ms)};
 let hinted=false;function hint(){if(!hinted){hinted=true;hintT=setTimeout(()=>$('toast').style.opacity=0,2500)}}
@@ -573,13 +599,17 @@ const PW=.56,PH=.62,pc=document.createElement('canvas');pc.width=896;pc.height=9
 const panel=new T.Mesh(new T.PlaneGeometry(PW,PH),new T.MeshBasicMaterial({map:ptx,transparent:true}));panel.visible=false;panel.renderOrder=8;panel.frustumCulled=false;rig.add(panel);let pbtn=[],xrTab='orte',phov=null,pscroll=0;
 const black=new T.Mesh(new T.SphereGeometry(.15,12,8),new T.MeshBasicMaterial({color:'#ffeccd',side:T.BackSide,transparent:true,opacity:0,depthTest:false}));black.renderOrder=99;black.visible=false;black.frustumCulled=false;cam.add(black);
 function rr(x,y,w,h,r,c){px.fillStyle=c;px.beginPath();px.roundRect(x,y,w,h,r);px.fill()}
+const W3=800;let lim=null;
 function drawPanel(){if(!panel.visible)return;pbtn=[];px.clearRect(0,0,896,992);rr(0,0,896,992,48,'#fffaf0');const F='Grandstander,"Trebuchet MS",sans-serif';px.textBaseline='middle';
-  let x=24,y=24;const put=(b,o={})=>{px.font=`700 32px ${F}`;const w=b.c?64:Math.max(76,px.measureText(b.l).width+44);if(x+w>876){x=24;y+=76}const hv=phov===b.l+(o.k||'');
-    if(y>60&&y<930||o.k==='t'){if(b.c){px.fillStyle=b.on||hv?'#4a1f45':'#ecd9c6';px.beginPath();px.arc(x+32,y+32,32,0,7);px.fill();px.fillStyle=b.c;px.beginPath();px.arc(x+32,y+32,b.on?23:27,0,7);px.fill()}else{rr(x,y,w,64,22,b.on?'#4a1f45':hv?'#ffc93c':o.bg||'#f7e6d2');px.fillStyle=b.on?'#fff':'#4a1f45';px.textAlign='center';px.fillText(b.l,x+w/2,y+35);px.textAlign='left'}pbtn.push({x,y,w,h:64,k:b.l+(o.k||''),f:b.f})}x+=w+10};
-  put({l:mode==='doll'?'Reingehen':'Zum Puppenhaus',f:()=>setMode(mode==='doll'?'life':'doll')},{k:'t',bg:'#ff9c86'});if(mode==='doll')put({l:'Herholen',f:()=>{xrPlace=true}},{k:'t'});put({l:'Zu',f:()=>{panel.visible=false}},{k:'t'});put({l:'Brille beenden',f:()=>R.xr.getSession()?.end()},{k:'t'});
+  let x=24,y=24;const put=(b,o={})=>{px.font=`700 32px ${F}`;const w=b.c?64:Math.max(76,px.measureText(b.l).width+44);if(x+w>(lim?W3:876)){x=24;y+=76}const hv=phov===b.l+(o.k||'');
+    if(!lim||y>=lim[0]&&y<=924){if(b.c){px.fillStyle=b.on||hv?'#4a1f45':'#ecd9c6';px.beginPath();px.arc(x+32,y+32,32,0,7);px.fill();px.fillStyle=b.c;px.beginPath();px.arc(x+32,y+32,b.on?23:27,0,7);px.fill()}else{rr(x,y,w,64,22,b.on?'#4a1f45':hv?'#ffc93c':o.bg||'#f7e6d2');px.fillStyle=b.on?'#fff':'#4a1f45';px.textAlign='center';px.fillText(b.l,x+w/2,y+35);px.textAlign='left'}pbtn.push({x,y,w,h:64,k:b.l+(o.k||''),f:b.f})}x+=w+10};
+  if(hist.length)put({l:'Rückgängig',f:undo},{k:'t',bg:'#ffc93c'});put({l:mode==='doll'?'Reingehen':'Zum Puppenhaus',f:()=>setMode(mode==='doll'?'life':'doll')},{k:'t',bg:'#ff9c86'});if(mode==='doll')put({l:'Herholen',f:()=>{xrPlace=true}},{k:'t'});put({l:'Zu',f:()=>{panel.visible=false}},{k:'t'});put({l:'Brille beenden',f:()=>R.xr.getSession()?.end()},{k:'t'});
   x=24;y+=80;for(const[k,l]of Object.entries(TABS))put({l,on:xrTab===k,f:()=>{xrTab=k;pscroll=0;uiSoon()}},{k:'t'});x=24;y+=84;
   const s=selActs();if(s?.a.length){px.font=`700 30px ${F}`;px.fillStyle='#4a1f45';px.fillText(s.n+':',24,y+34);x=24+px.measureText(s.n+':').width+18;s.a.forEach(b=>put(b.l==='Anziehen'?{...b,f:()=>{xrTab='figur';uiSoon()}}:b,{k:'s',bg:'#ffc93c'}));x=24;y+=80}
-  for(const r of model(xrTab)){if(!r.b)continue;if(r.h){px.font=`700 28px ${F}`;px.fillStyle='#7a4a6e';let line='';for(const w of r.h.split(' ')){if(px.measureText(line+w).width>840){px.fillText(line,24,y+18);y+=36;line=''}line+=w+' '}px.fillText(line,24,y+18);y+=40}r.b.forEach(b=>put(b,{k:r.h||''}));x=24;y+=r.b.length?78:10}
+  const top=y;y-=pscroll;px.save();px.beginPath();px.rect(0,top-6,896,986-top);px.clip();lim=[top-4,W3];
+  for(const r of model(xrTab)){if(!r.b)continue;if(r.h){px.font=`700 28px ${F}`;px.fillStyle='#7a4a6e';let line='';for(const w of r.h.split(' ')){if(px.measureText(line+w).width>770){px.fillText(line,24,y+18);y+=36;line=''}line+=w+' '}px.fillText(line,24,y+18);y+=40}r.b.forEach(b=>put(b,{k:r.h||''}));x=24;y+=r.b.length?78:10}
+  px.restore();lim=null;const over=y+pscroll-980;if(over>0){const page=(980-top)*.7,go=d=>()=>{pscroll=T.MathUtils.clamp(pscroll+d*page,0,over);uiSoon()};pscroll=Math.min(pscroll,over);
+    for(const[l,d,yy]of[['▲',-1,top],['▼',1,900]]){const act=d<0?pscroll>0:pscroll<over;if(!act)continue;rr(816,yy,64,64,22,phov===l?'#ffc93c':'#ff9c86');px.fillStyle='#4a1f45';px.textAlign='center';px.font=`700 32px ${F}`;px.fillText(l,848,yy+35);px.textAlign='left';pbtn.unshift({x:816,y:yy,w:64,h:64,k:l,f:go(d)})}}else pscroll=0;
   ptx.needsUpdate=true}
 function openPanel(){panel.visible=true;const c=headLocal(),a=c.yaw+(mode==='doll'?1.2:.7);panel.position.set(c.x-Math.sin(a)*.8,c.y-.2,c.z-Math.cos(a)*.8);panel.rotation.set(-.25,a,0,'YXZ');drawPanel()}
 function headLocal(){const c=cam;eu.setFromQuaternion(c.quaternion,'YXZ');return{x:c.position.x,y:c.position.y,z:c.position.z,yaw:eu.y}}
@@ -667,7 +697,7 @@ function start(hot){let ok=false;try{const s=hot?.items?hot:JSON.parse(localStor
   goPlace('home');rebuildAll();size();Object.assign(orb,{az:-.5,po:.35,d:orbT.d*1.25});ui();checkXR();toast('Ziehen: bewegen. Antippen: benutzen. Füttere mal Mila!');
   R.setAnimationLoop(loop)}
 window.claude?.hot?.snapshot?.(()=>W);
-window.KK={ray,closeUp,pick,meshes,cast,get W(){return W},get V(){return V},D,P,dispatch,reduce,use,drop,grab,setMode,goPlace,goRoom,step,select,openSheet,held,net,R,cam,rig,hands,panel,get pbtn(){return pbtn},seedWorld,T,wp,mouth,seatPos,setPlaceNow(){Object.assign(orb,{az:orbT.az,po:orbT.po,d:orbT.d});orb.t.copy(orbT.t);mix=mode==='life'?1:0;life.x=lifeT.x;life.z=lifeT.z},orbT,get mode(){return mode},putWorld};
+window.KK={undo,hist,get phase(){return pscroll},ray,closeUp,pick,meshes,cast,get W(){return W},get V(){return V},D,P,dispatch,reduce,use,drop,grab,setMode,goPlace,goRoom,step,select,openSheet,held,net,R,cam,rig,hands,panel,get pbtn(){return pbtn},seedWorld,T,wp,mouth,seatPos,setPlaceNow(){Object.assign(orb,{az:orbT.az,po:orbT.po,d:orbT.d});orb.t.copy(orbT.t);mix=mode==='life'?1:0;life.x=lifeT.x;life.z=lifeT.z},orbT,get mode(){return mode},putWorld};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 </script>
 </body>

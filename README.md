@@ -9,6 +9,7 @@ Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.j
 - **Ziehen:** Figuren, Möbel und Dinge bewegen
 - **Antippen:** benutzen (Herd, Kühlschrank, Lampen, Schaukel …)
 - **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
+- **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
 
@@ -50,6 +51,7 @@ Ein neuer Gegenstand ist ein neuer `def`-Eintrag. Seine Eigenschaften (`food`, `
 - [x] Prototyp mit greifbaren Figuren und Dingen
 - [x] Kochen, Füttern, Licht, Verkleiden
 - [x] Figuren-Editor, vier Orte, Speichern
+- [x] Rückgängig
 - [ ] Test und Feinschliff auf echter Quest 3S
 - [ ] Multiplayer: Server, Raumcode, Avatare
 

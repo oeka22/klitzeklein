@@ -21,6 +21,7 @@ const pruefung={
  'Pinch haelt':x=>x[0]==="teddy",
  'Ende':x=>!x[0]&&x[1]===1&&x[2]===0,
 };
+const T2=(n,x)=>pruefe(n,x===1,x);
 const T=(n,x)=>pruefe(n,!!pruefung[n](x),x);
 T('Session',await E(()=>[KK.R.xr.isPresenting,KK.rig.scale.x,KK.rig.position.toArray(),KK.panel.visible,KK.hands.map(h=>h.src?.handedness),KK.R.info.render.calls]));
 
@@ -42,6 +43,13 @@ T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));
 // Welt ziehen im Puppenhausmodus + Handtracking
 T('zurueck',await press('Zum Puppenhaus'));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
 T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
+// Rückgängig über die Tafel, danach im Editor bis "Neue Figur" blättern
+{const n=await E(()=>KK.hist.length);T2('Tafel: Rückgängig',await press('Rückgängig'));await W(900);await trig(1);await W(400);await trig(0);await W(900);pruefe('VR: Rückgängig',n-1===await E(()=>KK.hist.length),n)}
+await press('Figur');await W(900);await trig(1);await W(400);await trig(0);await W(900);
+await E(()=>KK.select(F('figur').id));await W(500);
+for(let i=0;i<4&&await press('Neue Figur')!==1;i++){await press('▼');await W(900);await trig(1);await W(400);await trig(0);await W(900)}
+pruefe('VR: Neue Figur erreichbar',await press('Neue Figur')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
+await E(()=>{const c=document.createElement('canvas');c.width=896;c.height=992;c.getContext('2d').drawImage(KK.panel.material.map.image,0,0);window.png=c.toDataURL()});(await import('fs')).writeFileSync('panel.png',Buffer.from((await E(()=>png)).split(',')[1],'base64'));
 await E(()=>{dev.primaryInputMode='hand'});await W(1500);await E(()=>{const l=toL(KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0)));dev.hands.right.position.set(l.x,l.y,l.z)});await W(1200);
 const d=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.tip(),g=KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0));const l=dev.hands.right.position,D=toL(g).sub(toL(t));dev.hands.right.position.set(l.x+D.x,l.y+D.y,l.z+D.z);return[!!h.src.hand,t.toArray()]});T('Hand',d);await W(900);
 await E(()=>dev.hands.right.updatePinchValue(1));await W(1300);T('Pinch haelt',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));await E(()=>dev.hands.right.updatePinchValue(0));await W(800);

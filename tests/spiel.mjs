@@ -49,4 +49,20 @@ await E(()=>{KK.openSheet('figur');KK.setPlaceNow();run(2)});await p.waitForTime
 T('Replay==Zustand',await E(()=>{const w=W0;ops.forEach(o=>KK.reduce(w,o));const n=x=>JSON.stringify(Object.keys(x.items).sort().map(k=>x.items[k]));return[ops.length,n(w)===n(KK.W)]}));
 T('scale',await E(()=>Object.values(KK.V).filter(o=>Math.abs(o.scale.x-1)>.01).length));
 await E(()=>{KK.openSheet(null);KK.dispatch({t:'world',k:'night',v:false});KK.goPlace('home');KK.select(F('figur',0).id);KK.closeUp();KK.setPlaceNow();run(1)});await E(()=>{KK.select(F('figur',1).id);KK.openSheet('figur');KK.setPlaceNow();run(1)});await p.waitForTimeout(60);await p.waitForTimeout(600);const n=await E(()=>Object.keys(KK.W.items).length+':'+KK.W.night);await p.reload();await p.waitForFunction(()=>window.KK?.V&&Object.keys(KK.V).length>50);T('Laden',[n,await E(()=>Object.keys(KK.W.items).length+':'+KK.W.night)]);
+// Rückgängig: jede Aktion einzeln zurück ergibt wieder den Ausgangszustand
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.R.render=r;KK.step(.001)};window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];window.mv=(id,v)=>{KK.grab(id,'t');KK.V[id].position.set(...v);KK.drop(id)};
+ window.snap=()=>JSON.stringify([KK.W.night,...Object.keys(KK.W.items).sort().map(k=>{const i=KK.W.items[k];return[i.id,i.type,i.place,i.parent,i.slot,i.p,i.r,Object.entries(i.s||{}).filter(e=>e[1]).sort(),i.look,i.name]})])});
+const schritt=async(name,f)=>{const v=await E(()=>[snap(),KK.hist.length]);await E(f);await p.waitForTimeout(30);const n=await E(()=>[snap(),KK.hist.length]);await E(()=>{KK.undo();run(12)});const z=await E(()=>[snap(),KK.hist.length]);pruefe('Rückgängig: '+name,v[0]!==n[0]&&n[1]===v[1]+1&&z[0]===v[0]&&z[1]===v[1],[v[0]!==n[0],v[1],n[1],z[1],z[0]===v[0]])};
+await schritt('Essen',()=>mv(F('banane').id,KK.mouth(F('figur',2)).toArray()));
+await schritt('Möbel samt Inhalt weg',()=>{KK.select(F('sofa').id);KK.dispatch({t:'del',id:F('sofa').id})});
+await schritt('Licht',()=>KK.use(F('deckenlampe').id));
+await schritt('Kühlschrank mit Auffüllen',()=>KK.use(F('kuehlschrank').id));
+await schritt('Geschenk',()=>KK.use(F('geschenk').id));
+await schritt('Aussehen und Name',()=>KK.dispatch({t:'look',id:F('figur').id,look:{hair:'dutt'},name:'Neu'}));
+await schritt('Hinsetzen',()=>mv(F('figur',2).id,KK.seatPos(F('stuhl',1),0).toArray()));
+await schritt('Nacht',()=>KK.dispatch({t:'world',k:'night',v:true}));
+await schritt('Kochen',()=>{const s=F('herd');if(!s.s.on)KK.W.items[s.id].s.on=true;mv(F('tomate').id,KK.wp(KK.V[F('pfanne').id]).add(new KK.T.Vector3(0,.1,0)).toArray());for(let i=0;i<150;i++)KK.step(.04);if(!F('tomate').s.cooked)throw new Error('nicht gar')}).catch(e=>pruefe('Rückgängig: Kochen',false,e.message));
+{const v=await E(()=>{KK.use(F('tv').id);return KK.W.items[F('tv').id].s.on});await p.waitForTimeout(50);await p.click('#undo');await p.waitForTimeout(50);pruefe('Rückgängig: Knopf',v!==await E(()=>F('tv').s.on),v)}
+{const v=await E(()=>{KK.use(F('tv').id);return!!F('tv').s.on});await p.waitForTimeout(50);await p.keyboard.press('Control+z');pruefe('Rückgängig: Strg+Z',v!==await E(()=>!!F('tv').s.on),v)}
+await p.setViewportSize({width:390,height:760});await p.waitForTimeout(150);await E(()=>{KK.use(F('tv').id);run(2)});await p.waitForTimeout(50);await p.screenshot({path:'undo.png'});
 await ende(b);
