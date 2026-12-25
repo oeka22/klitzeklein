@@ -1,6 +1,6 @@
 // Ortsauswahl, Landkarte, Sterne, Puppen, Shop, Spiegel, Umzug und VR-Karte
 import{open,pruefe,ende}from'./browser.mjs';
-const helfer=()=>{window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.R.render=r;KK.step(.001)};window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.A=t=>Object.values(KK.W.items).filter(i=>i.type===t);window.lot=k=>{const l=KK.karten[KK.seite()[1]].lots.find(l=>l.k===k),v=new KK.T.Vector3(l.X,l.H1*.4,l.Z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
+const helfer=()=>{window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.step(.001);KK.R.render=r;KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()};window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.A=t=>Object.values(KK.W.items).filter(i=>i.type===t);window.lot=k=>{const l=KK.karten[KK.seite()[1]].lots.find(l=>l.k===k),v=new KK.T.Vector3(l.X,l.H1*.4,l.Z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
 {const{b,p}=await open(1000,760,false,{karte:1});const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);let z;
 await W(3500);z=await p.$$eval('.stadt',l=>l.map(b=>[b.dataset.stadt,b.classList.contains('zu')]));pruefe('Start mit Ortsauswahl',z.length===3&&!z[0][1]&&!z[1][1]&&z[2][1],z);
 await p.click('[data-stadt=schneetal]');await W(80);pruefe('Schneetal ist zu',await E(()=>KK.seite()[2]&&!KK.W.frei.schneetal));
@@ -11,7 +11,7 @@ await E(()=>{KK.setPlaceNow();run(1)});await p.mouse.click(...await E(()=>lot('s
 await W(60);await p.click('#tabs button:has-text("Karte")');await W(60);pruefe('Zurück zur Karte',await E(()=>KK.seite()[0])==='karte');
 await p.click('#rooms button:has-text("Tierladen")');await E(()=>run(30));pruefe('Tierladen über Knopf',await E(()=>KK.seite()[0]==='doll'&&KK.V[A('kasse').find(k=>k.place==='tierladen').id].parent!=null));
 // Kasse im Tierladen öffnet den Shop
-await E(()=>KK.use(A('kasse').find(k=>k.place==='tierladen').id));await W(60);pruefe('Kasse öffnet Shop',await p.textContent('#sheet')?.then?.(x=>x)!==null&&(await p.textContent('#sheet')).includes('Tiere kaufen'));await E(()=>KK.openSheet(null));
+await E(()=>KK.use(A('kasse').find(k=>k.place==='tierladen').id));await W(60);await p.click('#sheet button:has-text("Tiere ansehen")');await W(60);pruefe('Kasse führt zum Tiershop',(await p.textContent('#sheet')).includes('Tiere kaufen'));await E(()=>KK.openSheet(null));
 // Sterne
 z=await E(()=>{const o={};for(const i of A('stern')){const w=KK.W.items[i.parent];if(!w)return'lose';o[i.place]=(o[i.place]||0)+1}return o});pruefe('Sterne an jedem Ort versteckt',typeof z==='object'&&Object.keys(z).length>=11&&Object.values(z).every(n=>n>=1),z);
 z=await E(()=>{const s=A('stern').find(s=>s.place==='home');KK.goPlace('home');const w=KK.W.items[s.parent],zu=KK.V[s.id].visible;KK.use(w.id);run(20);const auf=KK.V[s.id].visible;KK.use(s.id);return[zu,auf,KK.W.sterne,!KK.W.items[s.id],KK.hist.length]});pruefe('Schrank auf, Stern sammeln',!z[0]&&z[1]&&z[2]===1&&z[3],z);

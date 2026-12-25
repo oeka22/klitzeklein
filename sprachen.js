@@ -1,0 +1,501 @@
+/* Übersetzungen. Schlüssel ist der deutsche Text aus dem Spiel, {} steht für eingesetzte Werte.
+   Spalten: Deutsch | English | Türkçe | Español | العربية */
+export const SPRACHEN={de:['Deutsch','de-DE'],en:['English','en-US'],tr:['Türkçe','tr-TR'],es:['Español','es-ES'],ar:['العربية','ar-SA']};
+const REIHE=['de','en','tr','es','ar'];
+const TEXTE=String.raw`
+Wohin möchtest du?|Where do you want to go?|Nereye gitmek istersin?|¿Adónde quieres ir?|إلى أين تريد الذهاب؟
+Hometown|Hometown|Hometown|Hometown|هوم تاون
+Zuhause, Schule, Läden und viel Grün|Home, school, shops and lots of green|Ev, okul, dükkânlar ve bol yeşillik|Casa, escuela, tiendas y mucho verde|البيت والمدرسة والمتاجر والكثير من الخضرة
+Sonnenbucht|Sunny Bay|Güneş Koyu|Bahía del Sol|خليج الشمس
+Schwimmbad, Strand und Hotel|Pool, beach and hotel|Havuz, plaj ve otel|Piscina, playa y hotel|مسبح وشاطئ وفندق
+Schneetal|Snow Valley|Kar Vadisi|Valle Nevado|وادي الثلج
+Skihütte, Rodelhang und Eisbahn|Ski lodge, sledding hill and ice rink|Kayak evi, kızak pisti ve buz pateni|Refugio, pista de trineos y de hielo|كوخ التزلج ومنحدر المزلجات وحلبة الجليد
+{}. Freischalten:|{}. Unlock:|{}. Kilidi aç:|{}. Desbloquear:|{}. افتح القفل:
+Zuhause|Home|Ev|Casa|البيت
+Schule|School|Okul|Escuela|المدرسة
+Kaufhaus|Department store|Mağaza|Grandes almacenes|المتجر الكبير
+Supermarkt|Supermarket|Süpermarket|Supermercado|السوبرماركت
+Park|Park|Park|Parque|الحديقة
+Wald|Forest|Orman|Bosque|الغابة
+Fußballplatz|Soccer field|Futbol sahası|Campo de fútbol|ملعب كرة القدم
+Tierladen|Pet shop|Evcil hayvan dükkânı|Tienda de mascotas|متجر الحيوانات
+Polizei|Police|Polis|Policía|الشرطة
+Arztpraxis|Doctor's office|Doktor muayenehanesi|Consulta médica|عيادة الطبيب
+Schwimmbad|Swimming pool|Yüzme havuzu|Piscina|المسبح
+Strand|Beach|Plaj|Playa|الشاطئ
+Strandhotel|Beach hotel|Plaj oteli|Hotel de playa|فندق الشاطئ
+Skihütte|Ski lodge|Kayak evi|Refugio de esquí|كوخ التزلج
+Winterplatz|Winter park|Kış parkı|Parque de invierno|ساحة الشتاء
+Orte|Places|Yerler|Lugares|الأماكن
+Karte|Map|Harita|Mapa|الخريطة
+Bauen|Build|İnşa et|Construir|البناء
+Figur|Figure|Karakter|Figura|الشخصية
+Kiste|Box|Kutu|Caja|الصندوق
+Shop|Shop|Mağaza|Tienda|المتجر
+Mehr|More|Daha|Más|المزيد
+Alles|All|Hepsi|Todo|الكل
+Reingehen|Step inside|İçeri gir|Entrar|ادخل
+Puppenhaus|Dollhouse|Bebek evi|Casa de muñecas|بيت الدمى
+Zum Puppenhaus|To the dollhouse|Bebek evine|A la casa de muñecas|إلى بيت الدمى
+Als {} rein|Enter as {}|{} olarak gir|Entrar como {}|ادخل بدور {}
+In die Brille|Enter VR|VR'a gir|Entrar en VR|ادخل الواقع الافتراضي
+Rückgängig|Undo|Geri al|Deshacer|تراجع
+Herholen|Bring closer|Yaklaştır|Acercar|قرّب
+Zu|Close|Kapat|Cerrar|إغلاق
+Brille beenden|Exit VR|VR'dan çık|Salir de VR|خروج من الواقع الافتراضي
+Küche|Kitchen|Mutfak|Cocina|المطبخ
+Wohnzimmer|Living room|Oturma odası|Sala de estar|غرفة الجلوس
+Treppenhaus|Stairs|Merdiven|Escalera|الدرج
+Flur|Hallway|Koridor|Pasillo|الممر
+Schlafzimmer|Bedroom|Yatak odası|Dormitorio|غرفة النوم
+Badezimmer|Bathroom|Banyo|Baño|الحمّام
+Kinderzimmer|Kids' room|Çocuk odası|Cuarto infantil|غرفة الأطفال
+Atelier|Art studio|Atölye|Taller de arte|المرسم
+Kunstraum|Art room|Resim odası|Sala de arte|غرفة الرسم
+Musikzimmer|Music room|Müzik odası|Sala de música|غرفة الموسيقى
+Kino|Cinema|Sinema|Cine|السينما
+Café|Café|Kafe|Cafetería|المقهى
+Klassenzimmer|Classroom|Sınıf|Aula|الفصل
+Leseecke|Reading corner|Okuma köşesi|Rincón de lectura|ركن القراءة
+Markt|Market|Pazar|Mercado|السوق
+Kasse|Checkout|Kasa|Caja|الصندوق
+Mode|Fashion|Moda|Moda|الأزياء
+Leeres Zimmer|Empty room|Boş oda|Habitación vacía|غرفة فارغة
+Lobby|Lobby|Lobi|Recepción|الردهة
+Kaminzimmer|Fireplace room|Şömineli oda|Sala con chimenea|غرفة المدفأة
+Polizeirevier|Police station|Polis karakolu|Comisaría|مركز الشرطة
+Behandlungszimmer|Treatment room|Muayene odası|Sala de consulta|غرفة العلاج
+Obst und Gemüse|Fruit and vegetables|Meyve ve sebze|Frutas y verduras|فواكه وخضروات
+Regale|Shelves|Raflar|Estanterías|الرفوف
+Kassenbereich|Checkout area|Kasa bölümü|Zona de cajas|منطقة الدفع
+Spielgeräte|Playground|Oyun alanı|Juegos|ألعاب
+Wiese|Meadow|Çayır|Pradera|المرج
+Ententeich|Duck pond|Ördek göleti|Estanque de patos|بركة البط
+Blumengarten|Flower garden|Çiçek bahçesi|Jardín de flores|حديقة الزهور
+Zeltplatz|Campsite|Kamp alanı|Zona de acampada|المخيم
+Lichtung|Clearing|Açıklık|Claro|الفسحة
+Drachenhöhle|Dragon cave|Ejderha mağarası|Cueva del dragón|كهف التنين
+Rutschenbecken|Slide pool|Kaydıraklı havuz|Piscina con tobogán|مسبح الزحليقة
+Schwimmbecken|Big pool|Büyük havuz|Piscina grande|المسبح الكبير
+Liegewiese|Sunbathing lawn|Güneşlenme alanı|Zona de descanso|ساحة الاستلقاء
+Sandstrand|Sandy beach|Kumsal|Playa de arena|شاطئ رملي
+Palmenbucht|Palm bay|Palmiye koyu|Bahía de palmeras|خليج النخيل
+Rodelhang|Sledding hill|Kızak pisti|Pista de trineos|منحدر المزلجات
+Schneewiese|Snowy meadow|Karlı çayır|Pradera nevada|المرج الثلجي
+Eisbahn|Ice rink|Buz pisti|Pista de hielo|حلبة الجليد
+{}. Stock|Floor {}|{}. kat|Planta {}|الطابق {}
+{}. Stock {}|Floor {}, {}|{}. kat {}|Planta {}, {}|الطابق {}، {}
+Erdgeschoss {}|Ground floor, {}|Zemin kat {}|Planta baja, {}|الطابق الأرضي، {}
+ganz links|far left|en solda|a la izquierda del todo|أقصى اليسار
+ganz rechts|far right|en sağda|a la derecha del todo|أقصى اليمين
+links|left|solda|a la izquierda|يسار
+rechts|right|sağda|a la derecha|يمين
+Mitte|middle|ortada|en el centro|الوسط
+Treppe|stairs|merdiven|escalera|الدرج
+Neues Stockwerk oben|New floor on top|Üste yeni kat|Nueva planta arriba|طابق جديد في الأعلى
++ {}|+ {}|+ {}|+ {}|+ {}
+{}: Was soll hier hin?|{}: What goes here?|{}: Buraya ne gelsin?|{}: ¿Qué ponemos aquí?|{}: ماذا نضع هنا؟
+Hier geht die Treppe weiter nach oben.|The stairs continue up here.|Merdiven burada yukarı devam eder.|Aquí la escalera sigue hacia arriba.|هنا يستمر الدرج إلى الأعلى.
+Stockwerk bauen|Build floor|Kat inşa et|Construir planta|ابنِ طابقًا
+Abbrechen|Cancel|Vazgeç|Cancelar|إلغاء
+Neu bauen: tippe auf ein Plus oder wähle hier|Build something new: tap a plus or choose here|Yeni inşa et: bir artıya dokun ya da buradan seç|Construye algo nuevo: toca un signo más o elige aquí|ابنِ شيئًا جديدًا: المس علامة زائد أو اختر من هنا
+Alles bebaut|Everything is built|Her yer dolu|Todo está construido|كل شيء مبني
+Zimmer gestalten|Design rooms|Odaları düzenle|Decorar habitaciones|صمّم الغرف
+Felder|Areas|Alanlar|Zonas|المساحات
+Wandfarbe|Wall colour|Duvar rengi|Color de pared|لون الجدار
+Wand {}|Wall {}|Duvar {}|Pared {}|جدار {}
+Boden|Floor|Zemin|Suelo|الأرضية
+Fliesen Terrakotta|Terracotta tiles|Kiremit fayans|Baldosas de terracota|بلاط طيني
+Dielen hell|Light wood|Açık ahşap|Madera clara|خشب فاتح
+Dielen|Wood|Ahşap|Madera|خشب
+Fliesen Blau|Blue tiles|Mavi fayans|Baldosas azules|بلاط أزرق
+Türkis|Turquoise|Turkuaz|Turquesa|فيروزي
+Fliesen Rosa|Pink tiles|Pembe fayans|Baldosas rosas|بلاط وردي
+Dunkles Holz|Dark wood|Koyu ahşap|Madera oscura|خشب داكن
+Schach|Chessboard|Dama deseni|Ajedrez|رقعة شطرنج
+Umbauen|Rebuild|Yeniden düzenle|Reformar|تعديل
+Zimmer abreißen|Remove room|Odayı yık|Quitar habitación|أزل الغرفة
+Feld entfernen|Remove area|Alanı kaldır|Quitar zona|أزل المساحة
+Wirklich abreißen? Figuren und Tiere kommen nach draußen, die Möbel verschwinden.|Really remove it? Figures and pets go outside, the furniture disappears.|Gerçekten yıkılsın mı? Karakterler ve hayvanlar dışarı çıkar, eşyalar kaybolur.|¿Quitarla de verdad? Las figuras y mascotas salen fuera y los muebles desaparecen.|هل تريد إزالتها فعلًا؟ تخرج الشخصيات والحيوانات إلى الخارج ويختفي الأثاث.
+Ja, abreißen|Yes, remove|Evet, yık|Sí, quitar|نعم، أزل
+Nein|No|Hayır|No|لا
+Solange Bauen offen ist, lassen sich auch Herd, Wanne und andere Einbauten verschieben. Neue Möbel gibt es in der Kiste.|While Build is open you can also move the stove, bathtub and other fixtures. New furniture is in the box.|İnşa açıkken ocak, küvet ve diğer sabit eşyalar da taşınabilir. Yeni mobilyalar kutuda.|Con Construir abierto también puedes mover la cocina, la bañera y otros muebles fijos. Hay muebles nuevos en la caja.|ما دام البناء مفتوحًا يمكنك أيضًا تحريك الموقد وحوض الاستحمام وغيرهما. الأثاث الجديد في الصندوق.
+Gebaut wird im Puppenhaus.|You build in the dollhouse view.|İnşa bebek evi görünümünde yapılır.|Se construye en la vista de casa de muñecas.|البناء يتم في عرض بيت الدمى.
+Du hast 1 Stern. Sterne liegen in Schubladen, Schränken und Truhen.|You have 1 star. Stars are hidden in drawers, cupboards and chests.|1 yıldızın var. Yıldızlar çekmecelerde, dolaplarda ve sandıklarda.|Tienes 1 estrella. Hay estrellas en cajones, armarios y cofres.|لديك نجمة واحدة. النجوم مخبأة في الأدراج والخزائن والصناديق.
+Du hast {} Sterne. Sterne liegen in Schubladen, Schränken und Truhen.|You have {} stars. Stars are hidden in drawers, cupboards and chests.|{} yıldızın var. Yıldızlar çekmecelerde, dolaplarda ve sandıklarda.|Tienes {} estrellas. Hay estrellas en cajones, armarios y cofres.|لديك {} نجوم. النجوم مخبأة في الأدراج والخزائن والصناديق.
+Tiere kaufen, jedes gibt es nur einmal|Buy pets, there is only one of each|Hayvan satın al, her birinden yalnızca bir tane var|Compra mascotas, solo hay una de cada|اشترِ حيوانات، يوجد واحد فقط من كل نوع
+Eigene Figuren|Your own figures|Kendi karakterlerin|Tus figuras|شخصياتك
+Platz für die {}. Figur|Slot for figure {}|{}. karakter için yer|Espacio para la figura {}|مكان للشخصية رقم {}
+Platz für noch eine|Slot for one more|Bir karakter daha için yer|Espacio para otra más|مكان لشخصية أخرى
+Deine Tiere|Your pets|Hayvanların|Tus mascotas|حيواناتك
+Deine Tiere: antippen ruft sie herbei|Your pets: tap to call them|Hayvanların: çağırmak için dokun|Tus mascotas: toca para llamarlas|حيواناتك: المس لتناديها
+Neue Orte|New places|Yeni yerler|Lugares nuevos|أماكن جديدة
+Name für {}|Name for {}|{} için isim|Nombre para {}|اسم لـ {}
+{} · {} Sterne|{} · {} stars|{} · {} yıldız|{} · {} estrellas|{} · {} نجوم
+{} · {} Münzen|{} · {} coins|{} · {} jeton|{} · {} monedas|{} · {} عملات
+{} · 1 Münze|{} · 1 coin|{} · 1 jeton|{} · 1 moneda|{} · عملة واحدة
+{} ({} Sterne)|{} ({} stars)|{} ({} yıldız)|{} ({} estrellas)|{} ({} نجوم)
+{} · {}|{} · {}|{} · {}|{} · {}|{} · {}
+{} Sterne|{} stars|{} yıldız|{} estrellas|{} نجوم
+{} Münzen|{} coins|{} jeton|{} monedas|{} عملات
+Dir fehlt noch 1 Stern. Schau in Schubladen, Schränken und Truhen nach.|You need 1 more star. Look in drawers, cupboards and chests.|1 yıldız daha gerek. Çekmecelere, dolaplara ve sandıklara bak.|Te falta 1 estrella. Mira en cajones, armarios y cofres.|تنقصك نجمة واحدة. ابحث في الأدراج والخزائن والصناديق.
+Dir fehlen noch {} Sterne. Schau in Schubladen, Schränken und Truhen nach.|You need {} more stars. Look in drawers, cupboards and chests.|{} yıldız daha gerek. Çekmecelere, dolaplara ve sandıklara bak.|Te faltan {} estrellas. Mira en cajones, armarios y cofres.|تنقصك {} نجوم. ابحث في الأدراج والخزائن والصناديق.
+{} ist jetzt offen!|{} is now open!|{} artık açık!|¡{} ya está abierto!|{} مفتوح الآن!
+{} gehört jetzt zu dir!|{} is yours now!|{} artık senin!|¡{} ya es tuyo!|{} أصبح لك الآن!
+{} wartet zu Hause im Garten auf dich.|{} is waiting for you in the garden at home.|{} evin bahçesinde seni bekliyor.|{} te espera en el jardín de casa.|{} بانتظارك في حديقة البيت.
+{} ist im Rucksack.|{} is in the backpack.|{} sırt çantasında.|{} está en la mochila.|{} في حقيبة الظهر.
+{} ist hier: {}.|{} is here: {}.|{} burada: {}.|{} está aquí: {}.|{} هنا: {}.
+{} ist unterwegs. Wo soll es hingehen?|{} is on the way. Where to?|{} yolda. Nereye gitsin?|{} está en camino. ¿Adónde vamos?|{} في الطريق. إلى أين نذهب؟
+Du kannst jetzt eine weitere eigene Figur erstellen.|You can now create another figure of your own.|Artık bir karakter daha oluşturabilirsin.|Ya puedes crear otra figura propia.|يمكنك الآن إنشاء شخصية أخرى.
+Zur Landkarte|To the map|Haritaya|Al mapa|إلى الخريطة
+Alles zeigen|Show all|Hepsini göster|Mostrar todo|أظهر الكل
+{}: Wohin?|{}: Where to?|{}: Nereye?|{}: ¿Adónde?|{}: إلى أين؟
+Andere Orte|Other places|Diğer yerler|Otros lugares|أماكن أخرى
+Laufen: Arme abwechselnd schwingen wie beim Gehen. Oder mit dem Griffknopf (Hände: Pinch) festhalten und dich ziehen. Kurz auf den Boden zielen und auslösen springt dorthin.|Walking: swing your arms in turn as if walking. Or hold the grip button (hands: pinch) and pull yourself. Point at the floor and press briefly to jump there.|Yürüme: yürür gibi kollarını sırayla salla. Ya da tutma düğmesine basılı tutup (elle: sıkıştır) kendini çek. Yere nişan alıp kısaca basınca oraya atlarsın.|Caminar: balancea los brazos como al andar. O mantén el botón de agarre (manos: pellizco) y tira de ti. Apunta al suelo y pulsa un momento para saltar allí.|المشي: حرّك ذراعيك بالتناوب كأنك تمشي. أو اضغط زر القبض (باليد: قرصة) واسحب نفسك. وجّه إلى الأرض واضغط سريعًا لتنتقل إليها.
+Tippe eine Figur an und dann auf einen Platz: Sie läuft hin. Oder geh als diese Figur hinein.|Tap a figure and then a spot: it walks there. Or step inside as that figure.|Bir karaktere, sonra bir yere dokun: oraya yürür. Ya da o karakter olarak içeri gir.|Toca una figura y luego un sitio: irá hasta allí. O entra como esa figura.|المس شخصية ثم مكانًا: ستمشي إليه. أو ادخل بدور هذه الشخصية.
+Frisur|Hairstyle|Saç modeli|Peinado|تسريحة الشعر
+Kurz|Short|Kısa|Corto|قصير
+Lang|Long|Uzun|Largo|طويل
+Zöpfe|Pigtails|Örgü|Coletas|ضفائر
+Locken|Curls|Kıvırcık|Rizos|مجعّد
+Dutt|Bun|Topuz|Moño|كعكة
+Stacheln|Spiky|Dik|De punta|شائك
+Keine|None|Yok|Ninguno|بدون
+Haarfarbe|Hair colour|Saç rengi|Color de pelo|لون الشعر
+Kleidung|Clothes|Kıyafet|Ropa|الملابس
+Shirt|Shirt|Tişört|Camiseta|قميص
+Streifen|Stripes|Çizgili|Rayas|مخطط
+Kleid|Dress|Elbise|Vestido|فستان
+Latzhose|Dungarees|Salopet|Peto|سالوبيت
+Farbe oben|Top colour|Üst rengi|Color de arriba|لون الأعلى
+Farbe unten|Bottom colour|Alt rengi|Color de abajo|لون الأسفل
+Farbe {}|Colour {}|Renk {}|Color {}|لون {}
+Haut|Skin|Ten|Piel|البشرة
+Augen|Eyes|Gözler|Ojos|العيون
+Gesicht|Face|Yüz|Cara|الوجه
+Fröhlich|Happy|Mutlu|Alegre|سعيد
+Lachend|Laughing|Gülen|Riendo|ضاحك
+Staunend|Amazed|Şaşkın|Asombrado|مندهش
+Größe|Size|Boy|Tamaño|الحجم
+Kind|Child|Çocuk|Niño|طفل
+Erwachsen|Adult|Yetişkin|Adulto|بالغ
+{} ({}) gehört zum Ort. Umziehen kannst du nur deine eigenen Figuren, bewegen aber alle.|{} ({}) belongs here. You can only dress your own figures, but you can move everyone.|{} ({}) buraya ait. Yalnızca kendi karakterlerini giydirebilirsin ama herkesi hareket ettirebilirsin.|{} ({}) es de aquí. Solo puedes vestir a tus figuras, pero puedes mover a todos.|{} ({}) من أهل المكان. يمكنك تغيير ملابس شخصياتك فقط، لكن يمكنك تحريك الجميع.
+Deine Figuren: {} von {} (bis zu 3 möglich)|Your figures: {} of {} (up to 3 possible)|Karakterlerin: {} / {} (en fazla 3)|Tus figuras: {} de {} (hasta 3 posibles)|شخصياتك: {} من {} (حتى 3)
+Deine Figuren: {} von {}|Your figures: {} of {}|Karakterlerin: {} / {}|Tus figuras: {} de {}|شخصياتك: {} من {}
+Neue Figur|New figure|Yeni karakter|Nueva figura|شخصية جديدة
+Zufall|Random|Rastgele|Al azar|عشوائي
+Versteckte Puppen: {} von {} gefunden|Hidden dolls: {} of {} found|Gizli bebekler: {} / {} bulundu|Muñecos escondidos: {} de {} encontrados|الدمى المخبأة: وجدت {} من {}
+• Jemand {}|• Someone {}|• Biri {}|• Alguien {}|• شخص {}
+raschelt im Garten von Zuhause|is rustling in the garden at home|evin bahçesinde hışırdıyor|hace ruido en el jardín de casa|يتحرك في حديقة البيت
+spielt Verstecken bei der Schule|is playing hide-and-seek at school|okulda saklambaç oynuyor|juega al escondite en la escuela|يلعب الغميضة عند المدرسة
+steckt im Kaufhaus in einem Karton|is in a box at the department store|mağazada bir kutunun içinde|está en una caja en los grandes almacenes|داخل صندوق في المتجر الكبير
+sitzt im Park im Gebüsch|is sitting in the bushes in the park|parkta çalıların içinde oturuyor|está entre los arbustos del parque|يجلس بين الشجيرات في الحديقة
+wohnt im Wald im hohlen Baum|lives in a hollow tree in the forest|ormanda kovuk bir ağaçta yaşıyor|vive en un árbol hueco del bosque|يسكن شجرة مجوفة في الغابة
+hat sich im Schwimmbad versteckt|is hiding at the pool|havuzda saklanıyor|se ha escondido en la piscina|يختبئ في المسبح
+ist irgendwo am Strand|is somewhere on the beach|plajda bir yerde|está en algún lugar de la playa|في مكان ما على الشاطئ
+steckt im Hotel in einem Karton|is in a box at the hotel|otelde bir kutunun içinde|está en una caja en el hotel|داخل صندوق في الفندق
+spielt Verstecken in der Skihütte|is playing hide-and-seek at the ski lodge|kayak evinde saklambaç oynuyor|juega al escondite en el refugio|يلعب الغميضة في كوخ التزلج
+friert im Winterland im hohlen Baum|is freezing in a hollow tree in the winter park|kış parkında kovuk ağaçta üşüyor|tiene frío en un árbol hueco del parque de invierno|يشعر بالبرد في شجرة مجوفة في ساحة الشتاء
+Hier raschelt nur der Wind.|It's only the wind.|Bu sadece rüzgâr.|Solo es el viento.|إنها الريح فقط.
+{} gefunden! {} von {} Puppen.|Found {}! {} of {} dolls.|{} bulundu! {} / {} bebek.|¡Has encontrado a {}! {} de {} muñecos.|وجدت {}! {} من {} دمى.
+{} gefunden. Jetzt hast du alle Puppen!|Found {}. Now you have all the dolls!|{} bulundu. Artık bütün bebekler sende!|Has encontrado a {}. ¡Ya tienes todos los muñecos!|وجدت {}. لديك الآن كل الدمى!
+Rucksack|Backpack|Sırt çantası|Mochila|حقيبة الظهر
+Möbel|Furniture|Mobilya|Muebles|أثاث
+Technik|Devices|Cihazlar|Aparatos|أجهزة
+Essen|Food|Yiyecek|Comida|طعام
+Spielzeug|Toys|Oyuncak|Juguetes|ألعاب
+Verkleiden|Dress up|Kostüm|Disfraces|تنكر
+Draußen|Outdoors|Dışarısı|Exterior|في الخارج
+Garten & Tiere|Garden & pets|Bahçe ve hayvanlar|Jardín y mascotas|الحديقة والحيوانات
+Antippen zum Hinstellen|Tap to place|Yerleştirmek için dokun|Toca para colocar|المس للوضع
+Antippen zum Auspacken|Tap to unpack|Çıkarmak için dokun|Toca para sacar|المس للإخراج
+Der Rucksack ist leer. Tippe eine Figur, ein Tier oder etwas Kleines an und wähle „Einpacken“, um es an einen anderen Ort mitzunehmen.|The backpack is empty. Tap a figure, a pet or something small and choose "Pack" to take it to another place.|Sırt çantası boş. Bir karaktere, hayvana ya da küçük bir şeye dokun ve başka yere götürmek için "Paketle"yi seç.|La mochila está vacía. Toca una figura, una mascota o algo pequeño y elige "Guardar" para llevarlo a otro lugar.|حقيبة الظهر فارغة. المس شخصية أو حيوانًا أو شيئًا صغيرًا واختر «احزم» لتأخذه إلى مكان آخر.
+Aussehen der Figuren|Look of the figures|Karakterlerin görünümü|Aspecto de las figuras|مظهر الشخصيات
+Anime|Anime|Anime|Anime|أنمي
+Puppe|Doll|Bebek|Muñeco|دمية
+Tageszeit|Time of day|Günün saati|Momento del día|وقت اليوم
+Tag|Day|Gündüz|Día|نهار
+Nacht|Night|Gece|Noche|ليل
+Ton|Sound|Ses|Sonido|الصوت
+An|On|Açık|Sí|تشغيل
+Aus|Off|Kapalı|No|إيقاف
+Sprache|Language|Dil|Idioma|اللغة
+Vorlesen|Read aloud|Sesli oku|Leer en voz alta|القراءة بصوت عالٍ
+Spielstand wird auf diesem Gerät automatisch gespeichert.|The game is saved on this device automatically.|Oyun bu cihazda otomatik kaydedilir.|La partida se guarda sola en este dispositivo.|تُحفظ اللعبة تلقائيًا على هذا الجهاز.
+Neu anfangen|Start over|Baştan başla|Empezar de nuevo|ابدأ من جديد
+Wirklich alles zurücksetzen? Eigene Figuren verschwinden. Rückgängig geht nur, solange das Spiel offen ist.|Really reset everything? Your figures will disappear. Undo only works while the game is open.|Her şey sıfırlansın mı? Karakterlerin kaybolur. Geri alma yalnızca oyun açıkken çalışır.|¿Reiniciar todo? Tus figuras desaparecerán. Solo se puede deshacer mientras el juego esté abierto.|هل تريد إعادة كل شيء؟ ستختفي شخصياتك. التراجع ممكن فقط ما دامت اللعبة مفتوحة.
+Ja, neu anfangen|Yes, start over|Evet, baştan başla|Sí, empezar de nuevo|نعم، ابدأ من جديد
+Reinschlüpfen|Become this figure|Karaktere gir|Ser esta figura|تقمّص الشخصية
+Aufsetzen|Put on|Tak|Ponerse|البس
+Folgen|Follow|Takip et|Seguir|اتبعني
+Nicht mehr folgen|Stop following|Takibi bırak|Dejar de seguir|توقف عن الاتباع
+Anziehen|Dress|Giydir|Vestir|تغيير الملابس
+Drehen|Turn|Döndür|Girar|تدوير
+Einpacken|Pack|Paketle|Guardar|احزم
+Weg|Remove|Kaldır|Quitar|إزالة
+Geben|Give|Ver|Dar|أعطِ
+In den Wagen|Into the cart|Arabaya koy|Al carrito|إلى العربة
+Zurücklegen|Put back|Geri koy|Devolver|أعد إلى الرف
+Du bist jetzt {}. Laufen mit WASD, ziehen zum Umschauen.|You are {} now. Walk with WASD, drag to look around.|Artık {} oldun. WASD ile yürü, bakmak için sürükle.|Ahora eres {}. Camina con WASD y arrastra para mirar.|أنت الآن {}. امشِ بأزرار WASD واسحب لتنظر حولك.
+Du bist jetzt {}. Links laufen, ziehen zum Umschauen.|You are {} now. Walk on the left, drag to look around.|Artık {} oldun. Solda yürü, bakmak için sürükle.|Ahora eres {}. Camina a la izquierda y arrastra para mirar.|أنت الآن {}. امشِ من اليسار واسحب لتنظر حولك.
+{} folgt jetzt {}.|{} now follows {}.|{} artık {} karakterini takip ediyor.|{} ahora sigue a {}.|{} يتبع الآن {}.
+Da komme ich nicht hin.|I can't get there.|Oraya gidemiyorum.|No puedo llegar allí.|لا أستطيع الوصول إلى هناك.
+Igitt, das ist noch roh!|Yuck, it's still raw!|Iyy, bu hâlâ çiğ!|¡Puaj, todavía está crudo!|يع، ما زال نيئًا!
+Hier in der Vorschau ist VR gesperrt. Öffne das Spiel in der Brille über deine eigene Adresse.|VR is blocked in this preview. Open the game in the headset from its own address.|VR bu önizlemede kapalı. Oyunu gözlükte kendi adresinden aç.|La VR está bloqueada en esta vista previa. Abre el juego en las gafas desde su propia dirección.|الواقع الافتراضي محظور في هذه المعاينة. افتح اللعبة في النظارة من عنوانها الخاص.
+VR konnte nicht starten: {}|VR could not start: {}|VR başlatılamadı: {}|No se pudo iniciar la VR: {}|تعذّر تشغيل الواقع الافتراضي: {}
+Name|Name|İsim|Nombre|الاسم
+Oma|Grandma|Büyükanne|Abuela|الجدة
+Papa|Dad|Baba|Papá|الأب
+Lehrerin|Teacher|Öğretmen|Profesora|معلمة
+Musiklehrer|Music teacher|Müzik öğretmeni|Profesor de música|معلم الموسيقى
+Schülerin|Student|Öğrenci|Alumna|تلميذة
+Schüler|Student|Öğrenci|Alumno|تلميذ
+Verkäufer|Shop assistant|Satıcı|Vendedor|بائع
+Kassiererin|Cashier|Kasiyer|Cajera|أمينة الصندوق
+Kundin|Customer|Müşteri|Clienta|زبونة
+Kunde|Customer|Müşteri|Cliente|زبون
+Koch|Cook|Aşçı|Cocinero|طباخ
+Köchin|Cook|Aşçı|Cocinera|طباخة
+spielt gern|loves to play|oyun oynamayı sever|le encanta jugar|يحب اللعب
+rodelt gern|loves sledding|kızak kaymayı sever|le encantan los trineos|يحب التزلج
+Polizist|Police officer|Polis memuru|Policía|شرطي
+Kommissarin|Inspector|Komiser|Inspectora|مفتشة
+Gärtner|Gardener|Bahçıvan|Jardinero|بستاني
+Förster|Forest ranger|Orman korucusu|Guardabosques|حارس الغابة
+Tierpflegerin|Pet keeper|Hayvan bakıcısı|Cuidadora de animales|مربية الحيوانات
+Ärztin|Doctor|Doktor|Doctora|طبيبة
+Krankenpfleger|Nurse|Hemşire|Enfermero|ممرض
+Bademeister|Lifeguard|Cankurtaran|Socorrista|منقذ
+Urlauberin|Holidaymaker|Tatilci|Veraneante|سائحة
+Hotelchef|Hotel manager|Otel müdürü|Director del hotel|مدير الفندق
+Hüttenwirtin|Lodge keeper|Kayak evi işletmecisi|Encargada del refugio|صاحبة الكوخ
+Fußballtrainerin|Soccer coach|Futbol antrenörü|Entrenadora de fútbol|مدربة كرة القدم
+Wanderin|Hiker|Yürüyüşçü|Excursionista|متنزهة
+Badegast|Swimmer|Yüzücü|Bañista|سبّاح
+Hotelgast|Hotel guest|Otel misafiri|Huésped|نزيل الفندق
+zu Besuch|visiting|ziyarette|de visita|في زيارة
+Tisch|Table|Masa|Mesa|طاولة
+Schultisch|School desk|Okul sırası|Pupitre|مقعد دراسي
+Stuhl|Chair|Sandalye|Silla|كرسي
+Hocker|Stool|Tabure|Taburete|كرسي صغير
+Sofa|Sofa|Kanepe|Sofá|أريكة
+Bett|Bed|Yatak|Cama|سرير
+Nachttisch|Nightstand|Komodin|Mesita de noche|منضدة سرير
+Lowboard|Sideboard|Konsol|Aparador|خزانة منخفضة
+Bücherregal|Bookshelf|Kitaplık|Estantería|رف كتب
+Wandbord|Wall shelf|Duvar rafı|Repisa|رف حائط
+Teppich|Rug|Halı|Alfombra|سجادة
+Pflanze|Plant|Bitki|Planta|نبتة
+Parkbank|Bench|Bank|Banco|مقعد حديقة
+Küchenschrank|Kitchen cupboard|Mutfak dolabı|Armario de cocina|خزانة مطبخ
+Kühlschrank|Fridge|Buzdolabı|Nevera|ثلاجة
+Kleiderschrank|Wardrobe|Gardırop|Armario|خزانة ملابس
+Herd|Stove|Ocak|Cocina de fuego|موقد
+Spüle|Sink|Evye|Fregadero|مغسلة
+Waschbecken|Washbasin|Lavabo|Lavabo|حوض غسيل
+Badewanne|Bathtub|Küvet|Bañera|حوض استحمام
+Klo|Toilet|Tuvalet|Váter|مرحاض
+Fernseher|TV|Televizyon|Televisor|تلفاز
+Radio|Radio|Radyo|Radio|راديو
+Deckenlampe|Ceiling lamp|Tavan lambası|Lámpara de techo|مصباح سقف
+Stehlampe|Floor lamp|Ayaklı lamba|Lámpara de pie|مصباح أرضي
+Nachtlampe|Night light|Gece lambası|Lámpara de noche|مصباح ليلي
+Tafel|Blackboard|Yazı tahtası|Pizarra|سبورة
+Topf|Pot|Tencere|Olla|قدر
+Pfanne|Pan|Tava|Sartén|مقلاة
+Teller|Plate|Tabak|Plato|صحن
+Tasse|Cup|Fincan|Taza|كوب
+Ei|Egg|Yumurta|Huevo|بيضة
+Wurst|Sausage|Sosis|Salchicha|نقانق
+Tomate|Tomato|Domates|Tomate|طماطم
+Möhre|Carrot|Havuç|Zanahoria|جزرة
+Käse|Cheese|Peynir|Queso|جبن
+Brot|Bread|Ekmek|Pan|خبز
+Apfel|Apple|Elma|Manzana|تفاحة
+Banane|Banana|Muz|Plátano|موزة
+Orange|Orange|Portakal|Naranja|برتقالة
+Kuchen|Cake|Pasta|Pastel|كعكة
+Eis|Ice cream|Dondurma|Helado|مثلجات
+Milch|Milk|Süt|Leche|حليب
+Saft|Juice|Meyve suyu|Zumo|عصير
+Kekse|Cookies|Kurabiye|Galletas|بسكويت
+Nudeln|Pasta|Makarna|Pasta|معكرونة
+Schokolade|Chocolate|Çikolata|Chocolate|شوكولاتة
+Joghurt|Yoghurt|Yoğurt|Yogur|زبادي
+Ball|Ball|Top|Pelota|كرة
+Bauklotz|Building block|Yapı küpü|Bloque|مكعب
+Teddy|Teddy bear|Oyuncak ayı|Osito|دبدوب
+Badeente|Rubber duck|Banyo ördeği|Patito de goma|بطة مطاطية
+Buch|Book|Kitap|Libro|كتاب
+Gitarre|Guitar|Gitar|Guitarra|غيتار
+Luftballon|Balloon|Balon|Globo|بالون
+Geschenk|Present|Hediye|Regalo|هدية
+Tannenbaum|Fir tree|Çam ağacı|Abeto|شجرة تنوب
+Schatztruhe|Treasure chest|Hazine sandığı|Cofre del tesoro|صندوق كنز
+Strohhut|Straw hat|Hasır şapka|Sombrero de paja|قبعة قش
+Krone|Crown|Taç|Corona|تاج
+Mütze|Beanie|Bere|Gorro|قبعة صوفية
+Brille|Glasses|Gözlük|Gafas|نظارة
+Hasenohren|Bunny ears|Tavşan kulakları|Orejas de conejo|أذنا أرنب
+Polizeimütze|Police cap|Polis şapkası|Gorra de policía|قبعة شرطي
+Kochmütze|Chef's hat|Aşçı şapkası|Gorro de cocinero|قبعة طباخ
+Rutsche|Slide|Kaydırak|Tobogán|زحليقة
+Schaukel|Swing|Salıncak|Columpio|أرجوحة
+Karussell|Merry-go-round|Atlıkarınca|Tiovivo|دوّامة
+Sandkasten|Sandbox|Kum havuzu|Arenero|صندوق رمل
+Baum|Tree|Ağaç|Árbol|شجرة
+Eisstand|Ice cream stand|Dondurma tezgâhı|Puesto de helados|كشك مثلجات
+Tierkorb|Pet basket|Hayvan sepeti|Cesta de mascota|سلة الحيوان
+Tierhütte|Pet house|Hayvan kulübesi|Caseta|بيت الحيوان
+Futternapf|Food bowl|Mama kabı|Comedero|وعاء الطعام
+Kratzbaum|Cat tree|Kedi ağacı|Rascador|شجرة القطط
+Laterne|Lantern|Fener|Farol|فانوس
+Staffelei|Easel|Şövale|Caballete|حامل لوحات
+Klavier|Piano|Piyano|Piano|بيانو
+Trommel|Drum|Davul|Tambor|طبل
+Spiegel|Mirror|Ayna|Espejo|مرآة
+Kinoleinwand|Cinema screen|Sinema perdesi|Pantalla de cine|شاشة سينما
+Baumstumpf|Tree stump|Ağaç kütüğü|Tocón|جذع شجرة
+Picknickdecke|Picnic blanket|Piknik örtüsü|Manta de picnic|بطانية نزهة
+Fußballtor|Soccer goal|Futbol kalesi|Portería|مرمى
+Zelt|Tent|Çadır|Tienda de campaña|خيمة
+Lagerfeuer|Campfire|Kamp ateşi|Hoguera|نار المخيم
+Busch|Bush|Çalı|Arbusto|شجيرة
+Schilf|Reeds|Sazlık|Juncos|قصب
+Laubhaufen|Pile of leaves|Yaprak yığını|Montón de hojas|كومة أوراق
+Hohler Baum|Hollow tree|Kovuk ağaç|Árbol hueco|شجرة مجوفة
+Karton|Cardboard box|Karton kutu|Caja de cartón|صندوق كرتون
+Nest|Nest|Yuva|Nido|عش
+Sonnenliege|Sun lounger|Şezlong|Tumbona|كرسي شمس
+Sonnenschirm|Parasol|Güneş şemsiyesi|Sombrilla|مظلة شمس
+Schwimmring|Swim ring|Can simidi|Flotador|عوامة
+Palme|Palm tree|Palmiye|Palmera|نخلة
+Sandburg|Sandcastle|Kumdan kale|Castillo de arena|قلعة رملية
+Sprungturm|Diving tower|Atlama kulesi|Trampolín|برج القفز
+Schneemann|Snowman|Kardan adam|Muñeco de nieve|رجل ثلج
+Iglu|Igloo|İglo|Iglú|كوخ ثلجي
+Schlitten|Sled|Kızak|Trineo|مزلجة
+Schneetanne|Snowy fir|Karlı çam|Abeto nevado|شجرة تنوب ثلجية
+Kamin|Fireplace|Şömine|Chimenea|مدفأة
+Einkaufswagen|Shopping cart|Alışveriş arabası|Carrito|عربة تسوق
+Kassenband|Checkout belt|Kasa bandı|Cinta de caja|سير الصندوق
+Warenregal|Grocery shelf|Ürün rafı|Estante de productos|رف البضائع
+Obststand|Fruit stand|Meyve tezgâhı|Puesto de fruta|كشك الفواكه
+Kühlregal|Chilled shelf|Soğutmalı raf|Estante refrigerado|رف مبرّد
+Stern|Star|Yıldız|Estrella|نجمة
+Schlüssel|Key|Anahtar|Llave|مفتاح
+Uhr|Watch|Saat|Reloj|ساعة
+Trillerpfeife|Whistle|Düdük|Silbato|صافرة
+Brief|Letter|Mektup|Carta|رسالة
+Tasche|Bag|Çanta|Bolso|حقيبة
+Lupe|Magnifying glass|Büyüteç|Lupa|عدسة مكبرة
+Muschel|Shell|Deniz kabuğu|Concha|صدفة
+Papierkugel|Paper ball|Kâğıt topu|Bola de papel|كرة ورق
+Blatt|Leaf|Yaprak|Hoja|ورقة شجر
+Pilz|Mushroom|Mantar|Seta|فطر
+Blume|Flower|Çiçek|Flor|زهرة
+Schneeball|Snowball|Kartopu|Bola de nieve|كرة ثلج
+Katze|Cat|Kedi|Gato|قطة
+Hund|Dog|Köpek|Perro|كلب
+Hase|Rabbit|Tavşan|Conejo|أرنب
+Igel|Hedgehog|Kirpi|Erizo|قنفذ
+Fuchs|Fox|Tilki|Zorro|ثعلب
+Schildkröte|Turtle|Kaplumbağa|Tortuga|سلحفاة
+Küken|Chick|Civciv|Pollito|كتكوت
+Papagei|Parrot|Papağan|Loro|ببغاء
+Mini-Einhorn|Mini unicorn|Mini tek boynuzlu at|Mini unicornio|وحيد القرن الصغير
+Baby-Drache|Baby dragon|Bebek ejderha|Bebé dragón|تنين صغير
+Münzen|Coins|Jeton|Monedas|عملات
+Sterne tauschen|Swap stars|Yıldız değiştir|Cambiar estrellas|استبدل النجوم
+Münzen gibt es für Aufgaben. Du kannst auch Sterne tauschen.|You earn coins by helping people. You can also swap stars.|Görev yaparak jeton kazanırsın. Yıldız da değiştirebilirsin.|Ganas monedas ayudando. También puedes cambiar estrellas.|تكسب العملات بإنجاز المهام. ويمكنك أيضًا استبدال النجوم.
+{} Stern gegen {} Münzen|{} star for {} coins|{} yıldıza {} jeton|{} estrella por {} monedas|{} نجمة مقابل {} عملات
+{} Sterne gegen {} Münzen|{} stars for {} coins|{} yıldıza {} jeton|{} estrellas por {} monedas|{} نجوم مقابل {} عملات
+Dir fehlt noch 1 Münze. Hilf jemandem oder tausche Sterne.|You need 1 more coin. Help someone or swap stars.|1 jeton daha gerek. Birine yardım et ya da yıldız değiştir.|Te falta 1 moneda. Ayuda a alguien o cambia estrellas.|تنقصك عملة واحدة. ساعد أحدًا أو استبدل النجوم.
+Dir fehlen noch {} Münzen. Hilf jemandem oder tausche Sterne.|You need {} more coins. Help someone or swap stars.|{} jeton daha gerek. Birine yardım et ya da yıldız değiştir.|Te faltan {} monedas. Ayuda a alguien o cambia estrellas.|تنقصك {} عملات. ساعد أحدًا أو استبدل النجوم.
+Bezahlen|Pay|Öde|Pagar|ادفع
+Dein Einkauf: {} Teile, zusammen {} Münzen. Du hast {}.|Your shopping: {} items, {} coins in total. You have {}.|Alışverişin: {} ürün, toplam {} jeton. Sende {} var.|Tu compra: {} artículos, {} monedas en total. Tienes {}.|مشترياتك: {} قطع، المجموع {} عملات. لديك {}.
+Der Einkaufswagen ist leer. Tippe Waren an und wähle „In den Wagen“.|The cart is empty. Tap goods and choose "Into the cart".|Araba boş. Ürünlere dokun ve "Arabaya koy"u seç.|El carrito está vacío. Toca productos y elige "Al carrito".|العربة فارغة. المس البضائع واختر «إلى العربة».
+Eingekauft! Alles ist jetzt im Rucksack.|All paid! Everything is in your backpack now.|Alışveriş tamam! Hepsi artık sırt çantanda.|¡Compra hecha! Todo está ahora en la mochila.|تم الشراء! كل شيء الآن في حقيبة الظهر.
+Erst an der Kasse bezahlen!|Pay at the checkout first!|Önce kasada öde!|¡Primero paga en la caja!|ادفع عند الصندوق أولًا!
+Dein Rabatt: {} Prozent auf den nächsten Kauf|Your discount: {} percent off your next purchase|İndirimin: bir sonraki alışverişte yüzde {}|Tu descuento: {} por ciento en la próxima compra|خصمك: {} بالمئة على الشراء التالي
+Code einlösen|Redeem code|Kodu kullan|Canjear código|استخدم الرمز
+Code eingeben|Enter code|Kodu gir|Introduce el código|أدخل الرمز
+Codes kannst du am Handy oder PC eingeben, nicht in der Brille.|You can enter codes on a phone or PC, not in the headset.|Kodları telefonda ya da bilgisayarda girebilirsin, gözlükte değil.|Los códigos se introducen en el móvil o el PC, no en las gafas.|يمكنك إدخال الرموز على الهاتف أو الحاسوب، وليس في النظارة.
+Diesen Code gibt es nicht.|This code doesn't exist.|Böyle bir kod yok.|Ese código no existe.|هذا الرمز غير موجود.
+Dieser Code wurde schon benutzt.|This code has already been used.|Bu kod zaten kullanıldı.|Ese código ya se ha usado.|هذا الرمز مستخدم من قبل.
+Dieser Code ist abgelaufen.|This code has expired.|Bu kodun süresi doldu.|Ese código ha caducado.|انتهت صلاحية هذا الرمز.
+Das hat gerade nicht geklappt. Versuch es später noch einmal.|That didn't work just now. Try again later.|Şu an olmadı. Daha sonra tekrar dene.|Ahora no ha funcionado. Inténtalo más tarde.|لم ينجح ذلك الآن. حاول مرة أخرى لاحقًا.
+Code eingelöst: {}|Code redeemed: {}|Kod kullanıldı: {}|Código canjeado: {}|تم استخدام الرمز: {}
+{} Prozent Rabatt|{} percent off|Yüzde {} indirim|{} por ciento de descuento|خصم {} بالمئة
+Geschenk für dich: {}|A present for you: {}|Sana hediye: {}|Un regalo para ti: {}|هدية لك: {}
+Online|Online|Çevrimiçi|En línea|عبر الإنترنت
+Online ist an: Spielername, Sterne, Münzen und Spielzeit gehen an den Betreiber. Dafür gibt es Geschenke und Codes.|Online is on: player name, stars, coins and play time are sent to the operator. In return there are presents and codes.|Çevrimiçi açık: oyuncu adı, yıldız, jeton ve oyun süresi işletmeciye gönderilir. Karşılığında hediyeler ve kodlar var.|En línea activado: el nombre, las estrellas, las monedas y el tiempo de juego se envían al operador. A cambio hay regalos y códigos.|الاتصال مفعّل: يُرسل اسم اللاعب والنجوم والعملات ووقت اللعب إلى المشغّل. في المقابل توجد هدايا ورموز.
+Online ist aus: Nichts verlässt dieses Gerät. Zum Einschalten bitte einen Erwachsenen fragen.|Online is off: nothing leaves this device. Ask a grown-up before turning it on.|Çevrimiçi kapalı: bu cihazdan hiçbir şey gönderilmez. Açmadan önce bir yetişkine sor.|En línea desactivado: nada sale de este dispositivo. Pregunta a un adulto antes de activarlo.|الاتصال متوقف: لا شيء يغادر هذا الجهاز. اسأل شخصًا بالغًا قبل التشغيل.
+Spielername|Player name|Oyuncu adı|Nombre de jugador|اسم اللاعب
+Ja, mache ich!|Yes, I'll do it!|Evet, yaparım!|¡Sí, lo hago!|نعم، سأفعل ذلك!
+Später|Later|Sonra|Más tarde|لاحقًا
+Andere Aufgabe|Another task|Başka görev|Otra tarea|مهمة أخرى
+Weiter|Continue|Devam|Seguir|متابعة
+Danke!|Thank you!|Teşekkürler!|¡Gracias!|شكرًا!
+Geschafft!|You did it!|Başardın!|¡Conseguido!|أحسنت!
+Super gemacht!|Great job!|Harika iş!|¡Buen trabajo!|عمل رائع!
+Toll geholfen!|What a big help!|Harika yardım ettin!|¡Qué gran ayuda!|مساعدة رائعة!
+Extra-Stern!|Extra star!|Ekstra yıldız!|¡Estrella extra!|نجمة إضافية!
+Für {}|For {}|{} için|Para {}|من أجل {}
+Für {}: {} von {}|For {}: {} of {}|{} için: {} / {}|Para {}: {} de {}|من أجل {}: {} من {}
+{} von {}|{} of {}|{} / {}|{} de {}|{} من {}
+Hallo! Schön, dass du da bist.|Hello! Nice to see you.|Merhaba! Seni görmek güzel.|¡Hola! Me alegro de verte.|مرحبًا! سعيد برؤيتك.
+Was für ein schöner Tag!|What a lovely day!|Ne güzel bir gün!|¡Qué día tan bonito!|يا له من يوم جميل!
+Hast du schon einen Stern gefunden?|Have you found a star yet?|Hiç yıldız buldun mu?|¿Ya has encontrado una estrella?|هل وجدت نجمة بعد؟
+Ich habe gerade viel zu tun.|I'm quite busy right now.|Şu an çok işim var.|Ahora tengo mucho que hacer.|أنا مشغول الآن.
+Schau mal in die Schubladen, da ist manchmal etwas drin.|Check the drawers, sometimes there's something inside.|Çekmecelere bak, bazen içinde bir şey olur.|Mira en los cajones, a veces hay algo dentro.|انظر في الأدراج، أحيانًا يوجد شيء بداخلها.
+Bis bald!|See you soon!|Yakında görüşürüz!|¡Hasta pronto!|إلى اللقاء!
+Du hilfst gerade {}. Mach das zuerst fertig!|You're helping {} right now. Finish that first!|Şu an {} için çalışıyorsun. Önce onu bitir!|Ahora estás ayudando a {}. ¡Termina eso primero!|أنت تساعد {} الآن. أنجز ذلك أولًا!
+Das Spiel lädt …|Loading the game …|Oyun yükleniyor …|Cargando el juego …|جارٍ تحميل اللعبة …
+Laufen|Walk|Yürü|Caminar|المشي
+Schließen|Close|Kapat|Cerrar|إغلاق
+Jedes Tier braucht Futter und Pflege. Überlege gut, wie viele du versorgen kannst.|Every pet needs food and care. Think about how many you can look after.|Her hayvanın mamaya ve bakıma ihtiyacı var. Kaç tanesine bakabileceğini iyi düşün.|Cada mascota necesita comida y cuidados. Piensa bien cuántas puedes atender.|كل حيوان يحتاج إلى الطعام والرعاية. فكر جيدًا كم حيوانًا يمكنك الاعتناء به.
+satt {} %, gepflegt {} %|fed {} %, groomed {} %|tokluk %{}, bakım %{}|comida {} %, cuidado {} %|الشبع {}٪، العناية {}٪
+Füttern|Feed|Besle|Dar de comer|أطعم
+Bürsten|Brush|Tara|Cepillar|مشّط
+{} hat Hunger.|{} is hungry.|{} acıktı.|{} tiene hambre.|{} جائع.
+{} möchte gebürstet werden.|{} wants to be brushed.|{} taranmak istiyor.|{} quiere que lo cepillen.|{} يريد التمشيط.
+{} braucht dringend Hilfe, sonst kommt Rana!|{} needs help urgently, or Rana will come!|{} acil yardım bekliyor, yoksa Rana gelecek!|¡{} necesita ayuda urgente o vendrá Rana!|{} يحتاج إلى مساعدة عاجلة وإلا ستأتي رنا!
+{} ist satt.|{} is full.|{} tok.|{} está lleno.|{} شبعان.
+{} mag das nicht. Richtig ist: {}.|{} doesn't like that. The right food is: {}.|{} bunu sevmiyor. Doğrusu: {}.|A {} no le gusta eso. Lo correcto es: {}.|{} لا يحب ذلك. الطعام المناسب: {}.
+Kein {} da. Im Tierladen kannst du welches kaufen.|No {} here. You can buy some at the pet shop.|{} yok. Evcil hayvan dükkânından alabilirsin.|No hay {}. Puedes comprarlo en la tienda de mascotas.|لا يوجد {}. يمكنك شراؤه من متجر الحيوانات.
+{} war zu lange allein und wohnt jetzt bei Rana im Tierladen. Dort kannst du es zurückholen.|{} was alone too long and now lives with Rana at the pet shop. You can bring it back in the shop.|{} çok uzun süre yalnız kaldı ve artık evcil hayvan dükkânında Rana'nın yanında. Mağazadan geri alabilirsin.|{} estuvo solo demasiado tiempo y ahora vive con Rana en la tienda de mascotas. Puedes recuperarlo en la tienda.|بقي {} وحيدًا طويلًا ويعيش الآن مع رنا في متجر الحيوانات. يمكنك استعادته من المتجر.
+Bei Rana: Tiere zurückholen|With Rana: bring pets back|Rana'nın yanında: geri al|Con Rana: recuperar mascotas|عند رنا: استعد حيواناتك
+Tiere ansehen|See the pets|Hayvanlara bak|Ver mascotas|شاهد الحيوانات
+Fleischfutter|Meat food|Etli mama|Comida de carne|طعام اللحم
+Grünfutter|Green food|Yeşil yem|Forraje verde|طعام أخضر
+Körnerfutter|Seed food|Tahıl yemi|Comida de semillas|طعام الحبوب
+Zauberfutter|Magic food|Sihirli mama|Comida mágica|طعام سحري
+Futterregal|Pet food shelf|Mama rafı|Estante de comida|رف طعام الحيوانات
+Tierfutter|Pet food|Hayvan maması|Comida para mascotas|طعام الحيوانات
+1 Stern|1 star|1 yıldız|1 estrella|نجمة واحدة
+1 Münze|1 coin|1 jeton|1 moneda|عملة واحدة
++ {} Münzen|+ {} coins|+ {} jeton|+ {} monedas|+ {} عملات
+{} + {}|{} + {}|{} + {}|{} + {}|{} + {}
+Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
+Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
+Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
+Dr. {}|Dr {}|Dr. {}|Dra. {}|الدكتورة {}
+Kommissarin {}|Inspector {}|Komiser {}|Inspectora {}|المفتشة {}
+Polizist {}|Officer {}|Polis {}|Agente {}|الشرطي {}
+Pfleger {}|Nurse {}|Hemşire {}|Enfermero {}|الممرض {}
+Gärtner {}|Gardener {}|Bahçıvan {}|Jardinero {}|البستاني {}
+Trainerin {}|Coach {}|Antrenör {}|Entrenadora {}|المدربة {}
+`;
+const exakt={},muster=[];
+for(const z of TEXTE.trim().split('\n')){const s=z.split('|');if(s.length!==5)throw new Error('Übersetzung unvollständig: '+z);if(s[0].includes('{}')){const fest=s[0].replaceAll('{}','').length;muster.push({s,fest,r:new RegExp('^'+s[0].split('{}').map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$')})}else exakt[s[0]]=s}
+muster.sort((a,b)=>(b.s[0][0]==='+')-(a.s[0][0]==='+')||b.fest-a.fest);
+let sp='de',cache={};export const fehlend=new Set;
+export const sprache=()=>sp;
+export function setzeSprache(s){sp=SPRACHEN[s]?s:'de';cache={};return sp}
+/* L: übersetzt einen fertigen deutschen Text, auch mit eingesetzten Werten */
+export function L(t){t=String(t??'');if(sp==='de'||!t)return t;if(t in cache)return cache[t];const n=REIHE.indexOf(sp);let r=exakt[t]?.[n];
+  if(r===undefined)for(const m of muster){const x=t.match(m.r);if(x){let i=1;r=m.s[n].replace(/\{\}/g,()=>L(x[i++]));break}}
+  if(r===undefined){const x=t.match(/^(.+) (\d+)$/);if(x)r=L(x[1])+' '+x[2]}
+  if(r===undefined){r=t;if(/[a-zäöüß]{2}/i.test(t))fehlend.add(t)}return cache[t]=r}
+export const kennt=t=>!!exakt[t];

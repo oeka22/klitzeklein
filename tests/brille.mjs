@@ -1,0 +1,15 @@
+// Sprechblase, Kasse, Siegerehrung und Gesprächsabstand in der Brille
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(360,280,true);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);let z;
+await p.waitForSelector('#vr:not([hidden])');await E(()=>{dev.position.set(.2,1.5,.3);dev.controllers.right.position.set(.4,1.2,0);dev.controllers.left.position.set(0,1.1,0);window.V3=KK.T.Vector3;window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);
+ window.aimAt=(v,s='right')=>{const l=KK.rig.worldToLocal(v.clone()),c=dev.controllers[s],h=KK.hands.find(h=>h.src?.handedness===s),from=new V3(c.position.x,c.position.y,c.position.z),m=new KK.T.Matrix4().lookAt(from,l,new V3(0,1,0)),q=new KK.T.Quaternion().setFromRotationMatrix(m);c.quaternion.set(q.x,q.y,q.z,q.w)}});
+await p.click('#vr');await W(4000);
+await E(()=>{KK.goPlace('schule');KK.setMode('life')});await W(2500);
+for(const nah of[true,false]){z=await E(async nah=>{const f=N('Frau Lind'),k=KK.wp(KK.cam);KK.blaseZu();KK.dispatch({t:'put',id:f.id,place:'schule',parent:null,slot:null,p:[k.x+(nah?.3:1.2),.1,k.z-(nah?.4:1.6)],r:0,d:0},'still');await new Promise(r=>setTimeout(r,400));KK.ansprechen(f.id);await new Promise(r=>setTimeout(r,6000));const c=KK.wp(KK.cam),q=KK.wp(KK.V[f.id]),x=KK.wp(KK.xb),g=new V3(0,0,-1).applyQuaternion(KK.cam.getWorldQuaternion(new KK.T.Quaternion()));return{mode:KK.mode,abstand:Math.hypot(c.x-q.x,c.z-q.z),blase:KK.xb.visible,weg:x.distanceTo(c),winkel:x.sub(c).normalize().angleTo(g),dom:document.getElementById('blase').hidden}},nah);pruefe('Blase in der Brille, Leseabstand '+(nah?'(stand zu nah)':'(stand normal)'),z.blase&&z.dom&&z.abstand>1.2&&z.weg>.7&&z.weg<1.3&&z.winkel<.8,z)}
+await E(()=>{const c=KK.xb.material.map.image;window.bild=c.toDataURL()});{const fs=await import('fs');fs.writeFileSync('b1.png',Buffer.from((await E(()=>bild)).split(',')[1],'base64'))}await p.screenshot({path:'b2.png'});
+// Knopf „Ja, mache ich!“ mit dem Strahl
+await E(()=>{const m=KK.xb;m.updateWorldMatrix(true,false);aimAt(m.localToWorld(new V3(-.7*.35,-.392*(470/560-.5),0)))});await W(900);await E(()=>dev.controllers.right.updateButtonValue('trigger',1));await W(500);await E(()=>dev.controllers.right.updateButtonValue('trigger',0));await W(500);
+z=await E(()=>[!!KK.auf(),KK.blase?.text]);pruefe('Mit dem Strahl angenommen',z[0],z);
+z=await E(async()=>{KK.abgeben();KK.annehmen(N('Frau Lind').id,1);const m=KK.W.muenzen;KK.use(KK.auf().ids[0]);await new Promise(r=>setTimeout(r,900));return[KK.W.muenzen-m,KK.xb.visible,KK.blase?.text,document.getElementById('jubel').hidden]});pruefe('Siegerehrung in der Brille',z[0]>=5&&z[1]&&/Münzen/.test(z[2])&&z[3],z);
+z=await E(async()=>{KK.goPlace('supermarkt');await new Promise(r=>setTimeout(r,2500));const i=Object.values(KK.W.items).find(i=>i.s?.ware&&i.type==='brot');KK.inWagen(i.id);KK.openSheet('kasse');await new Promise(r=>setTimeout(r,1500));const l=KK.pbtn.map(b=>b.k);return[KK.panel.visible,l]});pruefe('Kasse auf der Menütafel',z[0]&&z[1].some(x=>/Bezahlen/.test(x)),z);
+await ende(b);

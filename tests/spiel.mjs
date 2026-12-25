@@ -1,7 +1,7 @@
 import{open,pruefe,ende}from'./browser.mjs';
 const{b,p}=await open(1000,760);
 const E=(f,a)=>p.evaluate(f,a);
-await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.R.render=r;KK.step(.001)};KK.setPlaceNow();run(1);
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.step(.001);KK.R.render=r;KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()};KK.setPlaceNow();run(1);
 window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];
 window.scr=id=>{const o=KK.V[id],b=o.userData.bb,v=o.localToWorld(b.getCenter(new KK.T.Vector3())).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]};
 window.mv=(id,v)=>{KK.grab(id,'t');KK.V[id].position.set(...v);KK.drop(id)};window.ops=[];window.W0=JSON.parse(JSON.stringify(KK.W));KK.net.send=o=>ops.push(JSON.parse(JSON.stringify(o)))});
@@ -50,7 +50,7 @@ T('Replay==Zustand',await E(()=>{const w=W0;ops.forEach(o=>KK.reduce(w,o));const
 T('scale',await E(()=>Object.values(KK.V).filter(o=>Math.abs(o.scale.x-1)>.01).length));
 await E(()=>{KK.openSheet(null);KK.dispatch({t:'world',k:'night',v:false});KK.goPlace('home');KK.select(F('figur',0).id);KK.closeUp();KK.setPlaceNow();run(1)});await E(()=>{KK.select(F('figur',1).id);KK.openSheet('figur');KK.setPlaceNow();run(1)});await p.waitForTimeout(60);await p.waitForTimeout(600);const n=await E(()=>Object.keys(KK.W.items).length+':'+KK.W.night);await p.reload();await p.waitForFunction(()=>window.KK?.V&&Object.keys(KK.V).length>50);await p.evaluate(()=>KK.goPlace('home'));T('Laden',[n,await E(()=>Object.keys(KK.W.items).length+':'+KK.W.night)]);
 // Rückgängig: jede Aktion einzeln zurück ergibt wieder den Ausgangszustand
-await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.R.render=r;KK.step(.001)};window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];window.mv=(id,v)=>{KK.grab(id,'t');KK.V[id].position.set(...v);KK.drop(id)};
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.step(.001);KK.R.render=r;KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()};window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];window.mv=(id,v)=>{KK.grab(id,'t');KK.V[id].position.set(...v);KK.drop(id)};
  window.snap=()=>JSON.stringify([KK.W.night,...Object.keys(KK.W.items).filter(k=>!KK.D[KK.W.items[k].type].pet).sort().map(k=>{const i=KK.W.items[k];return[i.id,i.type,i.place,i.parent,i.slot,i.p,i.r,Object.entries(i.s||{}).filter(e=>e[1]).sort(),i.look,i.name]})])});
 const schritt=async(name,f)=>{const v=await E(()=>[snap(),KK.hist.length]);await E(f);await p.waitForTimeout(30);const n=await E(()=>[snap(),KK.hist.length]);await E(()=>{KK.undo();run(12)});const z=await E(()=>[snap(),KK.hist.length]);pruefe('Rückgängig: '+name,v[0]!==n[0]&&n[1]===v[1]+1&&z[0]===v[0]&&z[1]===v[1],[v[0]!==n[0],v[1],n[1],z[1],z[0]===v[0]])};
 await schritt('Essen',()=>mv(F('banane').id,KK.mouth(F('figur',2)).toArray()));

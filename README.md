@@ -1,8 +1,8 @@
 # Klitzeklein
 
-Ein digitales 3D-Puppenhaus zum freien Spielen, ohne Punkte und ohne Verlieren. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
+Ein digitales 3D-Puppenhaus zum freien Spielen. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
 
-Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.js 0.170.0 wird von jsDelivr geladen.
+Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `online.js` und `config.json`. Es gibt keinen Build-Schritt. Three.js 0.170.0 wird von jsDelivr geladen.
 
 ## Spielen
 
@@ -11,6 +11,10 @@ Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.j
 - **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
 - **Orte und Landkarten:** Start mit der Ortsauswahl (Hometown, Sonnenbucht, freischaltbar Schneetal). Jeder Ort ist eine Karte mit Straßen, Verkehr und Leuten; ein Gebäude antippen zoomt hinein
 - **Sterne:** liegen in Schubladen, Schränken und Truhen, es kommen nach und nach neue dazu. Damit kauft man Tiere und schaltet Orte frei
+- **Aufgaben:** Hauptfiguren antippen oder berühren, sie bitten per Sprechblase um Hilfe (82 Aufgaben, zufällig). Dafür gibt es Münzen. Sprechblasen lassen sich vorlesen
+- **Supermarkt und Tierladen:** Ware in den Wagen, an der Kasse mit Münzen bezahlen. Sterne lassen sich in Münzen tauschen
+- **Tierpflege:** Tiere brauchen das passende Futter und eine Bürste. Vernachlässigte Tiere nimmt Rana in den Tierladen, dort kann man sie zurückholen. Gezählt wird nur Spielzeit
+- **Sprachen:** Deutsch, Englisch, Türkisch, Spanisch, Arabisch
 - **Eigene Figuren:** eine zu Beginn, zwei weitere Plätze für 10 und 20 Sterne. Nur sie lassen sich gestalten
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
 - **Versteckte Puppen:** zehn Puppen warten in Büschen, Kartons und hohlen Bäumen
@@ -24,6 +28,15 @@ Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.j
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
+
+## Verwaltung
+
+`admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „Klitzeklein“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.
+
+- **Ohne Server:** Einstellungen, Spielerdaten, Geschenke und Codes gelten auf dem eigenen Gerät. Die PIN hält Mitspieler ab, ist aber kein echter Schutz, denn die Seite ist öffentlich. Einstellungen und Codes für alle: unter „Einstellungen“ `config.json` herunterladen und hier ins Repository legen. Codes stehen darin nur als Prüfsumme. Ob andere Geräte sie benutzt haben, sieht man ohne Server nicht.
+- **Mit Supabase:** `supabase-setup.sql` im SQL Editor ausführen, einen Benutzer anlegen, ihn mit der letzten Zeile der Datei zum Admin machen, URL und anon-Key unter „Server“ eintragen, `config.json` herunterladen und einchecken. Dann sieht man alle Spieler, die Online eingeschaltet haben, kann ihnen schenken, und Codes gelten weltweit nur so oft wie erlaubt. Den service_role-Key niemals eintragen.
+
+Online ist für Spieler zunächst aus. Übertragen werden nur ein freiwilliger Spielername, Zahlen zum Spielstand, Sprache und Geräteart. Für ein öffentliches Angebot an Kinder braucht es eine Datenschutzerklärung und in der Regel die Einwilligung der Eltern.
 
 ## Lokal starten
 
@@ -41,7 +54,7 @@ npx playwright install chromium
 npm test
 ```
 
-`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
 
 ## Aufbau von `index.html`
 
@@ -55,6 +68,7 @@ npm test
 | 7 | Spielregeln: greifen, ablegen, benutzen, kochen |
 | 7e | Bewohner: Rollen (`ROLLE`), Namen und Berufe (`BEWOHNER`) |
 | 7c–7d | Landkarten, Sterne, Shop, versteckte Puppen, Spiegel |
+| 7f–7h | Münzen, Einkaufen, Codes, Sprechblasen, Aufgaben, Tierpflege |
 | 7b | Laufen (A* je Stockwerk, Treppen) und Haustiere |
 | 8–10 | Bildschirmsteuerung, Menü, WebXR |
 | 11 | Hauptschleife |
@@ -72,6 +86,7 @@ Ein neues Zimmer ist ein neuer `RT`-Eintrag mit Ausstattung, der Name kommt zus�
 - [x] Größere Orte, Ausbauen, Laufbefehle, Haustiere
 - [x] Landkarten, Sterne, Shop, versteckte Puppen, Spiegel
 - [x] Drei eigene Figuren, Bewohner mit Berufen
+- [x] Supermarkt, Münzen, Aufgaben, Tierpflege, fünf Sprachen, Verwaltung
 - [ ] Test und Feinschliff auf echter Quest 3S
 - [ ] Multiplayer: Server, Raumcode, Avatare
 

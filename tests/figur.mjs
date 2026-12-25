@@ -1,6 +1,6 @@
 // In eine Figur schlüpfen: Bildschirm (Handy) und VR (Armschwung, selbst essen)
 import{open,pruefe,ende}from'./browser.mjs';
-const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.R.render=r;KK.step(.001)}};
+const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type===t&&i.place==='home')[n];window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.step(.001);KK.R.render=r;KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()}};
 {const{b,p}=await open(390,760,false,{hasTouch:true,isMobile:true});const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);await E(()=>{KK.R.setAnimationLoop(null);KK.select(N('Mila').id)});await W(50);
  pruefe('Knopf nennt Figur',await p.textContent('#mode')==='Als Mila rein',await p.textContent('#mode'));
  await p.click('#mode');await E(()=>run(60));
