@@ -505,6 +505,7 @@ Hilf ihnen, dann werdet ihr Freunde. Tippe jemanden an, um ihn zu besuchen.|Help
 Schließen|Close|Kapat|Cerrar|إغلاق
 {}. Dafür gibt es {} Sterne!|{}. That earns {} stars!|{}. Bunun için {} yıldız!|{}. ¡Ganas {} estrellas!|{}. لك {} نجوم!
 {}: {}|{}: {}|{}: {}|{}: {}|{}: {}
+Von selbst|Automatic|Kendiliğinden|Automática|تلقائي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
