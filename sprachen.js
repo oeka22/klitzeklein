@@ -487,6 +487,8 @@ Tierfutter|Pet food|Hayvan maması|Comida para mascotas|طعام الحيوان�
 1 Münze|1 coin|1 jeton|1 moneda|عملة واحدة
 + {} Münzen|+ {} coins|+ {} jeton|+ {} monedas|+ {} عملات
 {} + {}|{} + {}|{} + {}|{} + {}|{} + {}
+Spielen|Play|Oyna|Jugar|العب
+Weiterspielen|Continue|Devam et|Continuar|تابع اللعب
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
