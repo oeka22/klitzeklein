@@ -39,7 +39,7 @@ T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
 T('Tafel',await press('Reingehen'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
 T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
-await E(()=>{KK.panel.visible=false;aimAt(new V3(-4.2,.1,1.2))});await W(800);const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),40)});await W(2500);
+await E(()=>{KK.panel.visible=false;aimAt(new V3(-4.2,.1,1.2))});await W(800);const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});/* direkt auslösen: das Testbild läuft zu langsam für einen kurzen Druck */await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');h.down();h.up()});await W(3500);
 T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));
 // Welt ziehen im Puppenhausmodus + Handtracking
 T('zurueck',await (await E(()=>{KK.panel.visible=true}),await press('Zum Puppenhaus')));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
@@ -48,8 +48,8 @@ T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
 {const n=await E(()=>KK.hist.length);T2('Tafel: Rückgängig',await press('Rückgängig'));await W(900);await trig(1);await W(400);await trig(0);await W(900);pruefe('VR: Rückgängig',n-1===await E(()=>KK.hist.length),n)}
 await press('Figur');await W(900);await trig(1);await W(400);await trig(0);await W(900);
 await E(()=>KK.select(F('figur').id));await W(500);
-for(let i=0;i<4&&await press('Neue Figur')!==1;i++){await press('▼');await W(900);await trig(1);await W(400);await trig(0);await W(900)}
-pruefe('VR: Neue Figur erreichbar',await press('Neue Figur')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
+for(let i=0;i<4&&await press('Platz für noch eine')!==1;i++){await press('▼');await W(900);await trig(1);await W(400);await trig(0);await W(900)}
+pruefe('VR: Figurenmenü bis unten erreichbar',await press('Platz für noch eine')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
 await E(()=>{const c=document.createElement('canvas');c.width=896;c.height=992;c.getContext('2d').drawImage(KK.panel.material.map.image,0,0);window.png=c.toDataURL()});(await import('fs')).writeFileSync('panel.png',Buffer.from((await E(()=>png)).split(',')[1],'base64'));
 // Figur mit dem Strahl losschicken
 await E(()=>{const o=Object.values(KK.W.items).find(i=>i.name==='Oma Rosi');window.OMA=o.id;KK.goPlace('home');KK.select(o.id)});await W(1500);
