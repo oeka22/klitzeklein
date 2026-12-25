@@ -9,6 +9,9 @@ Das Spiel steckt komplett in `index.html`. Es gibt keinen Build-Schritt. Three.j
 - **Ziehen:** Figuren, Möbel und Dinge bewegen
 - **Antippen:** benutzen (Herd, Kühlschrank, Lampen, Schaukel …)
 - **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
+- **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
+- **Bauen:** neue Zimmer, Stockwerke und Felder anlegen, Wände und Böden wechseln, wieder abreißen
+- **Haustiere:** zehn Tiere, neun davon versteckt. Gefundene Tiere lassen sich rufen, benennen, füttern und folgen einer Figur
 - **In eine Figur schlüpfen:** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
 - **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“
 - **Rucksack:** nimmt Figuren und kleine Sachen an andere Orte mit, keine Möbel
@@ -32,7 +35,7 @@ npx playwright install chromium
 npm test
 ```
 
-`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/figur.mjs` das Spielen aus der Sicht einer Figur. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
 
 ## Aufbau von `index.html`
 
@@ -41,22 +44,24 @@ npm test
 | 1 | Weltzustand als JSON, `dispatch(op)`, Transport `net` |
 | 2 | Baukasten für die 3D-Formen |
 | 3 | Gegenstände und Figuren (`def(...)`) |
-| 4 | Orte und Startausstattung (`P`) |
+| 4 | Raster der Orte (`W.rooms`), Zimmerarten (`RT`), Orte (`P`), Bauen |
 | 5–6 | Szene, Effekte, Ton |
 | 7 | Spielregeln: greifen, ablegen, benutzen, kochen |
+| 7b | Laufen (A* je Stockwerk, Treppen) und Haustiere |
 | 8–10 | Bildschirmsteuerung, Menü, WebXR |
 | 11 | Hauptschleife |
 
-Ein neuer Gegenstand ist ein neuer `def`-Eintrag. Seine Eigenschaften (`food`, `cook`, `seats`, `wear`, `toggle`, `lamp` …) bestimmen das Verhalten.
+Ein neues Zimmer ist ein neuer `RT`-Eintrag mit Ausstattung, der Name kommt zusätzlich in `arten`. Ein neuer Gegenstand ist ein neuer `def`-Eintrag. Seine Eigenschaften (`food`, `cook`, `seats`, `wear`, `toggle`, `lamp` …) bestimmen das Verhalten.
 
 ## Stand
 
 - [x] Prototyp mit greifbaren Figuren und Dingen
 - [x] Kochen, Füttern, Licht, Verkleiden
-- [x] Figuren-Editor, vier Orte, Speichern
+- [x] Figuren-Editor, Orte, Speichern
 - [x] Rückgängig
 - [x] Anime-Figuren mit Mimik
 - [x] Aus der Sicht einer Figur spielen
+- [x] Größere Orte, Ausbauen, Laufbefehle, Haustiere
 - [ ] Test und Feinschliff auf echter Quest 3S
 - [ ] Multiplayer: Server, Raumcode, Avatare
 

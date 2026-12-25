@@ -10,8 +10,9 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  const s=await(await p.$('#stick')).boundingBox();const v=await E(()=>[KK.life.x,KK.life.z,KK.life.yaw]);
  await p.mouse.move(s.x+58,s.y+58);await p.mouse.down();await p.mouse.move(s.x+58,s.y+6,{steps:3});await E(()=>run(12));const n=await E(()=>[KK.life.x,KK.life.z]);await p.screenshot({path:'f2.png'});await p.mouse.up();pruefe('Laufkreis losgelassen',await E(()=>KK.joy.y===0));
  pruefe('Laufkreis bewegt',Math.hypot(n[0]-v[0],n[1]-v[1])>.15,[v,n]);
- const w=await E(()=>{KK.life.x=KK.lifeT.x=-2.2;KK.life.z=KK.lifeT.z=1.3;KK.life.yaw=Math.PI/2;KK.joy.y=-1;run(120);const x=KK.life.x;KK.joy.y=0;return x});pruefe('Wand hält auf',w>-4&&w<-3,w);
- const d=await E(()=>{KK.life.x=KK.lifeT.x=-1;KK.life.z=KK.lifeT.z=1.4;KK.life.yaw=-Math.PI/2;KK.joy.y=-1;run(60);KK.joy.y=0;return KK.life.x});pruefe('Durch die Tür',d>.5,d);
+ const w=await E(()=>{KK.life.x=KK.lifeT.x=-5.2;KK.life.z=KK.lifeT.z=1.3;KK.life.yaw=Math.PI/2;KK.joy.y=-1;run(120);const x=KK.life.x;KK.joy.y=0;return x});pruefe('Wand hält auf',w>-7.5&&w<-6,w);
+ const d=await E(()=>{KK.life.x=KK.lifeT.x=-3.6;KK.life.z=KK.lifeT.z=1.4;KK.life.yaw=-Math.PI/2;KK.joy.y=-1;run(60);KK.joy.y=0;return KK.life.x});pruefe('Durch die Tür',d>-1.8,d);
+ {const h=await E(()=>{KK.life.x=KK.lifeT.x=7;KK.life.z=KK.lifeT.z=-1.9;KK.life.y=.1;KK.life.yaw=Math.PI/2;KK.joy.y=-1;run(75);const o=KK.life.y;KK.life.yaw=-Math.PI/2;run(75);KK.joy.y=0;return[o,KK.life.y]});pruefe('Selbst die Treppe rauf und runter',Math.abs(h[0]-2.85)<.05&&h[1]<.4,h)}
  pruefe('Nichts davon in Rückgängig',await E(()=>KK.hist.length)===0,await E(()=>KK.hist.length));
  pruefe('Selbst essen',await E(()=>{const a=F('banane').id;KK.self(a);return!KK.W.items[a]}));
  pruefe('Geht mit in die Schule',await E(()=>{KK.goPlace('schule');run(5);return N('Mila').place})==='schule');
@@ -20,7 +21,7 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  await p.click('#mode');await E(()=>run(40));pruefe('Zurück im Puppenhaus',await E(()=>!KK.av&&KK.V[N('Frau Lind').id].userData.vis.visible&&KK.mode==='doll'));
  const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='schule').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
  pruefe('Möbel nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&(await knopf('teddy')).includes('Einpacken')&&(await knopf('figur')).includes('Einpacken'));
- for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<5},n));
+ for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<11},n));
  pruefe('Stil umschalten und zurück',await E(()=>{const id=N('Mila').id,a=()=>!!KK.V[id].userData.vis.userData.rig.anime,v=a();KK.dispatch({t:'world',k:'style',v:'puppe'});const w=a();run(3);KK.undo();return v&&!w&&a()}));
  await b.close()}
 {const{b,p}=await open(360,280,true);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);await p.waitForSelector('#vr:not([hidden])');

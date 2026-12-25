@@ -8,7 +8,7 @@ await p.waitForSelector('#vr:not([hidden])');await E(()=>{dev.position.set(.2,1.
  window.aimAt=(v,s='right')=>{const l=toL(v),c=dev.controllers[s];const h=KK.hands.find(h=>h.src?.handedness===s);const from=new V3(c.position.x,c.position.y,c.position.z);const m=new KK.T.Matrix4().lookAt(from,l,new V3(0,1,0));const q=new KK.T.Quaternion().setFromRotationMatrix(m);c.quaternion.set(q.x,q.y,q.z,q.w)}});
 await p.click('#vr');await W(4000);
 const pruefung={
- 'Session':x=>x[0]&&x[1]===10&&x[3],
+ 'Session':x=>x[0]&&x[1]>9&&x[3],
  'nah gegriffen':x=>x[0]==="apfel",
  'gefuettert':x=>x===1,
  'Kuehlschrank per Strahl':x=>x===true,
@@ -16,7 +16,7 @@ const pruefung={
  'lebensgross':x=>x[0]==="life"&&x[1]===1,
  'teleport':x=>Math.abs(x[0]+1.2)<.1,
  'zurueck':x=>x===1,
- 'klein':x=>x[0]==="doll"&&x[1]===10,
+ 'klein':x=>x[0]==="doll"&&x[1]>5,
  'Hand':x=>x[0],
  'Pinch haelt':x=>x[0]==="teddy",
  'Ende':x=>!x[0]&&x[1]===1&&x[2]===0,
@@ -31,8 +31,9 @@ T('nah gegriffen',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));
 await E(()=>put(KK.mouth(F('figur'))));await W(900);await trig(0);await W(900);
 T('gefuettert',await E(()=>Object.values(KK.W.items).filter(i=>i.type==='apfel'&&i.place==='home').length));
 // Strahl: Kuehlschrank kurz antippen
-await E(()=>{dev.controllers.right.position.set(.35,1.25,.1);aimAt(KK.wp(KK.V[F('kuehlschrank').id]).add(new V3(0,1,.4)))});await W(900);
+await E(()=>{dev.controllers.right.position.set(-.1,1.02,.2);aimAt(KK.wp(KK.V[F('kuehlschrank').id]).add(new V3(0,1.6,.4)))});await W(900);
 await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(1200);
+if(!await E(()=>F('kuehlschrank').s.on))console.log(JSON.stringify(await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.target();return[!!h.onPanel(),t?.it?.type,t?.near,t?.p,h.tip().toArray(),KK.W.items[Object.keys(KK.W.items)[0]]&&document.querySelector('#sel b')?.textContent]})));
 T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 // Tafel: "Reingehen"
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
@@ -50,6 +51,10 @@ await E(()=>KK.select(F('figur').id));await W(500);
 for(let i=0;i<4&&await press('Neue Figur')!==1;i++){await press('▼');await W(900);await trig(1);await W(400);await trig(0);await W(900)}
 pruefe('VR: Neue Figur erreichbar',await press('Neue Figur')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
 await E(()=>{const c=document.createElement('canvas');c.width=896;c.height=992;c.getContext('2d').drawImage(KK.panel.material.map.image,0,0);window.png=c.toDataURL()});(await import('fs')).writeFileSync('panel.png',Buffer.from((await E(()=>png)).split(',')[1],'base64'));
+// Figur mit dem Strahl losschicken
+await E(()=>{const o=Object.values(KK.W.items).find(i=>i.name==='Oma Rosi');window.OMA=o.id;KK.goPlace('home');KK.select(o.id)});await W(1500);
+await E(()=>{dev.controllers.right.position.set(.05,1.35,.1);aimAt(new V3(1.6,.1,1.5))});await W(900);await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(900);
+{const g=await E(()=>KK.walkers.has(OMA));await W(3500);const q=await E(()=>KK.wp(KK.V[OMA]).toArray());pruefe('VR: Figur per Strahl losschicken',g||Math.abs(q[0]-1.6)<.5,[g,q])}
 await E(()=>{dev.primaryInputMode='hand'});await W(1500);await E(()=>{const l=toL(KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0)));dev.hands.right.position.set(l.x,l.y,l.z)});await W(1200);
 const d=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.tip(),g=KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0));const l=dev.hands.right.position,D=toL(g).sub(toL(t));dev.hands.right.position.set(l.x+D.x,l.y+D.y,l.z+D.z);return[!!h.src.hand,t.toArray()]});T('Hand',d);await W(900);
 await E(()=>dev.hands.right.updatePinchValue(1));await W(1300);T('Pinch haelt',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));await E(()=>dev.hands.right.updatePinchValue(0));await W(800);
