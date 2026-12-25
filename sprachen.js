@@ -489,6 +489,14 @@ Tierfutter|Pet food|Hayvan maması|Comida para mascotas|طعام الحيوان�
 {} + {}|{} + {}|{} + {}|{} + {}|{} + {}
 Spielen|Play|Oyna|Jugar|العب
 Weiterspielen|Continue|Devam et|Continuar|تابع اللعب
+Hallo! Schön, dass du da bist. Tippe auf die Küche und komm herein!|Hello! I'm so glad you're here. Tap the kitchen and come in!|Merhaba! Geldiğine çok sevindim. Mutfağa dokun ve içeri gel!|¡Hola! Qué bien que estés aquí. ¡Toca la cocina y entra!|مرحبًا! يسعدني أنك هنا. المس المطبخ وادخل!
+Tippe auf den Boden, dann läuft deine Figur dorthin.|Tap the floor and your character walks there.|Zemine dokun, karakterin oraya yürür.|Toca el suelo y tu personaje irá allí.|المس الأرض فتمشي شخصيتك إلى هناك.
+Oje, meine Brille ist weg! Siehst du sie? Tippe sie an.|Oh dear, my glasses are gone! Can you see them? Tap them.|Eyvah, gözlüğüm kayboldu! Görüyor musun? Ona dokun.|¡Ay, no encuentro mis gafas! ¿Las ves? Tócalas.|يا إلهي، ضاعت نظارتي! هل تراها؟ المسها.
+Du hast sie! Tippe mich an, dann bringst du sie mir.|You've got them! Tap me and you'll bring them over.|Buldun! Bana dokun, onu bana getir.|¡Las tienes! Tócame y me las traes.|وجدتها! المسني لتحضرها إليّ.
+Danke, du bist ein Schatz! Fünf Sterne für dich. Wer ein Ausrufezeichen über dem Kopf hat, braucht auch deine Hilfe.|Thank you, you're a treasure! Five stars for you. Anyone with an exclamation mark needs your help too.|Teşekkürler, bir tanesin! Sana beş yıldız. Başının üstünde ünlem olan herkesin yardımına ihtiyacı var.|¡Gracias, eres un tesoro! Cinco estrellas para ti. Quien tenga un signo de exclamación también necesita tu ayuda.|شكرًا، أنت كنز! خمس نجوم لك. من فوق رأسه علامة تعجب يحتاج أيضًا إلى مساعدتك.
+Los geht’s!|Let's go!|Haydi başlayalım!|¡Vamos!|هيا بنا!
+Überspringen|Skip|Atla|Saltar|تخطٍّ
+Geschafft!|You did it!|Başardın!|¡Lo lograste!|أحسنت!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
