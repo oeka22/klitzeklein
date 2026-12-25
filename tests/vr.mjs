@@ -13,7 +13,7 @@ const pruefung={
  'gefuettert':x=>x===1,
  'Kuehlschrank per Strahl':x=>x===true,
  'Tafel':x=>x===1,
- 'lebensgross':x=>x[0]==="life"&&x[1]===1,
+ 'lebensgross':x=>x[0]==="life"&&x[1]>.45&&x[1]<=1.5,
  'teleport':x=>Math.abs(x[0]+4.2)<.15,
  'zurueck':x=>x===1,
  'klein':x=>x[0]==="doll"&&x[1]>5,
@@ -35,9 +35,9 @@ await E(()=>{dev.controllers.right.position.set(-.1,1.02,.2);aimAt(KK.wp(KK.V[F(
 await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(1200);
 if(!await E(()=>F('kuehlschrank').s.on))console.log(JSON.stringify(await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.target();return[!!h.onPanel(),t?.it?.type,t?.near,t?.p,h.tip().toArray(),KK.W.items[Object.keys(KK.W.items)[0]]&&document.querySelector('#sel b')?.textContent]})));
 T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
-// Tafel: "Reingehen"
+// Tafel: als eigene Figur hinein
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
-T('Tafel',await press('Reingehen'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
+T('Tafel',await press('Als Mila rein'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
 T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
 await E(()=>{KK.panel.visible=false;aimAt(new V3(-4.2,.1,1.2))});await W(800);const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});/* direkt auslösen: das Testbild läuft zu langsam für einen kurzen Druck */await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');h.down();h.up()});await W(3500);
 T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));

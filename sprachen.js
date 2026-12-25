@@ -152,7 +152,7 @@ Alles zeigen|Show all|Hepsini göster|Mostrar todo|أظهر الكل
 {}: Wohin?|{}: Where to?|{}: Nereye?|{}: ¿Adónde?|{}: إلى أين؟
 Andere Orte|Other places|Diğer yerler|Otros lugares|أماكن أخرى
 Laufen: Arme abwechselnd schwingen wie beim Gehen. Oder mit dem Griffknopf (Hände: Pinch) festhalten und dich ziehen. Kurz auf den Boden zielen und auslösen springt dorthin.|Walking: swing your arms in turn as if walking. Or hold the grip button (hands: pinch) and pull yourself. Point at the floor and press briefly to jump there.|Yürüme: yürür gibi kollarını sırayla salla. Ya da tutma düğmesine basılı tutup (elle: sıkıştır) kendini çek. Yere nişan alıp kısaca basınca oraya atlarsın.|Caminar: balancea los brazos como al andar. O mantén el botón de agarre (manos: pellizco) y tira de ti. Apunta al suelo y pulsa un momento para saltar allí.|المشي: حرّك ذراعيك بالتناوب كأنك تمشي. أو اضغط زر القبض (باليد: قرصة) واسحب نفسك. وجّه إلى الأرض واضغط سريعًا لتنتقل إليها.
-Tippe eine Figur an und dann auf einen Platz: Sie läuft hin. Oder geh als diese Figur hinein.|Tap a figure and then a spot: it walks there. Or step inside as that figure.|Bir karaktere, sonra bir yere dokun: oraya yürür. Ya da o karakter olarak içeri gir.|Toca una figura y luego un sitio: irá hasta allí. O entra como esa figura.|المس شخصية ثم مكانًا: ستمشي إليه. أو ادخل بدور هذه الشخصية.
+Tippe auf den Boden: Deine Figur läuft hin. Andere erst antippen, dann das Ziel. Stick oder Griffknopf: verschieben und zoomen.|Tap the floor: your character walks there. For others, tap them first, then the spot. Stick or grip button: move and zoom.|Zemine dokun: karakterin oraya yürür. Başkaları için önce ona, sonra hedefe dokun. Çubuk veya tutma düğmesi: kaydır ve yakınlaştır.|Toca el suelo: tu personaje va allí. Para otros, tócalos primero y luego el sitio. Palanca o botón de agarre: mover y ampliar.|المس الأرض: تمشي شخصيتك إلى هناك. للآخرين المسهم أولًا ثم المكان. العصا أو زر الإمساك: للتحريك والتكبير.
 Frisur|Hairstyle|Saç modeli|Peinado|تسريحة الشعر
 Kurz|Short|Kısa|Corto|قصير
 Lang|Long|Uzun|Largo|طويل
@@ -497,5 +497,5 @@ export function setzeSprache(s){sp=SPRACHEN[s]?s:'de';cache={};return sp}
 export function L(t){t=String(t??'');if(sp==='de'||!t)return t;if(t in cache)return cache[t];const n=REIHE.indexOf(sp);let r=exakt[t]?.[n];
   if(r===undefined)for(const m of muster){const x=t.match(m.r);if(x){let i=1;r=m.s[n].replace(/\{\}/g,()=>L(x[i++]));break}}
   if(r===undefined){const x=t.match(/^(.+) (\d+)$/);if(x)r=L(x[1])+' '+x[2]}
-  if(r===undefined){r=t;if(/[a-zäöüß]{2}/i.test(t))fehlend.add(t)}return cache[t]=r}
+  if(r===undefined){r=t;if(t[0]!=='#'&&/[a-zäöüß]{2}/i.test(t))fehlend.add(t)}return cache[t]=r}
 export const kennt=t=>!!exakt[t];

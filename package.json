@@ -6,7 +6,7 @@
   "description": "Digitales 3D-Puppenhaus für Meta Quest, Handy und PC (WebXR, Three.js)",
   "scripts": {
     "start": "npx --yes http-server . -p 8080 -c-1",
-    "test": "node tests/spiel.mjs && node tests/vr.mjs && node tests/figur.mjs && node tests/welt.mjs && node tests/karte.mjs && node tests/leben.mjs && node tests/laden.mjs && node tests/aufgaben.mjs && node tests/sprachen.mjs && node tests/brille.mjs && node tests/dauer.mjs && node tests/server.mjs && node tests/admin.mjs"
+    "test": "node tests/spiel.mjs && node tests/frontal.mjs && node tests/vr.mjs && node tests/figur.mjs && node tests/welt.mjs && node tests/karte.mjs && node tests/leben.mjs && node tests/laden.mjs && node tests/aufgaben.mjs && node tests/sprachen.mjs && node tests/brille.mjs && node tests/dauer.mjs && node tests/server.mjs && node tests/admin.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
