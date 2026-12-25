@@ -6,7 +6,7 @@
   "description": "Digitales 3D-Puppenhaus für Meta Quest, Handy und PC (WebXR, Three.js)",
   "scripts": {
     "start": "npx --yes http-server . -p 8080 -c-1",
-    "test": "node tests/spiel.mjs && node tests/vr.mjs && node tests/figur.mjs && node tests/welt.mjs"
+    "test": "node tests/spiel.mjs && node tests/vr.mjs && node tests/figur.mjs && node tests/welt.mjs && node tests/karte.mjs"
   },
   "devDependencies": {
     "iwer": "^2.10.0",

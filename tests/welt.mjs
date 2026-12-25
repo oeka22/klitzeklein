@@ -17,11 +17,11 @@ await E(()=>{KK.undo();run(12)});pruefe('Laufen rückgängig',await E(()=>N('Mil
 z=await E(()=>{const id=N('Mila').id;KK.gehe(id,-5,1.5,2);let hoch=0,q=0;for(let i=0;i<600&&KK.walkers.has(id);i++){run(1);const v=pos(id);if(v[1]>.7&&v[1]<2.5){hoch++;if(Math.abs(v[0]-5)>2.6)q++}}return[pos(id),hoch,q]});pruefe('Über die Treppen in den 2. Stock',Math.abs(z[0][1]-5.6)<.06&&Math.abs(z[0][0]+5)<.4&&z[1]>5&&!z[2],z);
 z=await E(()=>{KK.select(N('Mila').id);const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.befehl({p:v,n:new KK.T.Vector3(0,1,0),it:s});run(200);return[N('Mila').parent===s.id,N('Mila').slot]});pruefe('Läuft ins Bett',z[0]&&z[1]===0,z);
 // Haustiere
-z=await E(()=>{const s=snap();const b=I('busch','home').find(i=>i.s.pet);KK.use(b.id);run(20);const h=I('hase','home')[0];const r=[!!h,KK.W.found.hase,h&&pos(h.id)];return{r,s}});pruefe('Hase gefunden',z.r[0]&&z.r[1],z.r);
-pruefe('Finden rückgängig',await E(s=>{KK.undo();run(3);return snap()===s},z.s));
-z=await E(()=>{const b=I('busch','home').find(i=>i.s.pet);KK.use(b.id);run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(420);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&z[3]<1.7&&Math.abs(z[4])<.1,z);
+z=await E(()=>{const s=snap();const b=I('busch','home').find(i=>i.s.fig!=null);KK.use(b.id);run(20);const h=N('Yuna');return{r:[!!h,KK.W.puppen.Yuna],s}});pruefe('Yuna gefunden',z.r[0]&&z.r[1],z.r);
+pruefe('Finden rückgängig',await E(s=>{KK.undo();run(3);return snap()===s},z.s));await W(30);
+z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(420);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&z[3]<1.7&&Math.abs(z[4])<.1,z);
 pruefe('Tier füttern',await E(()=>{const h=I('hase','home')[0],a=I('moehre','home')[0]??I('apfel','home')[1];KK.grab(a.id,'t');KK.V[a.id].position.copy(KK.mouth(h));KK.drop(a.id);return!KK.W.items[a.id]}));
-z=await E(()=>{const r=[];for(const k of['schule','laden','platz','wald']){KK.goPlace(k);for(const i of Object.values(KK.W.items).filter(i=>i.place===k&&i.s?.pet))KK.use(i.id)}run(3);r.push(Object.keys(KK.W.found).length,KK.TIERE.length);KK.goPlace('home');KK.rufen('drache');run(3);r.push(I('drache','home').length);return r});pruefe('Alle zehn Tiere zu finden, Rufen geht',z[0]===10&&z[1]===10&&z[2]===1,z);
+z=await E(()=>{KK.kaufen('drache');KK.goPlace('platz');KK.rufen('drache');run(3);const r=I('drache','platz').length;KK.goPlace('home');return r});pruefe('Tier rufen',z===1,z);
 await W(30);
 // Bauen
 z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.plaetze('home')});pruefe('Bauplätze',z.length===3,z);
@@ -36,6 +36,6 @@ await E(()=>{while(KK.hist.length>0&&KK.raeume('home').length>9)KK.undo()});prue
 pruefe('Einbauten im Bauen-Modus frei',await E(()=>KK.pick&&(KK.openSheet('bauen'),true)));
 // Alter Spielstand zieht um
 await E(()=>{const f={id:'aaaaaa1',type:'figur',place:'home',parent:null,slot:null,p:[-1,.1,1],r:0,s:{},name:'Selbstgemacht',look:{skin:'#ffdcc2',hair:'lang',hairC:'#2d1f1c',top:'shirt',topC:'#f2664f',botC:'#33507d',mouth:'froh'}},s={id:'aaaaaa2',type:'sofa',place:'home',parent:null,slot:null,p:[2,.1,-1.2],r:0,s:{}},h={id:'aaaaaa3',type:'hut',place:'home',parent:'aaaaaa1',slot:'head',p:[0,0,0],r:0,s:{}},g={id:'aaaaaa4',type:'teddy',place:'bag',parent:null,slot:null,p:[0,0,0],r:0,s:{}};window.stop();localStorage.clear();localStorage.setItem('klitzeklein-1',JSON.stringify({v:1,night:true,items:{[f.id]:f,[s.id]:s,[h.id]:h,[g.id]:g}}));window.saveOff=1;KK.W.v=0;const x=localStorage.setItem.bind(localStorage);Storage.prototype.setItem=()=>{}});
-await p.reload();await p.waitForFunction(()=>window.KK?.V&&Object.keys(KK.V).length>50);await E(helfer);
+await p.reload();await p.waitForFunction(()=>window.KK?.V&&Object.keys(KK.V).length>50);await p.evaluate(()=>KK.goPlace('home'));await E(helfer);
 z=await E(()=>{const i=N('Selbstgemacht');return[i?.p,KK.W.items.aaaaaa3?.parent,KK.W.items.aaaaaa2?.p,KK.W.items.aaaaaa4?.place,KK.W.night,KK.raeume('home').length,Object.values(KK.W.items).filter(i=>i.place==='home'&&i.type==='herd').length,I('klavier','schule').length]});pruefe('Alter Spielstand zieht um',z[0]&&Math.abs(z[0][0]+4)<.01&&z[1]==='aaaaaa1'&&Math.abs(z[2][0])<.01&&z[3]==='bag'&&z[4]&&z[5]===9&&z[6]===0&&z[7]===1,z);
 await ende(b);

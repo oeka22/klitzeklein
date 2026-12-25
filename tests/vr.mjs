@@ -14,7 +14,7 @@ const pruefung={
  'Kuehlschrank per Strahl':x=>x===true,
  'Tafel':x=>x===1,
  'lebensgross':x=>x[0]==="life"&&x[1]===1,
- 'teleport':x=>Math.abs(x[0]+1.2)<.1,
+ 'teleport':x=>Math.abs(x[0]+4.2)<.15,
  'zurueck':x=>x===1,
  'klein':x=>x[0]==="doll"&&x[1]>5,
  'Hand':x=>x[0],
@@ -39,10 +39,10 @@ T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
 T('Tafel',await press('Reingehen'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
 T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
-await E(()=>aimAt(new V3(-1.2,.1,1.2)));await W(800);await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(2500);
+await E(()=>{KK.panel.visible=false;aimAt(new V3(-4.2,.1,1.2))});await W(800);const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),40)});await W(2500);
 T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));
 // Welt ziehen im Puppenhausmodus + Handtracking
-T('zurueck',await press('Zum Puppenhaus'));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
+T('zurueck',await (await E(()=>{KK.panel.visible=true}),await press('Zum Puppenhaus')));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
 T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
 // Rückgängig über die Tafel, danach im Editor bis "Neue Figur" blättern
 {const n=await E(()=>KK.hist.length);T2('Tafel: Rückgängig',await press('Rückgängig'));await W(900);await trig(1);await W(400);await trig(0);await W(900);pruefe('VR: Rückgängig',n-1===await E(()=>KK.hist.length),n)}
