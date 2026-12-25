@@ -176,7 +176,13 @@ addEventListener('pagehide',saveNow);
    verschmolzen (wenige Draw Calls, wichtig für die Quest)
    ============================================================ */
 const C={coral:'#f2664f',sun:'#ffc93c',mint:'#8ed8bd',teal:'#1f9c96',plum:'#5b2a52',cream:'#fff1d8',sky:'#7ecbe8',pink:'#ff9fb4',wood:'#dca066',woodD:'#b9783f',white:'#fffaf2',grey:'#b9c2c9',dark:'#3b3340',green:'#5fb35a',red:'#e5383b',lilac:'#b79be0'};
-const MAT=new T.MeshLambertMaterial({vertexColors:true});
+/* Alles in der Welt ist gezeichnet: weiche Comic-Stufen und ein Umriss, der auf dem Bildschirm immer gleich dick bleibt */
+const QUEST=/Quest|OculusBrowser/.test(navigator.userAgent),stufen=(...a)=>{const t=new T.DataTexture(new Uint8Array(a),a.length,1,T.RedFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t};
+const MAT=new T.MeshToonMaterial({vertexColors:true,gradientMap:stufen(120,120,176,228,255)});
+const umriss=(m,k,min,max)=>{m.onBeforeCompile=h=>{h.vertexShader=h.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 ns;').replace('#include <begin_vertex>',`#include <begin_vertex>\nfloat rs=1./length(viewMatrix[0].xyz);transformed+=ns*clamp(-(modelViewMatrix*vec4(position,1.)).z*${k}*rs,${min},${max});`)};m.customProgramCacheKey=()=>'um'+k+min+max;return m};
+const RAND=umriss(new T.MeshBasicMaterial({vertexColors:true,color:'#7a5866',side:T.BackSide}),'.00105','.0035','.05');
+/* Umriss-Richtung: über alle Flächen an einer Ecke gemittelt, sonst reißt die Linie an Kanten auf */
+function rundum(g){const p=g.attributes.position.array,n=g.attributes.normal.array,c=p.length/3,a=new Float32Array(p.length);if(!g.userData.flat){const m=new Map,id=new Int32Array(c),S=[];for(let i=0;i<c;i++){const k=Math.round(p[i*3]*2e3)+'_'+Math.round(p[i*3+1]*2e3)+'_'+Math.round(p[i*3+2]*2e3);let j=m.get(k);if(j===undefined){m.set(k,j=S.length);S.push([0,0,0])}id[i]=j;const s=S[j];s[0]+=n[i*3];s[1]+=n[i*3+1];s[2]+=n[i*3+2]}for(let i=0;i<c;i++){const s=S[id[i]],l=Math.hypot(...s)||1;for(let e=0;e<3;e++)a[i*3+e]=s[e]/l}}g.setAttribute('ns',new T.BufferAttribute(a,3));return g}
 const WIN=new T.MeshBasicMaterial({color:'#bdeaf8'}),GLOW=new T.MeshBasicMaterial({color:'#fff3b8'}),HOT=new T.MeshBasicMaterial({color:'#ff4a22'});
 const WATER=new T.MeshLambertMaterial({color:'#5cc3ee',transparent:true,opacity:.75});
 class Mb{
@@ -185,13 +191,13 @@ class Mb{
     if(g.index)g=g.toNonIndexed();g.deleteAttribute('uv');
     if(o.s)g.scale(...o.s);if(o.r){g.rotateX(o.r[0]);g.rotateY(o.r[1]);g.rotateZ(o.r[2])}
     g.translate(x,y,z);const n=g.attributes.position.count,a=new Float32Array(n*3),fn=typeof c==='function',k=fn?null:new T.Color(c),q=g.attributes.position;
-    for(let i=0;i<n;i++)(fn?c(q.getX(i),q.getY(i),q.getZ(i)):k).toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));this.g.push(g);return this}
+    for(let i=0;i<n;i++)(fn?c(q.getX(i),q.getY(i),q.getZ(i)):k).toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));if(o.flat)g.userData.flat=1;this.g.push(g);return this}
   box(w,h,d,c,x=0,y=0,z=0,o={}){const m=Math.min(w,h,d),q=o.q??Math.min(.05,m/2.2);
     return this.add(o.flat||m<.03?new T.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,2,q),c,x,y+h/2,z,o)}
   cyl(a,b,h,c,x=0,y=0,z=0,o={}){return this.add(new T.CylinderGeometry(a,b,h,o.n??18,1,!!o.open),c,x,y+h/2,z,o)}
   sph(r,c,x=0,y=0,z=0,o={}){return this.add(new T.SphereGeometry(r,o.n??16,o.m??12),c,x,y,z,o)}
   tor(r,t,c,x=0,y=0,z=0,o={}){return this.add(new T.TorusGeometry(r,t,8,o.n??20,o.arc??Math.PI*2),c,x,y,z,o)}
-  mesh(mat=MAT){const m=new T.Mesh(mergeGeometries(this.g),mat);m.castShadow=m.receiveShadow=mat===MAT;return m}
+  mesh(mat=MAT,rand=true){const z=mat===MAT||mat===TOON;this.g.forEach(g=>z?rundum(g):g.deleteAttribute('ns'));const m=new T.Mesh(mergeGeometries(this.g),mat);m.castShadow=m.receiveShadow=mat===MAT;if(mat===MAT&&rand){const o=new T.Mesh(m.geometry,RAND);o.userData.noRay=1;m.add(o)}return m}
 }
 const mb=()=>new Mb,H=Math.PI/2;
 const grp=(...o)=>{const g=new T.Group;g.add(...o);return g};
@@ -432,7 +438,7 @@ const EC=['#7a4a2b','#3f8fd6','#3aa66b','#8a5fd0','#d2793a','#d9527a','#4b5568']
 const eyeOf=it=>it.look.eye??EC[(it.id.charCodeAt(0)+it.id.charCodeAt(5)*3+it.id.charCodeAt(4))%EC.length];
 const steps=new T.DataTexture(new Uint8Array([165,165,222,255]),4,1,T.RedFormat);steps.minFilter=steps.magFilter=T.NearestFilter;steps.needsUpdate=true;
 const TOON=new T.MeshToonMaterial({vertexColors:true,gradientMap:steps});
-const INK=new T.MeshBasicMaterial({vertexColors:true,color:'#6b4a58',side:T.BackSide});INK.onBeforeCompile=h=>{h.vertexShader=h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normalize(normal)*.0052;')};
+const INK=new T.MeshBasicMaterial({vertexColors:true,color:'#6b4a58',side:T.BackSide});umriss(INK,'.0009','.0045','.034');
 const inked=b=>{const m=b.mesh(TOON);m.castShadow=true;const o=new T.Mesh(m.geometry,INK);o.userData.noRay=1;m.add(o);return m};
 const faceTex={};
 function face(eye,brow,eyes,mou,skin){const key=[eye,brow,eyes,mou,skin].join();if(faceTex[key])return faceTex[key];const c=document.createElement('canvas');c.width=640;c.height=512;const g=c.getContext('2d');g.lineCap=g.lineJoin='round';const ink='#3a2030',line=shade(skin,.5);
@@ -678,7 +684,7 @@ function gelaende(k,m){const e=weite(k),h=P[k].kind==='haus',x0=e.x0-(h?2.7:.2),
   if(h){m.box(1.7,.03,3.6,'#e8d3b2',0,-.012,4.2,{flat:1}).box(w-1.2,.03,.9,'#e8d3b2',cx,-.014,3,{flat:1});if(P[k].rand==='schnee')for(const[x,q]of[[e.x0-1.4,1.3],[e.x1+1.4,1.1]]){const n=m.g.length;tanneForm(m);versetzt(m,n,x,0,-1.5,q)}else{tree(m,e.x0-1.4,-1.6,1.25);tree(m,e.x1+1.4,-1.5,1.05,'#49a45a')}for(let x=x0+.35;x<x1-.2;x+=.66)if(Math.abs(x)>1.1)m.box(.34,.5,.05,C.white,x,0,5.8,{flat:1});if(P[k].rand!=='schnee')for(let i=0;i<14;i++)m.sph(.055,[C.pink,C.sun,C.white,C.lilac][i%4],x0+.6+(i*2.71%(w-1.2)),.05,3.8+(i*.77%1.7),{n:7,m:5});
     if(P[k].flach===C.teal)m.box(1.7,.95,.14,C.cream,-5,F0+(maxF(k)+1)*FH+.15,2.62).cyl(.32,.32,.06,C.white,-5,F0+(maxF(k)+1)*FH+.6,2.7,{r:[H,0,0],n:28}).box(.03,.2,.02,C.dark,-5,F0+(maxF(k)+1)*FH+.62,2.74,{flat:1}).box(.15,.03,.02,C.dark,-4.94,F0+(maxF(k)+1)*FH+.61,2.74,{flat:1})}
   else for(let x=x0+.3;x<x1;x+=.95)P[k].rand==='schnee'?(()=>{const n=m.g.length;tanneForm(m);versetzt(m,n,x+.2,0,-3.75,.9+(Math.abs(x*7)%3)*.12)})():P[k].rand==='palme'?m.sph(.6,'#f0d28c',x,0,-3.9,{n:10,m:8,s:[1.2,.6,.8]}):k==='wald'?tree(m,x+.2,-3.75,.95+(Math.abs(x*7)%3)*.17,(Math.round(x)%2)?'#4a9a56':'#3f8a4e'):m.sph(.5,Math.round(x)%2?C.green:'#6cc05f',x,.25,-3.8,{n:10,m:8,s:[1.1,1,.8]})}
-function ensureStatic(k){if(stat[k])return;const l=[],w=mb(),q=mb(),add=(f,zi)=>{const m=mb();f(m);if(!m.g.length)return;const o=m.mesh();if(noCull)o.frustumCulled=false;o.userData.zi=zi;l.push(o);roots[k].add(o)};add(m=>gelaende(k,m));
+function ensureStatic(k){if(stat[k])return;const l=[],w=mb(),q=mb(),add=(f,zi)=>{const m=mb();f(m);if(!m.g.length)return;const o=m.mesh(MAT,!QUEST);if(noCull)o.frustumCulled=false;o.userData.zi=zi;l.push(o);roots[k].add(o)};add(m=>gelaende(k,m));
   for(const r of raeume(k))add(m=>{if(RT[r.type].out){const n=m.g.length,cx=rx(r);m.box(OW-.12,.02,8.8,RT[r.type].g,0,-.019,.5,{flat:1});const wn=w.g.length,qn=q.g.length;RT[r.type].st?.(m,w,q);for(const g of m.g.slice(n))g.translate(cx,0,0);for(const g of q.g.slice(qn))g.translate(cx,0,0)}else zimmer(k,r,m,w)},{x:rx(r),y:ry(r),w:cw(k)/2+.6});
   const ex=[];for(const[b,M]of[[w,WIN],[q,WATER]])if(b.g.length){const o=b.mesh(M);o.userData.noRay=true;if(noCull)o.frustumCulled=false;ex.push(o);roots[k].add(o)}stat[k]=l;l.n=raeume(k).length;stat[k].alle=[...l,...ex]}
 function neuStatic(k){if(!stat[k])return;for(const o of stat[k].alle){o.removeFromParent();o.geometry.dispose()}delete stat[k];if(k===place)ensureStatic(k)}
