@@ -497,6 +497,14 @@ Danke, du bist ein Schatz! Fünf Sterne für dich. Wer ein Ausrufezeichen über 
 Los geht’s!|Let's go!|Haydi başlayalım!|¡Vamos!|هيا بنا!
 Überspringen|Skip|Atla|Saltar|تخطٍّ
 Geschafft!|You did it!|Başardın!|¡Lo lograste!|أحسنت!
+Freundebuch|Friends book|Arkadaş defteri|Libro de amigos|دفتر الأصدقاء
+Freunde|Friends|Arkadaşlar|Amigos|الأصدقاء
+Versteckte Puppen|Hidden dolls|Saklı bebekler|Muñecos escondidos|الدمى المخبأة
+Hilf ihnen, dann werdet ihr Freunde. Tippe jemanden an, um ihn zu besuchen.|Help them and you'll become friends. Tap someone to visit them.|Onlara yardım et, arkadaş olun. Ziyaret etmek için birine dokun.|Ayúdalos y os haréis amigos. Toca a alguien para visitarlo.|ساعدهم لتصبحوا أصدقاء. المس أحدهم لزيارته.
+{} von {} gesammelt|{} of {} collected|{} / {} toplandı|{} de {} reunidos|تم جمع {} من {}
+Schließen|Close|Kapat|Cerrar|إغلاق
+{}. Dafür gibt es {} Sterne!|{}. That earns {} stars!|{}. Bunun için {} yıldız!|{}. ¡Ganas {} estrellas!|{}. لك {} نجوم!
+{}: {}|{}: {}|{}: {}|{}: {}|{}: {}
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
