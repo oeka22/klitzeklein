@@ -52,7 +52,7 @@ for(let i=0;i<4&&await press('Platz für noch eine')!==1;i++){await press('▼')
 pruefe('VR: Figurenmenü bis unten erreichbar',await press('Platz für noch eine')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
 await E(()=>{const c=document.createElement('canvas');c.width=896;c.height=992;c.getContext('2d').drawImage(KK.panel.material.map.image,0,0);window.png=c.toDataURL()});(await import('fs')).writeFileSync('panel.png',Buffer.from((await E(()=>png)).split(',')[1],'base64'));
 // Figur mit dem Strahl losschicken
-await E(()=>{const o=Object.values(KK.W.items).find(i=>i.name==='Oma Rosi');window.OMA=o.id;KK.goPlace('home');KK.select(o.id)});await W(1500);
+await E(()=>{const o=Object.values(KK.W.items).find(i=>i.id===KK.ich().id);window.OMA=o.id;KK.goPlace('home')});await W(1500);
 await E(()=>{dev.controllers.right.position.set(.05,1.35,.1);aimAt(new V3(1.6,.1,1.5))});await W(900);await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(900);
 {const g=await E(()=>KK.walkers.has(OMA));await W(3500);const q=await E(()=>KK.wp(KK.V[OMA]).toArray());pruefe('VR: Figur per Strahl losschicken',g||Math.abs(q[0]-1.6)<.5,[g,q])}
 await E(()=>{dev.primaryInputMode='hand'});await W(1500);await E(()=>{const l=toL(KK.wp(KK.V[F('teddy').id]).add(new V3(0,.1,0)));dev.hands.right.position.set(l.x,l.y,l.z)});await W(1200);

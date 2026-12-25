@@ -8,8 +8,8 @@ await p.click('[data-stadt=hometown]');await W(200);pruefe('Karte offen',await E
 await E(()=>KK.R.setAnimationLoop(null));
 z=await E(()=>{const g=KK.karten.hometown.g,m=()=>g.children.map(c=>c.position.toArray().join()).join('|'),a=g.children.map(c=>c.position.toArray().join());run(10);const c=g.children.map(c=>c.position.toArray().join());return a.filter((x,i)=>x!==c[i]).length});pruefe('Autos, Menschen, Wolken bewegen sich',z>=25,z);
 await E(()=>{KK.setPlaceNow();run(1)});await p.mouse.click(...await E(()=>lot('schule')));await E(()=>run(30));pruefe('Tippen zoomt in die Schule',await E(()=>[KK.seite()[0],KK.V[A('klavier')[0].id].parent.visible]).then(s=>s[0]==='doll'&&s[1]));
-await W(60);await p.click('#tabs button:has-text("Karte")');await W(60);pruefe('Zurück zur Karte',await E(()=>KK.seite()[0])==='karte');
-await p.click('#rooms button:has-text("Tierladen")');await E(()=>run(30));pruefe('Tierladen über Knopf',await E(()=>KK.seite()[0]==='doll'&&KK.V[A('kasse').find(k=>k.place==='tierladen').id].parent!=null));
+await W(60);await p.mouse.move(600,400);await E(()=>run(40));for(let i=0;i<4;i++)await p.mouse.wheel(0,120);await W(60);pruefe('Zurück zur Karte',await E(()=>KK.seite()[0])==='karte');
+await E(()=>run(60));{const q=await E(()=>lot('tierladen'));await p.mouse.move(...q);for(let i=0;i<12&&await E(()=>!KK.sperre||KK.seite()[0]==='karte');i++){await p.mouse.wheel(0,-120);await E(()=>run(3))}await E(()=>run(40))}pruefe('In den Tierladen hineinzoomen',await E(()=>KK.seite()[0]==='doll'&&KK.V[A('kasse').find(k=>k.place==='tierladen').id].parent!=null));
 // Kasse im Tierladen öffnet den Shop
 await E(()=>KK.use(A('kasse').find(k=>k.place==='tierladen').id));await W(60);await p.click('#sheet button:has-text("Tiere ansehen")');await W(60);pruefe('Kasse führt zum Tiershop',(await p.textContent('#sheet')).includes('Tiere kaufen'));await E(()=>KK.openSheet(null));
 // Sterne

@@ -8,18 +8,18 @@ pruefe('Wege zwischen allen Zimmern',await E(()=>{const bad=[];for(const k of['h
 pruefe('Alle sitzenden Figuren kommen los',await E(()=>{const bad=[];for(const i of Object.values(KK.W.items).filter(i=>i.type==='figur')){let r=i;while(r.parent)r=KK.W.items[r.parent];KK.goPlace(r.place);const v=KK.wp(KK.V[i.id]),f=r.place==='platz'||r.place==='wald'?0:Math.max(0,Math.floor((v.y+.4)/2.75));if(!KK.weg(r.place,{x:v.x,z:v.z,f},{x:0,z:3,f:0}))bad.push(i.name)}KK.goPlace('home');return bad}).then(x=>(globalThis.x=x,!x.length)),globalThis.x);
 // Mit der Maus: Mila antippen, Boden antippen
 const klick=async(x,y,z)=>{const q=await E(([x,y,z])=>{const v=new KK.T.Vector3(x,y,z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},[x,y,z]);await p.mouse.click(...q);await W(40)};
-await E(()=>{KK.setPlaceNow();run(2)});await klick(...await E(()=>{const v=KK.V[N('Mila').id].userData.vis.getObjectByName('head');return KK.wp(v).toArray()}));
-pruefe('Mila gewählt',await p.textContent('#sel b')==='Mila');await E(()=>run(30));
+await E(()=>{KK.zimmerZoom(KK.roomsOf('home').find(r=>r[1]==='Wohnzimmer'));run(60);KK.setPlaceNow();run(2)});await klick(...await E(()=>{const v=KK.V[N('Mila').id].userData.vis.getObjectByName('head');return KK.wp(v).toArray()}));
+pruefe('Mila antippen wählt nichts aus',!await p.isVisible('#sel'));await E(()=>run(30));
 const p0=await E(()=>pos(N('Mila').id));const h0=await E(()=>KK.hist.length);await klick(1.2,.1,1.2);pruefe('Mila läuft los',await E(()=>KK.walkers.size>=1&&KK.walkers.has(N('Mila').id)));await E(()=>run(8));const m=await E(()=>pos(N('Mila').id));await E(()=>run(140));
-let z=await E(()=>[pos(N('Mila').id),KK.walkers.has(N('Mila').id),KK.hist.length,document.querySelector('#sel b')?.textContent,N('Mila').parent]);pruefe('Mila kommt an',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&z[3]==='Mila',[m,z]);
+let z=await E(()=>[pos(N('Mila').id),KK.walkers.has(N('Mila').id),KK.hist.length,document.querySelector('#sel b')?.textContent,N('Mila').parent]);pruefe('Mila kommt an',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&!z[3],[m,z]);
 await E(()=>{KK.undo();run(12)});pruefe('Laufen rückgängig',await E(q=>Math.hypot(pos(N('Mila').id)[0]-q[0],pos(N('Mila').id)[2]-q[2])<.05,p0));
 // In den 2. Stock, dabei über die Treppe
 z=await E(()=>{const id=N('Mila').id;KK.gehe(id,-5,1.5,2);let hoch=0,q=0;for(let i=0;i<600&&KK.walkers.has(id);i++){run(1);const v=pos(id);if(v[1]>.7&&v[1]<2.5){hoch++;if(Math.abs(v[0]-5)>2.6)q++}}return[pos(id),hoch,q]});pruefe('Über die Treppen in den 2. Stock',Math.abs(z[0][1]-5.6)<.06&&Math.abs(z[0][0]+5)<.4&&z[1]>5&&!z[2],z);
-z=await E(()=>{KK.select(N('Mila').id);const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.befehl({p:v,n:new KK.T.Vector3(0,1,0),it:s});run(200);return[N('Mila').parent===s.id,N('Mila').slot]});pruefe('Läuft ins Bett',z[0]&&z[1]===0,z);
+z=await E(()=>{KK.focus;const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.zimmerZoom(KK.raumBei(v));KK.befehl({p:v,n:new KK.T.Vector3(0,1,0),it:s});run(200);return[N('Mila').parent===s.id,N('Mila').slot]});pruefe('Läuft ins Bett',z[0]&&z[1]===0,z);
 // Haustiere
 z=await E(()=>{const s=snap();const b=I('busch','home').find(i=>i.s.fig!=null);KK.use(b.id);run(20);const h=N('Yuna');return{r:[!!h,KK.W.puppen.Yuna],s}});pruefe('Yuna gefunden',z.r[0]&&z.r[1],z.r);
 pruefe('Finden rückgängig',await E(s=>{KK.undo();run(3);return snap()===s},z.s));await W(30);
-z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(420);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&z[3]<1.7&&Math.abs(z[4])<.1,z);
+z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(700);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&z[3]<1.7&&Math.abs(z[4])<.1,z);
 pruefe('Tier füttern',await E(()=>{const h=I('hase','home')[0],a=I('moehre','home')[0]??I('apfel','home')[1];KK.grab(a.id,'t');KK.V[a.id].position.copy(KK.mouth(h));KK.drop(a.id);return!KK.W.items[a.id]}));
 z=await E(()=>{KK.kaufen('drache');KK.goPlace('platz');KK.rufen('drache');run(3);const r=I('drache','platz').length;KK.goPlace('home');return r});pruefe('Tier rufen',z===1,z);
 await W(30);

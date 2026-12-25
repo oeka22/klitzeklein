@@ -8,8 +8,9 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 
 - **Ziehen:** Figuren, Möbel und Dinge bewegen
 - **Antippen:** benutzen (Herd, Kühlschrank, Lampen, Schaukel …)
-- **Ansicht:** im Puppenhaus immer von vorn. Mausrad oder zwei Finger zoomen, Ziehen verschiebt, weiter raus als bis zum Rand des Ortes geht es nicht. In der Brille machen das Stick oder Griffknopf
-- **Meine Figur:** ist in jedem Ort dabei (roter Pfeil). Ein Tipp auf den Boden schickt sie los, ohne Auswahl. Andere Figuren erst antippen, dann das Ziel, oder einfach ziehen. Ein „!“ heißt: hat eine Aufgabe
+- **Ansicht:** im Puppenhaus immer von vorn. Zwischen Ortsauswahl, Karte, Gebäude und Zimmer wechselt man nur durch Hinein- und Herauszoomen (Mausrad oder zwei Finger, in der Brille Stick vor und zurück). Ein Zimmer oder eine Tür antippen geht auch
+- **Meine Figur:** ist in jedem Ort dabei (roter Pfeil). Ein Tipp auf den Boden schickt sie los, ohne Auswahl. Andere Figuren lassen sich nur ziehen, Antippen heißt ansprechen. Ausgewählt werden nur Gegenstände und Tiere
+- **Aufgaben lösen:** „!“ = hat eine Aufgabe. Gesuchtes antippen, dann nimmt die Figur es in die Hand. Danach den Auftraggeber (grünes ✓) antippen, sie bringt es hin
 - **Reingehen / Puppenhaus:** zwischen lebensgroß und Puppenhaus wechseln
 - **Orte und Landkarten:** Start mit der Ortsauswahl (Hometown, Sonnenbucht, freischaltbar Schneetal). Jeder Ort ist eine Karte mit Straßen, Verkehr und Leuten; ein Gebäude antippen zoomt hinein
 - **Sterne:** liegen in Schubladen, Schränken und Truhen, es kommen nach und nach neue dazu. Damit kauft man Tiere und schaltet Orte frei
@@ -56,7 +57,7 @@ npx playwright install chromium
 npm test
 ```
 
-`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
 
 ## Aufbau von `index.html`
 
