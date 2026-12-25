@@ -192,8 +192,8 @@ class Mb{
     if(o.s)g.scale(...o.s);if(o.r){g.rotateX(o.r[0]);g.rotateY(o.r[1]);g.rotateZ(o.r[2])}
     g.translate(x,y,z);const n=g.attributes.position.count,a=new Float32Array(n*3),fn=typeof c==='function',k=fn?null:new T.Color(c),q=g.attributes.position;
     for(let i=0;i<n;i++)(fn?c(q.getX(i),q.getY(i),q.getZ(i)):k).toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));if(o.flat)g.userData.flat=1;this.g.push(g);return this}
-  box(w,h,d,c,x=0,y=0,z=0,o={}){const m=Math.min(w,h,d),q=o.q??Math.min(.05,m/2.2);
-    return this.add(o.flat||m<.03?new T.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,2,q),c,x,y+h/2,z,o)}
+  box(w,h,d,c,x=0,y=0,z=0,o={}){const m=Math.min(w,h,d),q=o.q??Math.min(.05,m/2.2),fl=o.flat;if(fl&&m>.25)o={...o,flat:0};
+    return this.add(fl||m<.03?new T.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,2,q),c,x,y+h/2,z,o)}
   cyl(a,b,h,c,x=0,y=0,z=0,o={}){return this.add(new T.CylinderGeometry(a,b,h,o.n??18,1,!!o.open),c,x,y+h/2,z,o)}
   sph(r,c,x=0,y=0,z=0,o={}){return this.add(new T.SphereGeometry(r,o.n??16,o.m??12),c,x,y,z,o)}
   tor(r,t,c,x=0,y=0,z=0,o={}){return this.add(new T.TorusGeometry(r,t,8,o.n??20,o.arc??Math.PI*2),c,x,y,z,o)}
@@ -662,13 +662,50 @@ const grenzen=k=>{const e=weite(k),h=P[k].kind==='haus';return h?{x0:e.x0-.6,x1:
 function boden(m,x0,x1,y,st,hole){const w=x1-x0,g=(a,b,z,d,c)=>{if(b-a>.02)m.box(b-a,.03,d,c,(a+b)/2,y-.03,z,{flat:1})};
   if(st.t)for(let i=0;i<w/.5-.01;i++)for(let j=0;j<(ZF-ZB)/.48-.01;j++){const x=x0+i*.5,z=ZB+.24+j*.48;if(hole&&z<hole.z&&x+.25>hole.x0&&x+.25<hole.x1)continue;m.box(.5,.03,.48,st.c[(i+j)%2],x+.25,y-.03,z,{flat:1})}
   else for(let j=0;j<16;j++){const z=ZB+.15+j*.3,c=st.c[j%st.c.length];if(hole&&z<hole.z){g(x0,hole.x0,z,.3,c);g(hole.x1,x1,z,.3,c)}else g(x0,x1,z,.3,c)}}
+/* Wandgestaltung: jede Zimmerart hat Muster, Vorhänge und eigenen Wandschmuck */
+const flach=(m,s,c,x,y,z,o)=>m.add(new T.ShapeGeometry(s,o?.n??6),c,x,y,z,{flat:1,...o});
+const FORM={stern:(()=>{const s=new T.Shape;for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?.07:.15;s[i?'lineTo':'moveTo'](Math.sin(a)*q,Math.cos(a)*q)}return s})(),herz:(()=>{const s=new T.Shape;s.moveTo(0,-.1);s.bezierCurveTo(-.16,.02,-.08,.14,0,.06);s.bezierCurveTo(.08,.14,.16,.02,0,-.1);return s})(),blatt:(()=>{const s=new T.Shape;s.moveTo(0,-.12);s.quadraticCurveTo(-.09,0,0,.13);s.quadraticCurveTo(.09,0,0,-.12);return s})(),mond:(()=>{const s=new T.Shape;s.absarc(0,0,.11,.6,5.2,false);s.quadraticCurveTo(-.03,-.01,.09,.062);return s})(),punkt:new T.Shape().absarc(0,0,.055,0,7),welle:(()=>{const s=new T.Shape;s.absarc(0,0,.125,0,Math.PI,false);s.absarc(0,0,.09,Math.PI,0,true);return s})(),wolke:(()=>{const s=new T.Shape;s.absarc(-.09,0,.06,H,-H,false);s.lineTo(.1,-.06);s.absarc(.1,0,.06,-H,H,false);s.absarc(.01,.05,.075,.4,2.8,false);return s})(),note:(()=>{const s=new T.Shape;s.absarc(0,-.08,.045,0,6.28);s.moveTo(.03,-.08);s.lineTo(.03,.1);s.lineTo(.1,.06);s.lineTo(.1,.09);s.lineTo(.045,.13);s.lineTo(.045,-.08);return s})()};
+const MUSTER={kueche:'karo',wohn:'streif',flur:'bogen',schlaf:'mond',bad:'welle',kind:'wolke',atelier:'punkt',musik:'note',kino:'stern',cafe:'karo',klasse:'streif',lese:'blatt',markt:'karo',kasse:'streif',mode:'herz',leer:'punkt',tiere:'punkt'};
+const VORHANG=[C.coral,C.teal,'#7f63b8','#2f7fa8','#d9583f','#d95f86','#c98a2e','#4f8f45','#ffc93c','#ffc93c'];
+function bildchen(m,x,y,w,h,a,rahmen){const z=ZB+.05;m.box(w,h,.04,rahmen,x,y,z,{q:.015}).box(w-.09,h-.09,.045,'#fff7e6',x,y+.045,z,{flat:1});const zz=z+.026,Y=y+h/2;
+  if(a===0){m.box(w-.09,h*.42,.047,'#a9dcf0',x,Y-.02,z,{flat:1}).box(w-.09,h*.35,.049,'#7cc569',x,y+.045,z,{flat:1});m.cyl(.05,.05,.01,C.sun,x+w*.2,Y+h*.14,zz,{r:[H,0,0],n:14,flat:1})}
+  else if(a===1){m.sph(.075,'#f7a24b',x,Y,zz,{s:[1,.95,.15],flat:1});for(const s of[-1,1])m.add(new T.ConeGeometry(.032,.07,3),'#f7a24b',x+s*.045,Y+.08,zz,{s:[1,1,.2],flat:1});for(const s of[-1,1])m.sph(.012,C.dark,x+s*.03,Y+.01,zz+.012,{n:6,m:5,flat:1})}
+  else if(a===2)flach(m,FORM.herz,C.coral,x,Y,zz+.004,{s:[1.2,1.2,1]});
+  else if(a===3){for(let i=0;i<3;i++)m.box(.05,.1+i*.05,.05,[C.coral,C.sun,C.teal][i],x-.08+i*.08,y+.09,z,{flat:1})}
+  else{m.cyl(.012,.012,.16,C.green,x,y+.08,zz,{n:5,flat:1});for(let i=0;i<5;i++)m.sph(.035,C.pink,x+Math.sin(i*1.257)*.045,y+.27+Math.cos(i*1.257)*.045,zz,{n:7,m:5,s:[1,1,.3],flat:1});m.sph(.028,C.sun,x,y+.27,zz+.01,{n:7,m:5,s:[1,1,.4],flat:1})}}
+const wimpel=(m,x0,x1,y,cs)=>{const n=Math.round((x1-x0)/.34),z=ZB+.12,s=new T.Shape([new T.Vector2(-.12,0),new T.Vector2(.12,0),new T.Vector2(0,-.24)]),h=i=>y-Math.sin(i/n*Math.PI)*.22;for(let i=0;i<n;i++){const X=x0+(i+.5)*(x1-x0)/n;flach(m,s,cs[i%cs.length],X,h(i+.5),z,{r:[0,0,(i+.5-n/2)*.03]});m.box((x1-x0)/n+.02,.015,.015,C.white,X,h(i+.5),z,{flat:1})}};
+const lichter=(m,x0,x1,y)=>{const n=Math.round((x1-x0)/.26);for(let i=0;i<=n;i++){const X=x0+i*(x1-x0)/n,Y=y-Math.abs(Math.sin(i/n*Math.PI*2))*.16;m.sph(.035,['#ffe27a','#ffb0a0','#a8ecd8','#ffe27a'][i%4],X,Y-.04,ZB+.1,{n:8,m:6,flat:1}).box((x1-x0)/n+.03,.01,.01,C.dark,X,Y,ZB+.1,{flat:1})}};
+function tapete(m,r,cx,y,wall,stripe,win){const x0=cx-CW/2,z=ZB+.034,a=MUSTER[r.type]??'punkt',hell=new T.Color(wall).lerp(new T.Color('#fff'),.4),dkl=new T.Color(stripe).lerp(new T.Color(wall),.25).multiplyScalar(.96),fr=(x,w)=>!win.some(([a,,wd=1.1])=>Math.abs(x-cx-a)<w/2+wd/2+.3);
+  if(a==='streif')for(let i=0;i<10;i++)m.box(.2,HT-1,.005,stripe,x0+.25+i*.5,y+.95,ZB+.033,{flat:1}).box(.02,HT-1,.006,hell,x0+.25+i*.5,y+.95,ZB+.033,{flat:1});
+  else if(a==='karo'){for(let i=0;i<20;i++)for(let j=0;j<7;j++)if((i+j)%2===0)m.box(.245,.235,.005,j%3?stripe:hell,x0+.125+i*.25,y+.93+j*.24,z,{flat:1})}
+  else if(a==='bogen'){for(let i=0;i<5;i++){const X=x0+.5+i;m.box(.76,1,.005,stripe,X,y+.93,z,{flat:1}).cyl(.38,.38,.005,stripe,X,y+1.93,z,{r:[H,0,0],n:28,flat:1}).box(.56,.95,.007,hell,X,y+.93,z,{flat:1}).cyl(.28,.28,.007,hell,X,y+1.88,z,{r:[H,0,0],n:24,flat:1})}}
+  else for(let i=0;i<11;i++)for(let j=0;j<4;j++){const X=x0+.28+i*.45+(j%2)*.0,Y=y+1.12+j*.4+(i%2)*.2;if(Y>y+2.5)continue;if(a==='mond')(i+j)%3?flach(m,FORM.stern,hell,X,Y,z+.004,{s:[.42,.42,1]}):flach(m,FORM.mond,hell,X,Y,z+.004);else flach(m,FORM[a],a==='welle'||a==='blatt'?dkl:(i+j)%2?hell:dkl,X,Y,z+.004,{s:a==='stern'?[.5,.5,1]:[1,1,1],r:[0,0,a==='blatt'?(i%2?.6:-.6):0]})}
+  // Deckenleiste und Vorhänge
+  m.box(CW,.09,.09,C.white,cx,y+HT-.09,ZB+.06,{flat:1}).box(CW,.03,.13,C.white,cx,y+HT-.03,ZB+.08,{flat:1});const vc=VORHANG[r.w??RT[r.type].w];
+  for(const[a,s,wd=1.1]of win){const X=cx+a,Y=y+s;m.cyl(.018,.018,wd+.62,C.woodD,X,Y+1.13-(wd+.62)/2,ZB+.17,{r:[0,0,H],n:8});m.g.at(-1).translate(0,(wd+.62)/2,0);for(const q of[-1,1]){m.sph(.035,C.woodD,X+q*(wd/2+.31),Y+1.13,ZB+.17,{n:8,m:6});for(let i=0;i<3;i++)m.cyl(.05,.065,1.22,i%2?shade(vc,.88):vc,X+q*(wd/2+.24-i*.085),Y-.1,ZB+.15,{n:8});m.box(.27,.05,.13,C.sun,X+q*(wd/2+.155),Y+.3,ZB+.15,{q:.02})}}
+  // Wandschmuck je Zimmerart, nur wo kein Fenster ist
+  const bild=(x,Y,w,h,a,c)=>fr(cx+x,w)&&bildchen(m,cx+x,y+Y,w,h,a,c),t=r.type;
+  if(t==='wohn'){bild(1.1,1.75,.5,.4,0,C.woodD);bild(1.72,1.62,.34,.44,1,C.sun);bild(1.12,1.3,.34,.36,2,C.white)}
+  else if(t==='schlaf'||t==='bett')lichter(m,x0+.2,x0+CW-.2,y+2.42);
+  else if(t==='kind'||t==='tiere'||t==='zoo'){wimpel(m,x0+.15,x0+CW-.15,y+2.46,[C.coral,C.sun,C.teal,C.pink,C.sky]);bild(-1.4,1.45,.46,.46,1,C.sun)}
+  else if(t==='bad'){for(const x of[-1.9,-1.5]){m.box(.05,.05,.1,C.grey,cx+x,y+1.72,ZB+.1,{flat:1}).box(.26,.52,.06,x<-1.6?C.coral:C.sun,cx+x,y+1.22,ZB+.12,{q:.02}).box(.27,.06,.065,C.white,cx+x,y+1.3,ZB+.12,{flat:1})}}
+  else if(t==='flur'){if(r.f%2)bild(-1.9,1.35,.42,.5,4,C.woodD);else bild(-1.9,1.35,.42,.5,1,C.woodD);bild(2.1,1.7,.34,.34,2,C.sun)}
+  else if(t==='kueche'||t==='cafe'){m.box(1.5,.04,.05,C.woodD,cx+1.5,y+2.05,ZB+.07,{flat:1});for(let i=0;i<5;i++){const X=cx+.95+i*.28;m.box(.015,.09,.015,C.dark,X,y+1.97,ZB+.11,{flat:1});i%2?m.cyl(.075,.06,.12,[C.coral,C.sun,C.teal][i%3],X,y+1.84,ZB+.12,{n:12}):m.sph(.05,C.grey,X,y+1.86,ZB+.11,{s:[1,1.4,.3],n:10,m:8}).box(.02,.16,.02,C.grey,X,y+1.68,ZB+.11,{flat:1})}if(t==='cafe')wimpel(m,x0+.2,x0+2.9,y+2.46,[C.coral,C.white])}
+  else if(t==='klasse'){for(let i=0;i<8;i++)m.box(.22,.22,.02,[C.coral,C.sun,C.teal,C.pink,C.sky][i%5],cx-1.4+i*.4,y+2.24,ZB+.05,{flat:1})}
+  else if(t==='atelier'){bild(0,1.5,.5,.5,3,C.coral);bild(0,2.05,.36,.3,4,C.teal);bild(2.2,1.7,.4,.5,1,C.sun)}
+  else if(t==='musik'){for(const[x,c]of[[-.2,C.coral],[.25,C.sun],[-1.9,C.teal]])m.cyl(.17,.17,.02,C.dark,cx+x,y+1.95,ZB+.06,{r:[H,0,0],n:26,flat:1}).cyl(.06,.06,.03,c,cx+x,y+1.95,ZB+.065,{r:[H,0,0],n:18,flat:1});lichter(m,x0+.2,x0+CW-.2,y+2.44)}
+  else if(t==='kino')lichter(m,x0+.2,x0+CW-.2,y+2.46);
+  else if(t==='mode'){bild(.35,1.75,.4,.5,2,C.sun);wimpel(m,x0+.2,x0+CW-.2,y+2.48,[C.pink,C.white,C.lilac])}
+  else if(t==='markt'||t==='obst'||t==='waren'||t==='kasse'||t==='kassen')wimpel(m,x0+.2,x0+CW-.2,y+2.48,[C.coral,C.sun,C.green]);
+  else if(t==='lese')lichter(m,x0+.2,x0+CW-.2,y+2.44);
+  else{bild(-1.7,1.5,.44,.5,4,C.woodD);bild(1.75,1.5,.44,.5,0,C.woodD)}}
 function zimmer(k,r,m,wn){const p=P[k],t=RT[r.type],cx=rx(r),y=ry(r),x0=cx-CW/2,x1=cx+CW/2,[wall,stripe]=WALLS[r.w??t.w],L=roomAt(k,r.c-1,r.f),Rr=roomAt(k,r.c+1,r.f),U=roomAt(k,r.c,r.f+1),B=roomAt(k,r.c,r.f-1),o=p.o;
   const hole=r.type==='flur'&&B?.type==='flur'?{x0:cx-1.6,x1:cx+1.75,z:-1.4}:null;
   boden(m,x0,x1,y,FLOORS[r.b??t.b],hole);
   if(r.f===0)m.box(CW,.09,4.9,C.white,cx,0,0,{flat:1});else if(hole){m.box(CW,.1,3.76,C.white,cx,y-.135,.5,{flat:1}).box(hole.x0-x0,.1,1,C.white,(x0+hole.x0)/2,y-.135,-1.9,{flat:1}).box(x1-hole.x1,.1,1,C.white,(x1+hole.x1)/2,y-.135,-1.9,{flat:1});
     for(let i=0;i<8;i++)m.box(.04,.62,.04,C.white,hole.x0+.05+i*.46,y,-1.34,{flat:1});m.box(3.4,.06,.07,C.wood,cx+.07,y+.6,-1.34)}else m.box(CW,.1,4.76,C.white,cx,y-.135,0,{flat:1});
   m.box(CW,.14,.06,C.coral,cx,y-.16,ZF+.02,{flat:1});
-  m.box(CW,HT,.03,wall,cx,y,ZB+.015,{flat:1}).box(CW,FH+.02,.12,o,cx,y-.12,ZB-.06,{flat:1});for(let i=0;i<10;i++)m.box(.2,HT-1,.005,stripe,x0+.25+i*.5,y+.95,ZB+.033,{flat:1});
+  m.box(CW,HT,.03,wall,cx,y,ZB+.015,{flat:1}).box(CW,FH+.02,.12,o,cx,y-.12,ZB-.06,{flat:1});tapete(m,r,cx,y,wall,stripe,t.win);
   m.box(CW,.85,.02,shade(wall,.86),cx,y,ZB+.04,{flat:1}).box(CW,.06,.05,C.white,cx,y+.85,ZB+.05,{flat:1}).box(CW,.1,.05,C.white,cx,y,ZB+.05,{flat:1});
   for(const[a,s,wd=1.1]of t.win){const x=cx+a;m.box(wd+.14,1.14,.05,C.white,x,y+s,ZB+.045,{flat:1}).box(wd+.3,.05,.16,C.white,x,y+s-.04,ZB+.1);wn.box(wd,1,.02,'#fff',x,y+s+.07,ZB+.07,{flat:1});m.box(.05,1,.03,C.white,x,y+s+.07,ZB+.08,{flat:1}).box(wd,.05,.03,C.white,x,y+s+.55,ZB+.08,{flat:1})}
   // Wände: zum Nachbarn mit Durchgang, sonst Außenwand
