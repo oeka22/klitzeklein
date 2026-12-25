@@ -1,0 +1,7 @@
+// Musik: jeder Ort klingt, übersteuert nicht und hat ein eigenes Lied; Schalter wirkt
+import{open,pruefe,ende}from'./browser.mjs';import fs from'fs';
+const{b,p}=await open(900,600);const err=[];p.on('pageerror',e=>err.push(e.message));const E=(f,a)=>p.evaluate(f,a);
+let z=await E(()=>Object.keys(KK.P).filter(k=>!KK.LIEDER[k]));pruefe('Jeder Ort hat ein Lied',!z.length,z);
+const w=[];for(const o of['home','wald','supermarkt','schule']){const d=await E(o=>KK.hoerprobe(o,64),o);let m=0,q=0;for(const v of d){m=Math.max(m,Math.abs(v));q+=v*v}w.push([o,+m.toFixed(3),+Math.sqrt(q/d.length).toFixed(4),d]);if(process.env.WAV){const n=Buffer.alloc(44+d.length*2);n.write('RIFF');n.writeUInt32LE(36+d.length*2,4);n.write('WAVEfmt ',8);n.writeUInt32LE(16,16);n.writeUInt16LE(1,20);n.writeUInt16LE(1,22);n.writeUInt32LE(44100,24);n.writeUInt32LE(88200,28);n.writeUInt16LE(2,32);n.writeUInt16LE(16,34);n.write('data',36);n.writeUInt32LE(d.length*2,40);d.forEach((v,i)=>n.writeInt16LE(Math.max(-1,Math.min(1,v*4))*32767|0,44+i*2));fs.writeFileSync('/tmp/'+o+'.wav',n)}}
+pruefe('Hörbar und nicht übersteuert',w.every(x=>x[1]>.02&&x[1]<.6&&x[2]>.003),w.map(x=>x.slice(0,3)));pruefe('Lieder unterscheiden sich',new Set(w.map(x=>x[2])).size===w.length);
+await p.mouse.click(450,300);z=await E(async()=>{KK.R.setAnimationLoop(null);KK.step(.05);await new Promise(r=>setTimeout(r,300));for(let i=0;i<20;i++){KK.musikTick(.05);await new Promise(r=>setTimeout(r,50))}return KK.mS});pruefe('Spielt nach dem ersten Tippen',z>2,z);pruefe('Keine Fehler',!err.length,err);await ende(b);
