@@ -23,17 +23,12 @@ z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','h
 pruefe('Tier füttern',await E(()=>{const h=I('hase','home')[0],a=I('moehre','home')[0]??I('apfel','home')[1];KK.grab(a.id,'t');KK.V[a.id].position.copy(KK.mouth(h));KK.drop(a.id);return!KK.W.items[a.id]}));
 z=await E(()=>{KK.kaufen('drache');KK.goPlace('platz');KK.rufen('drache');run(3);const r=I('drache','platz').length;KK.goPlace('home');return r});pruefe('Tier rufen',z===1,z);
 await W(30);
-// Bauen
-z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.plaetze('home')});pruefe('Bauplätze',z.length===3,z);
-const vor=await E(()=>snap());await p.click('#sheet button:has-text("+ Erdgeschoss ganz links")');await W(40);await p.click('#sheet button:has-text("Kino")');await W(60);
-z=await E(()=>{const r=KK.raeume('home').find(r=>r.type==='kino');run(3);return[!!r,r?.c,I('leinwand','home').length,!!KK.weg('home',{x:0,z:1,f:0},{x:-10,z:1.5,f:0})]});pruefe('Kino angebaut und begehbar',z[0]&&z[1]===-2&&z[2]===1&&z[3],z);
-await E(()=>KK.bTab('wand'));await W(60);await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);await E(()=>KK.bTab('zimmer'));pruefe('Tapete gewechselt',await E(()=>KK.raeume('home').find(r=>r.type==='kino').w===5));
-z=await E(()=>{KK.bauen({c:1,f:3},'flur');KK.fit();return[KK.raeume('home').filter(r=>r.f===3).length,!!KK.weg('home',{x:0,z:1,f:0},{x:5,z:1.3,f:3}),KK.plaetze('home').some(s=>s.f===3)]});pruefe('3. Stock mit Treppe',z[0]===1&&z[1]&&z[2],z);await W(30);
+// Malen statt Bauen: keine neuen Zimmer, kein Abreißen, dafür Farbe
+z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.raeume('home').length});await W(60);
+pruefe('Malen: nur Farbe, Tapete, Boden',z===9&&await E(()=>{const t=document.querySelector('#sheet').textContent;return!/Stock|abreißen|bauen/i.test(t)&&document.querySelectorAll('#sheet .reiter button').length===3&&KK.bauen===undefined&&document.querySelector('#tabs').textContent.includes('Malen')}));
+await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);pruefe('Tippen streicht das Zimmer',await E(()=>{const r=KK.W.rooms[KK.roomsOf('home')[1][0]];KK.malen(r);return KK.W.rooms[r.id].w===5}));
+pruefe('Draußen gibt es kein Malen',await E(async()=>{KK.goPlace('platz');await new Promise(r=>setTimeout(r,60));const a=!document.querySelector('#tabs').textContent.includes('Malen')&&document.querySelector('#sheet').hidden;KK.goPlace('home');return a}));
 await p.screenshot({path:'w1.png'});
-await E(()=>{KK.gehe(N('Juri').id,-10,1.5,0);run(250)});await W(30);z=await E(()=>{const r=KK.raeume('home').find(r=>r.type==='kino'),m=N('Juri');const da=pos(m.id)[0]<-8;const s=snap(),n=KK.hist.length;KK.abreissen(r);const weg=!KK.W.rooms[r.id],lebt=!!N('Juri');return{da,weg,lebt,leinwand:I('leinwand','home').length,s,n}});await W(30);pruefe('Abreißen, Juri bleibt',z.da&&z.weg&&z.lebt&&!z.leinwand,[z.da,z.weg,z.lebt,z.leinwand]);
-{const q=await E(o=>{const h=KK.hist.length;KK.undo();run(3);const A=JSON.parse(o.s),B=JSON.parse(snap()),d=[];for(let i=0;i<Math.max(A.length,B.length);i++)if(JSON.stringify(A[i])!==JSON.stringify(B[i]))d.push([A[i],B[i]]);return{d:d.slice(0,3),h,n:o.n,j:KK.hist.length}},z);pruefe('Abreißen rückgängig',!q.d.length&&q.j===q.n,q)}
-await E(()=>{while(KK.hist.length>0&&KK.raeume('home').length>9)KK.undo()});pruefe('Alles Gebaute rückgängig',await E(()=>KK.raeume('home').length)===9);
-pruefe('Einbauten im Bauen-Modus frei',await E(()=>KK.pick&&(KK.openSheet('bauen'),true)));
 // Alter Spielstand zieht um
 await E(()=>{const f={id:'aaaaaa1',type:'figur',place:'home',parent:null,slot:null,p:[-1,.1,1],r:0,s:{},name:'Selbstgemacht',look:{skin:'#ffdcc2',hair:'lang',hairC:'#2d1f1c',top:'shirt',topC:'#f2664f',botC:'#33507d',mouth:'froh'}},s={id:'aaaaaa2',type:'sofa',place:'home',parent:null,slot:null,p:[2,.1,-1.2],r:0,s:{}},h={id:'aaaaaa3',type:'hut',place:'home',parent:'aaaaaa1',slot:'head',p:[0,0,0],r:0,s:{}},g={id:'aaaaaa4',type:'teddy',place:'bag',parent:null,slot:null,p:[0,0,0],r:0,s:{}};window.stop();localStorage.clear();localStorage.setItem('klitzeklein-1',JSON.stringify({v:1,night:true,items:{[f.id]:f,[s.id]:s,[h.id]:h,[g.id]:g}}));window.saveOff=1;KK.W.v=0;const x=localStorage.setItem.bind(localStorage);Storage.prototype.setItem=()=>{}});
 await p.reload();await p.waitForFunction(()=>window.KK?.V&&Object.keys(KK.V).length>50);await p.evaluate(()=>KK.goPlace('home'));await E(helfer);

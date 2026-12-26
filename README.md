@@ -27,13 +27,13 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Versteckte Puppen:** zehn Puppen warten in Büschen, Kartons und hohlen Bäumen
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
-- **Bauen:** neue Zimmer, Stockwerke und Felder anlegen, Wände und Böden wechseln, wieder abreißen
 - **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
-- **Malen:** unter „Bauen“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
+- **Malen:** Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
 - **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
 - **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz
 - **Post:** jeden Tag ein Brief mit Geschenk und Briefmarke, verpasste Tage kosten nichts
 - **Kleine Spiele:** Elfmeterschießen am Fußballtor, Angeln am Teich, Kuscheln und Tricks mit den Tieren
+- **Spiele in der Brille:** Elfmeter mit Armschwung (die Hand führt den Schuh), selbst im Tor halten, Angeln mit der Angel in der Hand, Tiere mit der Hand streicheln
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
 - **In eine Figur schlüpfen:** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
@@ -68,7 +68,7 @@ npx playwright install chromium
 npm test
 ```
 
-`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Bauen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/start.mjs` prüft Titelbild und erste Minute, `tests/album.mjs` Freundebuch, Kamera und Tageszeiten, `tests/musik.mjs` die Musik, `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/haende.mjs` die Anime-Hände, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Malen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/start.mjs` prüft Titelbild und erste Minute, `tests/album.mjs` Freundebuch, Kamera und Tageszeiten, `tests/musik.mjs` die Musik, `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/haende.mjs` die Anime-Hände, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
 
 ## Aufbau von `index.html`
 

@@ -92,17 +92,6 @@ links|left|solda|a la izquierda|يسار
 rechts|right|sağda|a la derecha|يمين
 Mitte|middle|ortada|en el centro|الوسط
 Treppe|stairs|merdiven|escalera|الدرج
-Neues Stockwerk oben|New floor on top|Üste yeni kat|Nueva planta arriba|طابق جديد في الأعلى
-+ {}|+ {}|+ {}|+ {}|+ {}
-{}: Was soll hier hin?|{}: What goes here?|{}: Buraya ne gelsin?|{}: ¿Qué ponemos aquí?|{}: ماذا نضع هنا؟
-Hier geht die Treppe weiter nach oben.|The stairs continue up here.|Merdiven burada yukarı devam eder.|Aquí la escalera sigue hacia arriba.|هنا يستمر الدرج إلى الأعلى.
-Stockwerk bauen|Build floor|Kat inşa et|Construir planta|ابنِ طابقًا
-Abbrechen|Cancel|Vazgeç|Cancelar|إلغاء
-Neu bauen: tippe auf ein Plus oder wähle hier|Build something new: tap a plus or choose here|Yeni inşa et: bir artıya dokun ya da buradan seç|Construye algo nuevo: toca un signo más o elige aquí|ابنِ شيئًا جديدًا: المس علامة زائد أو اختر من هنا
-Alles bebaut|Everything is built|Her yer dolu|Todo está construido|كل شيء مبني
-Zimmer gestalten|Design rooms|Odaları düzenle|Decorar habitaciones|صمّم الغرف
-Felder|Areas|Alanlar|Zonas|المساحات
-Wandfarbe|Wall colour|Duvar rengi|Color de pared|لون الجدار
 Wand {}|Wall {}|Duvar {}|Pared {}|جدار {}
 Boden|Floor|Zemin|Suelo|الأرضية
 Fliesen Terrakotta|Terracotta tiles|Kiremit fayans|Baldosas de terracota|بلاط طيني
@@ -113,14 +102,7 @@ Türkis|Turquoise|Turkuaz|Turquesa|فيروزي
 Fliesen Rosa|Pink tiles|Pembe fayans|Baldosas rosas|بلاط وردي
 Dunkles Holz|Dark wood|Koyu ahşap|Madera oscura|خشب داكن
 Schach|Chessboard|Dama deseni|Ajedrez|رقعة شطرنج
-Umbauen|Rebuild|Yeniden düzenle|Reformar|تعديل
-Zimmer abreißen|Remove room|Odayı yık|Quitar habitación|أزل الغرفة
-Feld entfernen|Remove area|Alanı kaldır|Quitar zona|أزل المساحة
-Wirklich abreißen? Figuren und Tiere kommen nach draußen, die Möbel verschwinden.|Really remove it? Figures and pets go outside, the furniture disappears.|Gerçekten yıkılsın mı? Karakterler ve hayvanlar dışarı çıkar, eşyalar kaybolur.|¿Quitarla de verdad? Las figuras y mascotas salen fuera y los muebles desaparecen.|هل تريد إزالتها فعلًا؟ تخرج الشخصيات والحيوانات إلى الخارج ويختفي الأثاث.
-Ja, abreißen|Yes, remove|Evet, yık|Sí, quitar|نعم، أزل
 Nein|No|Hayır|No|لا
-Solange Bauen offen ist, lassen sich auch Herd, Wanne und andere Einbauten verschieben. Neue Möbel gibt es in der Kiste.|While Build is open you can also move the stove, bathtub and other fixtures. New furniture is in the box.|İnşa açıkken ocak, küvet ve diğer sabit eşyalar da taşınabilir. Yeni mobilyalar kutuda.|Con Construir abierto también puedes mover la cocina, la bañera y otros muebles fijos. Hay muebles nuevos en la caja.|ما دام البناء مفتوحًا يمكنك أيضًا تحريك الموقد وحوض الاستحمام وغيرهما. الأثاث الجديد في الصندوق.
-Gebaut wird im Puppenhaus.|You build in the dollhouse view.|İnşa bebek evi görünümünde yapılır.|Se construye en la vista de casa de muñecas.|البناء يتم في عرض بيت الدمى.
 Du hast 1 Stern. Sterne liegen in Schubladen, Schränken und Truhen.|You have 1 star. Stars are hidden in drawers, cupboards and chests.|1 yıldızın var. Yıldızlar çekmecelerde, dolaplarda ve sandıklarda.|Tienes 1 estrella. Hay estrellas en cajones, armarios y cofres.|لديك نجمة واحدة. النجوم مخبأة في الأدراج والخزائن والصناديق.
 Du hast {} Sterne. Sterne liegen in Schubladen, Schränken und Truhen.|You have {} stars. Stars are hidden in drawers, cupboards and chests.|{} yıldızın var. Yıldızlar çekmecelerde, dolaplarda ve sandıklarda.|Tienes {} estrellas. Hay estrellas en cajones, armarios y cofres.|لديك {} نجوم. النجوم مخبأة في الأدراج والخزائن والصناديق.
 Tiere kaufen, jedes gibt es nur einmal|Buy pets, there is only one of each|Hayvan satın al, her birinden yalnızca bir tane var|Compra mascotas, solo hay una de cada|اشترِ حيوانات، يوجد واحد فقط من كل نوع
@@ -634,6 +616,18 @@ Freunde einladen und tanzen|Invite friends and dance|Arkadaşlarını davet et v
 Das war eine tolle Party!|That was a great party!|Harika bir partiydi!|¡Qué gran fiesta!|كانت حفلة رائعة!
 Für eine Party brauchst du {} Münzen.|You need {} coins for a party.|Parti için {} jeton gerekiyor.|Necesitas {} monedas para una fiesta.|تحتاج إلى {} عملات لإقامة حفلة.
 Das Foto liegt im Freundebuch.|The photo is in your friends book.|Fotoğraf arkadaş defterinde.|La foto está en el libro de amigos.|الصورة في كتاب الأصدقاء.
+Malen|Paint|Boya|Pintar|تلوين
+Solange du hier bist, kannst du auch Herd, Wanne und andere feste Möbel verschieben.|While you are here you can also move the stove, bathtub and other fixtures.|Buradayken ocak, küvet ve diğer sabit eşyaları da taşıyabilirsin.|Mientras estés aquí también puedes mover la cocina, la bañera y otros muebles fijos.|ما دمت هنا يمكنك أيضًا تحريك الموقد وحوض الاستحمام وغيرهما من الأثاث الثابت.
+Ich gehe ins Tor|I'll be goalkeeper|Kaleye ben geçiyorum|Yo me pongo de portero|سأقف في المرمى
+Ich schieße|I'll shoot|Ben şut atıyorum|Yo tiro|سأسدد
+{} von 5 gehalten|{} of 5 saved|5 atıştan {} kurtarış|{} de 5 parados|تصديت لـ {} من 5
+Schwing den Arm: Der Schuh trifft den Ball!|Swing your arm: the shoe hits the ball!|Kolunu salla: ayakkabı topa vurur!|Balancea el brazo: ¡la bota golpea el balón!|أرجح ذراعك: الحذاء يضرب الكرة!
+Halte den Ball mit deinen Händen!|Stop the ball with your hands!|Topu ellerinle tut!|¡Para el balón con las manos!|أوقف الكرة بيديك!
+Halte den Haken ins Wasser!|Dip the hook into the water!|Kancayı suya sok!|¡Mete el anzuelo en el agua!|ضع الخطاف في الماء!
+Zieh hoch!|Pull up!|Yukarı çek!|¡Tira hacia arriba!|اسحب للأعلى!
+Schwing den Arm wie ein Bein. Oder ziele mit dem Strahl aufs Tor und drücke ab.|Swing your arm like a leg. Or point the beam at the goal and press.|Kolunu bacak gibi salla. Ya da ışını kaleye tut ve bas.|Balancea el brazo como una pierna. O apunta el rayo a la portería y pulsa.|أرجح ذراعك كأنها ساق. أو وجّه الشعاع نحو المرمى واضغط.
+Streck die Hände dahin, wo der Ball ankommt.|Reach out to where the ball arrives.|Ellerini topun geldiği yere uzat.|Lleva las manos adonde llega el balón.|مدّ يديك إلى حيث تصل الكرة.
+Senk die Angel, bis der Haken bei einem Fisch ist. Dann hoch damit!|Lower the rod until the hook is near a fish. Then lift it!|Kanca bir balığa gelene kadar oltayı indir. Sonra kaldır!|Baja la caña hasta que el anzuelo esté junto a un pez. ¡Luego súbela!|أنزل الصنارة حتى يقترب الخطاف من سمكة. ثم ارفعها!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
