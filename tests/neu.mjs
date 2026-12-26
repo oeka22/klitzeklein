@@ -30,5 +30,10 @@ await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R
  await E(()=>{KK.spZu();KK.hinein('platz');run(30)});pruefe('Angelknopf am Teich',await p.isVisible('#spKn')&&await E(()=>document.getElementById('spKn').dataset.a==='angeln'));
  const f=await E(()=>{document.getElementById('spKn').click();const xs=[];run(2);for(const f of KK.spiel.fi)xs.push(f.o.position.x);for(let i=0;i<900&&!KK.spiel.aus;i++){const s=KK.spiel,v=s.fi.filter(f=>Math.abs(f.o.position.x)<s.b)[0];if(s.fest)s.ziel.set(0,.7,.1);else if(v)s.ziel.set(v.o.position.x,v.o.position.y+.35,.1);run(1)}return[xs,KK.spiel.z,KK.spiel.aus,Object.keys(KK.W.fisch||{})]});
  pruefe('Angeln: Fische verteilt, gefangen, Zeit läuft ab',f[1]>4&&f[2]===1&&f[3].length>1&&Math.max(...f[0])-Math.min(...f[0])>1.5,f);await E(()=>KK.spZu());pruefe('Wieder im Ort',await E(()=>{run(3);return!document.body.classList.contains('spielt')}))}
+// Kuscheln
+{await E(()=>{KK.hinein('home');run(10);const h=Object.values(KK.W.items).find(i=>KK.D[i.type].pet&&i.place==='home')??(KK.dispatch({t:'add',item:{id:'pet1',type:'hund',place:'home',parent:null,slot:null,p:[0,.1,1],r:0,s:{}}}),KK.W.items.pet1);window.H=h.id;KK.dispatch({t:'set',id:h.id,k:'fell',v:20});KK.select(h.id)});await W(60);await E(()=>[...document.querySelectorAll('#sel button')].find(b=>b.textContent.includes('Kuscheln')).click());
+ pruefe('Streicheln bringt Herzen und einen Trick',await E(()=>{const s=KK.spiel,w=innerWidth/2;s.ab(w,380);for(let i=0;i<90;i++)s.weiter(w+(i%2?45:-45),380+(i%5)*8);s.auf();run(3);const l=KK.liebe(KK.W.items[H].type);return l>=4&&[...document.querySelectorAll('#spWerk button')].some(b=>b.textContent==='Rolle')}));
+ pruefe('Bürsten macht sauber',await E(()=>{const s=KK.spiel;s.werk='buerste';s.ab(100,300);for(let y=250;y<620;y+=6)for(let x=90;x<300;x+=22)s.weiter(x,y);run(2);return s.dreck.length===0&&KK.W.items[H].s.fell>=50}));
+ pruefe('Tricks laufen durch',await E(()=>{const s=KK.spiel;for(const[n]of KK.TRICKS){s.tr=n;s.trT=0;run(40);if(s.tr)return n}s.ballT=.01;run(30);KK.spZu();run(2);return true})===true)}
 //ENDE
 await ende(b);

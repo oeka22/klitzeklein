@@ -618,6 +618,16 @@ Schön geangelt!|Nice fishing!|Güzel balık tuttun!|¡Bien pescado!|صيد جم
 {} gefangen|{} caught|{} yakalandı|{} capturados|تم صيد {}
 Elfmeter schießen|Take penalties|Penaltı at|Tirar penaltis|تسديد ركلات الجزاء
 Angeln|Fishing|Balık tut|Pescar|صيد السمك
+Kuscheln|Cuddle|Sev|Mimar|دلّل
+Streicheln|Stroke|Okşa|Acariciar|مداعبة
+Sitz|Sit|Otur|Siéntate|اجلس
+Rolle|Roll|Yuvarlan|Rodar|تدحرج
+Salto|Flip|Takla|Voltereta|شقلبة
+Küsschen|Kiss|Öpücük|Besito|قبلة
+Neuer Trick:|New trick:|Yeni numara:|Truco nuevo:|حركة جديدة:
+Blitzsauber!|Squeaky clean!|Tertemiz!|¡Reluciente!|نظيف تمامًا!
+Streichle|Stroke|Okşa:|Acaricia a|داعب
+Kein {} da.|No {} here.|{} yok.|No hay {}.|لا يوجد {}.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
