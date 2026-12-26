@@ -731,6 +731,83 @@ Super Aushilfe!|Super helper!|Süper yardımcı!|¡Superayudante!|مساعد ر�
 Danke für die Hilfe!|Thanks for helping!|Yardımın için teşekkürler!|¡Gracias por ayudar!|شكرًا على المساعدة!
 {} von 5 rundum zufrieden|{} of 5 completely happy|5 kişiden {} çok memnun|{} de 5 totalmente contentos|{} من 5 راضون تمامًا
 Zuhause, Schule, Läden, Friseur, Restaurant und Krankenhaus|Home, school, shops, hair salon, restaurant and hospital|Ev, okul, dükkânlar, kuaför, restoran ve hastane|Casa, escuela, tiendas, peluquería, restaurante y hospital|المنزل والمدرسة والمتاجر والحلاق والمطعم والمستشفى
+Lange Hose|Trousers|Uzun pantolon|Pantalón largo|بنطال طويل
+Kurze Hose|Shorts|Şort|Pantalón corto|بنطال قصير
+Rock|Skirt|Etek|Falda|تنورة
+Gummistiefel|Wellies|Lastik çizme|Botas de agua|حذاء مطاطي
+Nichts|Nothing|Hiçbiri|Nada|لا شيء
+Schal|Scarf|Atkı|Bufanda|وشاح
+Kette|Necklace|Kolye|Collar|قلادة
+Umhang|Cape|Pelerin|Capa|عباءة
+Haarschleife|Hair bow|Saç fiyongu|Lazo|ربطة شعر
+Baby|Baby|Bebek|Bebé|رضيع
+Teenager|Teenager|Genç|Adolescente|مراهق
+Großeltern|Grandparent|Büyükanne/Dede|Abuelos|الأجداد
+Alter|Age|Yaş|Edad|العمر
+Normal|Normal|Normal|Normal|عادي
+Glücklich|Happy|Mutlu|Feliz|سعيد
+Traurig|Sad|Üzgün|Triste|حزين
+Wütend|Angry|Kızgın|Enfadado|غاضب
+Verliebt|In love|Âşık|Enamorado|عاشق
+Müde|Tired|Yorgun|Cansado|متعب
+Überrascht|Surprised|Şaşkın|Sorprendido|متفاجئ
+Albern|Silly|Şapşal|Tontorrón|مضحك
+Cool|Cool|Havalı|Guay|رائع
+Gefühl|Feeling|Duygu|Emoción|شعور
+Färben|Paint|Boya|Pintar|تلوين
+Wie fühlt sich {}?|How does {} feel?|{} nasıl hissediyor?|¿Cómo se siente {}?|كيف يشعر {}؟
+Neue Farbe für|New colour for|Yeni renk:|Color nuevo para|لون جديد لـ
+Wie vorher|As before|Eskisi gibi|Como antes|كما كان
+Meine Outfits: {} von 12|My outfits: {} of 12|Kıyafetlerim: {} / 12|Mis conjuntos: {} de 12|ملابسي: {} من 12
+Outfit {}|Outfit {}|Kıyafet {}|Conjunto {}|طقم {}
+Outfit merken|Save outfit|Kıyafeti kaydet|Guardar conjunto|حفظ الطقم
+Outfit löschen|Delete outfit|Kıyafeti sil|Borrar conjunto|حذف الطقم
+Outfit gemerkt!|Outfit saved!|Kıyafet kaydedildi!|¡Conjunto guardado!|تم حفظ الطقم!
+Dein Kleiderschrank ist voll. Lösche erst ein Outfit.|Your wardrobe is full. Delete an outfit first.|Dolabın dolu. Önce bir kıyafet sil.|Tu armario está lleno. Borra antes un conjunto.|خزانتك ممتلئة. احذف طقمًا أولًا.
+Oberteil|Top|Üst|Parte de arriba|القطعة العلوية
+Hose und Schuhe|Bottoms and shoes|Alt ve ayakkabı|Pantalón y zapatos|البنطال والحذاء
+Schmuck|Accessories|Aksesuar|Accesorios|إكسسوارات
+Farbe der Schuhe|Shoe colour|Ayakkabı rengi|Color de los zapatos|لون الحذاء
+Farbe vom Schmuck|Accessory colour|Aksesuar rengi|Color del accesorio|لون الإكسسوار
+Konfetti|Confetti|Konfeti|Confeti|قصاصات ملونة
+Sand|Sand|Kum|Arena|رمل
+Lava|Lava|Lav|Lava|حمم
+Blumen|Flowers|Çiçekler|Flores|زهور
+Rauten|Diamonds|Baklava|Rombos|معينات
+Pfoten|Paws|Patiler|Huellas|آثار أقدام
+Themen|Themes|Temalar|Temas|مواضيع
+Schloss|Castle|Kale|Castillo|قلعة
+Weltraum|Space|Uzay|Espacio|الفضاء
+Dschungel|Jungle|Orman|Selva|الأدغال
+Süßigkeiten|Sweets|Şekerler|Dulces|حلويات
+Alle sieben Möbel|All seven pieces|Yedi mobilyanın hepsi|Los siete muebles|كل القطع السبع
+Die Möbel gehören jetzt dir!|The furniture is yours now!|Mobilyalar artık senin!|¡Los muebles ya son tuyos!|الأثاث أصبح لك!
+Lampe|Lamp|Lamba|Lámpara|مصباح
+Regal|Shelf|Raf|Estantería|رف
+Garten|Garden|Bahçe|Jardín|حديقة
+Planschbecken|Paddling pool|Şişme havuz|Piscina hinchable|حوض سباحة صغير
+Blumenbeet|Flower bed|Çiçek tarhı|Parterre de flores|حوض زهور
+Gemüsebeet|Vegetable patch|Sebze bahçesi|Huerto|حوض خضروات
+Trampolin|Trampoline|Trambolin|Cama elástica|ترامبولين
+Gartenzaun|Garden fence|Bahçe çiti|Valla|سياج
+Gartenzwerg|Garden gnome|Bahçe cücesi|Enanito de jardín|قزم الحديقة
+Flamingo|Flamingo|Flamingo|Flamenco|فلامنغو
+Gartenschaukel|Garden swing|Bahçe salıncağı|Balancín|أرجوحة الحديقة
+Baumhaus|Tree house|Ağaç ev|Casa del árbol|بيت الشجرة
+Gartenteich|Garden pond|Bahçe göleti|Estanque|بركة الحديقة
+Wiese im Garten|Garden lawn|Bahçe çimi|Césped del jardín|عشب الحديقة
+Gartenplatz|Garden patio|Bahçe alanı|Patio del jardín|ساحة الحديقة
+Mein Garten|My garden|Bahçem|Mi jardín|حديقتي
+Mein zweites Haus|My second house|İkinci evim|Mi segunda casa|بيتي الثاني
+Zimmer links|Left room|Sol oda|Habitación izquierda|الغرفة اليسرى
+Zimmer Mitte|Middle room|Orta oda|Habitación central|الغرفة الوسطى
+Zimmer oben links|Upper left room|Üst sol oda|Habitación superior izquierda|الغرفة العلوية اليسرى
+Zimmer oben|Upper room|Üst oda|Habitación superior|الغرفة العلوية
+Ein eigener Garten mit Pool, Trampolin, Baumhaus und Beeten|Your own garden with pool, trampoline, tree house and flower beds|Havuzlu, trambolinli, ağaç evli ve çiçekli kendi bahçen|Tu propio jardín con piscina, cama elástica, casa del árbol y flores|حديقتك الخاصة مع مسبح وترامبولين وبيت شجرة وأحواض زهور
+Ein zweites Haus mit vier leeren Zimmern, nur für deine Ideen|A second house with four empty rooms, just for your ideas|Dört boş odalı ikinci bir ev, sadece senin fikirlerin için|Una segunda casa con cuatro habitaciones vacías para tus ideas|بيت ثانٍ بأربع غرف فارغة لأفكارك أنت
+Kaufen|Buy|Satın al|Comprar|شراء
+Der Garten gehört jetzt dir!|The garden is yours now!|Bahçe artık senin!|¡El jardín ya es tuyo!|الحديقة أصبحت لك!
+Das zweite Haus gehört jetzt dir!|The second house is yours now!|İkinci ev artık senin!|¡La segunda casa ya es tuya!|البيت الثاني أصبح لك!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

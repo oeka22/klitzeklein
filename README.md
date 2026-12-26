@@ -35,6 +35,10 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
 - **Einrichten:** nur im eigenen Zuhause. Alle anderen Orte sind fest gebaut, dort bewegt man Gebrauchsgegenstände (Vasen, Kisten, Einkaufswagen, Aufgabendinge) und alles, was man selbst mitgebracht oder gekauft hat
 - **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
+- **Eigene Grundstücke:** Garten (20 Sterne) und zweites Haus (35 Sterne) auf der Karte kaufen. Beide richtet man wie das Zuhause frei ein
+- **Themenmöbel:** in der Kiste fünf Welten mit je sieben Möbeln für 8 Sterne: Regenbogen, Schloss, Weltraum, Dschungel, Süßigkeiten
+- **Färben:** eigene Möbel und Sachen antippen, dann „Färben“
+- **Outfits, Gefühle, Alter:** Oberteil, Hose, Schuhe und Schmuck mischen und als Outfit merken, acht Gefühle, fünf Altersstufen vom Baby bis zu den Großeltern
 - **Fahrstuhl:** Schacht oder gelbes Schild antippen und das Stockwerk wählen. Schule, Kaufhaus und Hotel haben ihn schon
 - **Malen:** unter „Haus“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
 - **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
