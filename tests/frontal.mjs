@@ -23,7 +23,7 @@ z=await E(()=>{const o=[];for(const yaw of[0,1.57,3.14,-1.57]){KK.life.yaw=yaw;K
 await E(()=>{KK.blaseZu();KK.setMode('doll');run(80)});z=await E(()=>[KK.orbT.d,KK.ganz().d,...bild(KK.wp(KK.V[KK.ich().id]))]);pruefe(n('Zurück: ganzes Haus, Figur im Bild'),Math.abs(z[0]-z[1])<.01&&z[2]>0&&z[2]<w,z);
 // Karte und nächster Ort: Figur kommt mit
 await E(()=>{KK.zurKarte();KK.hinein('platz');run(60)});pruefe(n('Im nächsten Ort ist sie wieder dabei'),await E(()=>wo(KK.ich())==='platz'&&KK.mode==='doll'));
-await E(()=>{KK.openSheet('figur')});await W(60);pruefe(n('Figurmenü zeigt gleich meine Figur, gerade von vorn'),await p.isVisible('#fname')&&await E(()=>KK.orbT.az===0));await E(()=>{KK.openSheet(null);run(60)});
+await E(()=>{KK.openSheet('figur')});await W(60);pruefe(n('Figurmenü zeigt gleich meine Figur, gerade von vorn'),await E(()=>{KK.step(.05);return KK.umAn})&&await E(()=>KK.orbT.az===0));await E(()=>{KK.openSheet(null);run(60)});
 if(name==='Handy'){z=await E(()=>{KK.blaseZu();KK.select(null);KK.hinein('laden');KK.blaseZu();for(let i=0;i<200&&!KK.blase;i++)run(1);return[KK.blase?.text,KK.blase?.kn.length]});pruefe(n('Hauptfigur fragt von selbst'),z[1]===2,z)}
 else if(0){// Zimmerknopf: Figur kommt mit
  z=await E(()=>{KK.goPlace('home');run(5);return KK.roomsOf('home').at(-1)});await W(60);await p.click(`#rooms button:has-text("${z[1]}")`);await E(()=>run(260));z=await E(r=>{const q=KK.wp(KK.V[KK.ich().id]);return[q.x-r[2],q.y-r[3]]},z);pruefe(n('Zimmer antippen: meine Figur geht mit'),Math.abs(z[0])<2.5&&Math.abs(z[1])<.3,z)}

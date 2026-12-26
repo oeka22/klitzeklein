@@ -531,6 +531,27 @@ Zopf|Ponytail|At kuyruğu|Coleta|ذيل حصان
 Haare|Hair|Saç|Pelo|الشعر
 Figuren|Characters|Karakterler|Figuras|الشخصيات
 Überraschung|Surprise|Sürpriz|Sorpresa|مفاجأة
+Farbe|Colour|Renk|Color|اللون
+Tapete|Wallpaper|Duvar kâğıdı|Papel pintado|ورق الجدران
+Zimmer|Rooms|Odalar|Habitaciones|الغرف
+Such dir etwas aus|Pick something|Bir şey seç|Elige algo|اختر شيئًا
+Such dir erst etwas aus|Pick something first|Önce bir şey seç|Primero elige algo|اختر شيئًا أولًا
+Such dir etwas aus und tippe dann auf ein Zimmer|Pick something, then tap a room|Bir şey seç, sonra bir odaya dokun|Elige algo y luego toca una habitación|اختر شيئًا ثم المس غرفة
+Jetzt auf ein Zimmer tippen|Now tap a room|Şimdi bir odaya dokun|Ahora toca una habitación|المس الآن غرفة
+Regenbogen|Rainbow|Gökkuşağı|Arcoíris|قوس قزح
+Bonbon|Candy|Şeker|Caramelo|حلوى
+Mitternacht|Midnight|Gece yarısı|Medianoche|منتصف الليل
+Karo|Checks|Kareli|Cuadros|مربعات
+Punkte|Dots|Puantiye|Lunares|نقاط
+Mond|Moon|Ay|Luna|قمر
+Wolken|Clouds|Bulutlar|Nubes|غيوم
+Wellen|Waves|Dalgalar|Olas|أمواج
+Blätter|Leaves|Yapraklar|Hojas|أوراق
+Noten|Notes|Notalar|Notas|نغمات
+Bögen|Arches|Kemerler|Arcos|أقواس
+Berge|Mountains|Dağlar|Montañas|جبال
+Meer|Sea|Deniz|Mar|بحر
+Einfarbig|Plain|Düz renk|Liso|لون واحد
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
