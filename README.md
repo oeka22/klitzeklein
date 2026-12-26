@@ -27,6 +27,8 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Versteckte Puppen:** zehn Puppen warten in Büschen, Kartons und hohlen Bäumen
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
+- **Zimmeransicht:** die Kamera steht an der offenen Vorderwand, das Zimmer füllt das ganze Bild. Am Handy zieht man seitlich, die Kamera folgt der eigenen Figur
+- **Sprache:** startet auf Englisch, umschaltbar auf der Startseite und unter „Mehr“
 - **Zurück:** der gelbe Pfeil neben dem Ortsnamen führt eine Ebene hinaus, wie Herauszoomen
 - **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
 - **Einrichten:** nur im eigenen Zuhause. Alle anderen Orte sind fest gebaut, dort bewegt man Gebrauchsgegenstände (Vasen, Kisten, Einkaufswagen, Aufgabendinge) und alles, was man selbst mitgebracht oder gekauft hat

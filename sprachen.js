@@ -1,6 +1,6 @@
 /* Übersetzungen. Schlüssel ist der deutsche Text aus dem Spiel, {} steht für eingesetzte Werte.
    Spalten: Deutsch | English | Türkçe | Español | العربية */
-export const SPRACHEN={de:['Deutsch','de-DE'],en:['English','en-US'],tr:['Türkçe','tr-TR'],es:['Español','es-ES'],ar:['العربية','ar-SA']};
+export const SPRACHEN={en:['English','en-US'],de:['Deutsch','de-DE'],tr:['Türkçe','tr-TR'],es:['Español','es-ES'],ar:['العربية','ar-SA']};
 const REIHE=['de','en','tr','es','ar'];
 const TEXTE=String.raw`
 Wohin möchtest du?|Where do you want to go?|Nereye gitmek istersin?|¿Adónde quieres ir?|إلى أين تريد الذهاب؟
