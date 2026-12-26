@@ -833,6 +833,10 @@ Juhu!|Yippee!|Yaşasın!|¡Yupi!|يا هلا!
 Heute ist Eventday!|Today is event day!|Bugün etkinlik günü!|¡Hoy es día de evento!|اليوم يوم الفعالية!
 Tippen zum Auspacken|Tap to unwrap|Açmak için dokun|Toca para abrir|المس لفتح الهدية
 Die ganze Stadt feiert, und du bekommst ein Geschenk:|The whole town is celebrating, and you get a present:|Bütün şehir kutluyor, sana da bir hediye var:|Toda la ciudad está de fiesta y tú recibes un regalo:|المدينة كلها تحتفل، ولك هدية:
+Wer willst du sein?|Who do you want to be?|Kim olmak istersin?|¿Quién quieres ser?|من تريد أن تكون؟
+Dein Name|Your name|Adın|Tu nombre|اسمك
+Vorherige Figur|Previous character|Önceki karakter|Personaje anterior|الشخصية السابقة
+Nächste Figur|Next character|Sonraki karakter|Personaje siguiente|الشخصية التالية
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

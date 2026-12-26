@@ -1,7 +1,7 @@
 // Ortsauswahl, Landkarte, Sterne, Puppen, Shop, Spiegel, Umzug und VR-Karte
 import{open,pruefe,ende}from'./browser.mjs';
 const helfer=()=>{window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.04);KK.step(.001);KK.R.render=r;KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()};window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.A=t=>Object.values(KK.W.items).filter(i=>i.type===t);window.lot=k=>{const l=KK.karten[KK.seite()[1]].lots.find(l=>l.k===k),v=new KK.T.Vector3(l.X,l.H1*.4,l.Z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
-{const{b,p}=await open(1000,760,false,{karte:1});const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);let z;
+{const{b,p}=await open(1000,760,false,{karte:1});const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);let z;await E(()=>{KK.W.neu=0;KK.wahl(true)});
 await W(3500);z=await p.$$eval('.stadt',l=>l.map(b=>[b.dataset.stadt,b.classList.contains('zu')]));pruefe('Start mit Ortsauswahl',z.length===3&&!z[0][1]&&!z[1][1]&&z[2][1],z);
 await p.click('[data-stadt=schneetal]');await W(80);pruefe('Schneetal ist zu',await E(()=>KK.seite()[2]&&!KK.W.frei.schneetal));
 await p.click('[data-stadt=hometown]');await W(200);pruefe('Karte offen',await E(()=>KK.seite()).then(s=>s[0]==='karte'&&s[1]==='hometown'&&!s[2]));
