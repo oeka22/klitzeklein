@@ -51,3 +51,13 @@ export async function einloesen(roh){const code=norm(roh);if(code.length<6)retur
   if(!r){const l=codes(),c=l.find(c=>c.code===code);if(c){if(vorbei(c.ablauf))return{fehler:'abgelaufen'};if(c.max&&c.benutzt.length>=c.max)return{fehler:'benutzt'};c.benutzt.push({wann:new Date().toISOString(),wer:spieler().name||'dieses Gerät'});setzeCodes(l);r={art:c.art,wert:c.wert}}
     else{const d=(datei.codes||[]).find(c=>c.h===h);if(!d)return{fehler:'gibtsnicht'};if(vorbei(d.ablauf))return{fehler:'abgelaufen'};r={art:d.art,wert:d.wert}}}
   schreib(KE,[...schon,h]);return r}
+
+/* ---- Eventdays: Name, Zeitraum, Motto und Geschenk. In config.json für alle, dazu die Planung auf diesem Gerät ---- */
+export const MOTTO={party:'Party mit Konfetti',winter:'Winter mit Schnee',herbst:'Herbst mit Blättern',liebe:'Herzen',sterne:'Sternennacht',fruehling:'Frühling mit Blüten'};
+export const EGABE={sterne:'Sterne',muenzen:'Münzen',ev_torte:'Riesentorte',ev_kuerbis:'Zauberkürbis',ev_herz:'Herzballons',ev_pinata:'Piñata',ev_disco:'Discokugel',ev_thron:'Goldener Thron',regen_bett:'Regenbogenbett',welt_sofa:'Weltraumsofa',prinz_regal:'Schlossregal',suess_lampe:'Bonbonlampe',rakete:'Rakete',roboter:'Roboter',dino:'Dino'};
+const KV='klitzeklein-admin-events',TAG=/^\d{4}-\d{2}-\d{2}$/;
+export const pruefEvent=e=>e&&typeof e.name==='string'&&e.name.trim()&&TAG.test(e.von)&&TAG.test(e.bis)&&e.von<=e.bis&&MOTTO[e.motto]&&EGABE[e.art]?{id:String(e.id||'').slice(0,24)||zufall(5),name:e.name.trim().slice(0,40),von:e.von,bis:e.bis,motto:e.motto,art:e.art,wert:Math.min(999,Math.max(1,Math.round(+e.wert)||1))}:null;
+export const events=()=>{const l=lies(KV,null);return(l??datei.events??[]).map(pruefEvent).filter(Boolean).sort((a,b)=>a.von.localeCompare(b.von))};
+export const setzeEvents=l=>schreib(KV,l);
+export const heuteISO=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+export const eventStand=(e,h=heuteISO())=>h<e.von?'geplant':h>e.bis?'vorbei':'läuft';

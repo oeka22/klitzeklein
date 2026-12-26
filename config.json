@@ -1,5 +1,19 @@
 {
   "config": {},
   "codes": [],
-  "server": { "url": "", "key": "" }
+  "events": [
+    {
+      "id": "silvester26",
+      "name": "Happy New Year",
+      "von": "2026-12-31",
+      "bis": "2027-01-01",
+      "motto": "party",
+      "art": "ev_torte",
+      "wert": 1
+    }
+  ],
+  "server": {
+    "url": "",
+    "key": ""
+  }
 }

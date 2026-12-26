@@ -808,6 +808,31 @@ Ein zweites Haus mit vier leeren Zimmern, nur für deine Ideen|A second house wi
 Kaufen|Buy|Satın al|Comprar|شراء
 Der Garten gehört jetzt dir!|The garden is yours now!|Bahçe artık senin!|¡El jardín ya es tuyo!|الحديقة أصبحت لك!
 Das zweite Haus gehört jetzt dir!|The second house is yours now!|İkinci ev artık senin!|¡La segunda casa ya es tuya!|البيت الثاني أصبح لك!
+Riesentorte|Giant cake|Dev pasta|Tarta gigante|كعكة عملاقة
+Zauberkürbis|Magic pumpkin|Sihirli balkabağı|Calabaza mágica|يقطينة سحرية
+Herzballons|Heart balloons|Kalp balonlar|Globos de corazón|بالونات قلوب
+Piñata|Piñata|Piñata|Piñata|بينياتا
+Discokugel|Disco ball|Disko topu|Bola de discoteca|كرة ديسكو
+Goldener Thron|Golden throne|Altın taht|Trono dorado|عرش ذهبي
+Etwas Seltsames|Something odd|Tuhaf bir şey|Algo extraño|شيء غريب
+Geheimes Labor|Secret laboratory|Gizli laboratuvar|Laboratorio secreto|مختبر سري
+Schatzkammer|Treasure chamber|Hazine odası|Cámara del tesoro|غرفة الكنز
+Geheime Naschküche|Secret sweet kitchen|Gizli tatlı mutfağı|Cocina secreta de dulces|مطبخ الحلوى السري
+Kristallhöhle|Crystal cave|Kristal mağara|Cueva de cristal|كهف البلورات
+Heldenzentrale|Hero headquarters|Kahraman merkezi|Central de héroes|مقر الأبطال
+In der Schule dreht sich etwas Rundes ganz von allein|Something round at school turns all by itself|Okulda yuvarlak bir şey kendi kendine dönüyor|En la escuela algo redondo gira solo|شيء مستدير في المدرسة يدور وحده
+Im Hotel hängt ein Bild ziemlich schief|A picture at the hotel hangs rather crooked|Otelde bir resim epey yamuk duruyor|En el hotel hay un cuadro muy torcido|في الفندق صورة معلقة بشكل مائل
+Im Restaurant riecht ein Fass nach Zucker|A barrel at the restaurant smells of sugar|Restoranda bir fıçı şeker kokuyor|En el restaurante un barril huele a azúcar|برميل في المطعم رائحته سكر
+In der Skihütte zwinkert jemand mit Geweih|Someone with antlers is winking in the ski hut|Kayak evinde boynuzlu biri göz kırpıyor|En la cabaña alguien con cuernos guiña el ojo|في كوخ التزلج من يغمز وله قرون
+Bei der Polizei steht eine verdächtige Schachtel Donuts|There's a suspicious box of doughnuts at the police station|Karakolda şüpheli bir donut kutusu var|En la policía hay una caja de donuts sospechosa|في مركز الشرطة علبة دونات مريبة
+Hm, hier hat etwas geklickt …|Hm, something clicked here …|Hm, burada bir şey tıkladı …|Hm, aquí algo ha hecho clic …|همم، شيء ما نقر هنا …
+Klick! Gleich passiert etwas …|Click! Something is about to happen …|Klik! Birazdan bir şey olacak …|¡Clic! Va a pasar algo …|نقرة! سيحدث شيء الآن …
+Geheimer Raum entdeckt!|Secret room discovered!|Gizli oda bulundu!|¡Sala secreta descubierta!|تم اكتشاف غرفة سرية!
+Geheime Räume: {} von {}|Secret rooms: {} of {}|Gizli odalar: {} / {}|Salas secretas: {} de {}|الغرف السرية: {} من {}
+Juhu!|Yippee!|Yaşasın!|¡Yupi!|يا هلا!
+Heute ist Eventday!|Today is event day!|Bugün etkinlik günü!|¡Hoy es día de evento!|اليوم يوم الفعالية!
+Tippen zum Auspacken|Tap to unwrap|Açmak için dokun|Toca para abrir|المس لفتح الهدية
+Die ganze Stadt feiert, und du bekommst ein Geschenk:|The whole town is celebrating, and you get a present:|Bütün şehir kutluyor, sana da bir hediye var:|Toda la ciudad está de fiesta y tú recibes un regalo:|المدينة كلها تحتفل، ولك هدية:
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

@@ -26,6 +26,8 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
 - **Bittys:** dreizehn kleine Fantasiewesen verstecken sich in Büschen, Kartons und hohlen Bäumen. Gefundene kann man mitnehmen und zu Hause aufstellen
 - **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen
+- **Geheime Räume:** in fünf Gebäuden steckt ein seltsames Ding. Dreimal antippen öffnet ein verstecktes Zimmer, Hinweise stehen im Freundebuch
+- **Eventday:** im Admin-Menü mit Datum, Motto und Geschenk planen, mit Historie. An diesen Tagen ist die Welt geschmückt, und jeder bekommt einmal das Geschenk. Für alle Spieler: `config.json` herunterladen und im Repository ersetzen
 - **Quatsch:** Gummihuhn, Pupskissen, Froschkönig, Tanzkaktus und mehr reagieren beim Antippen, Figuren in der Nähe lachen mit
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
