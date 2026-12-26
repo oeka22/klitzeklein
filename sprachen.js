@@ -596,6 +596,28 @@ Tippen zum Öffnen|Tap to open|Açmak için dokun|Toca para abrir|المس لل�
 Briefmarken|Stamps|Pullar|Sellos|الطوابع
 Jeden Tag kommt ein Brief mit einer neuen Marke.|A letter with a new stamp comes every day.|Her gün yeni pullu bir mektup gelir.|Cada día llega una carta con un sello nuevo.|تصل كل يوم رسالة بطابع جديد.
 Dein Geschenk liegt im Rucksack.|Your gift is in the backpack.|Hediyen sırt çantanda.|Tu regalo está en la mochila.|هديتك في حقيبة الظهر.
+Goldfisch|Goldfish|Japon balığı|Pez dorado|سمكة ذهبية
+Blaufisch|Blue fish|Mavi balık|Pez azul|سمكة زرقاء
+Clownfisch|Clownfish|Palyaço balığı|Pez payaso|سمكة المهرج
+Kugelfisch|Pufferfish|Balon balığı|Pez globo|سمكة منتفخة
+Krake|Octopus|Ahtapot|Pulpo|أخطبوط
+Alter Stiefel|Old boot|Eski çizme|Bota vieja|حذاء قديم
+Fische|Fish|Balıklar|Peces|الأسماك
+Tor!|Goal!|Gol!|¡Gol!|هدف!
+Gehalten!|Saved!|Kurtardı!|¡Parada!|تصدٍّ!
+Daneben!|Missed!|Kaçtı!|¡Fuera!|خارج المرمى!
+Wisch den Ball ins Tor!|Swipe the ball into the goal!|Topu kaleye kaydır!|¡Desliza el balón a la portería!|اسحب الكرة نحو المرمى!
+Zieh den Haken zu einem Fisch!|Drag the hook to a fish!|Kancayı bir balığa sürükle!|¡Lleva el anzuelo hasta un pez!|اسحب الخطاف نحو سمكة!
+Ein Stern!|A star!|Bir yıldız!|¡Una estrella!|نجمة!
+Weltklasse!|World class!|Dünya klasında!|¡De primera!|مستوى عالمي!
+Gut geschossen!|Good shooting!|İyi vuruş!|¡Buenos tiros!|تسديد جيد!
+Das wird noch!|You'll get there!|Olacak, devam!|¡Ya saldrá!|ستنجح قريبًا!
+Petri Heil!|Great catch!|Harika av!|¡Gran pesca!|صيد رائع!
+Schön geangelt!|Nice fishing!|Güzel balık tuttun!|¡Bien pescado!|صيد جميل!
+{} von 5 Toren|{} of 5 goals|5 atışta {} gol|{} de 5 goles|{} من 5 أهداف
+{} gefangen|{} caught|{} yakalandı|{} capturados|تم صيد {}
+Elfmeter schießen|Take penalties|Penaltı at|Tirar penaltis|تسديد ركلات الجزاء
+Angeln|Fishing|Balık tut|Pescar|صيد السمك
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

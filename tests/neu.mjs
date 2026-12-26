@@ -23,5 +23,12 @@ await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R
  pruefe('Denkblase verschwindet beim Ortswechsel',await E(()=>{const f=Object.values(KK.W.items).find(i=>i.type==='figur'&&i.place==='home'&&i.id!==KK.ich().id);KK.denk(f.id,'zzz',60);KK.ruhe(false);KK.goPlace('schule');run(12);const n=KK.denkB.size;KK.ruhe(true);return n===0||![...KK.denkB.keys()].includes(f.id)}))}
 // Post
 {for(let n=0;n<12;n++)pruefe('Brief '+(n+1),await E(n=>{KK.hinein('home');KK.dispatch({t:'world',k:'neu',v:0});KK.dispatch({t:'world',k:'post',v:{n,tag:'x'}});if(!KK.postDa())return'nicht da';const a=[KK.W.sterne,KK.W.muenzen,Object.keys(KK.W.items).length];KK.post();document.querySelector('.umschlag').click();document.querySelector('.umschlag').click();document.querySelector('#post .go').click();run(3);const b=[KK.W.sterne,KK.W.muenzen,Object.keys(KK.W.items).length];return document.getElementById('post').hidden&&!KK.postDa()&&KK.W.post.n===n+1&&b.some((v,i)=>v>a[i])},n)===true)}
+// Kleine Spiele
+{await E(()=>{KK.hinein('sport');run(30)});pruefe('Fußballknopf über dem Tor',await p.isVisible('#spKn'));await E(()=>document.getElementById('spKn').click());
+ pruefe('Elfmeter: fünf Schüsse, Ergebnis, Münzen',await E(()=>{const a=KK.W.muenzen;for(let i=0;i<5;i++){KK.spiel.ab(195,600);KK.spiel.auf(195+(i%2?70:-70),330);run(60)}const z=KK.spiel.z;return KK.spiel.erg.length===5&&!document.getElementById('spErg').hidden&&KK.W.muenzen===a+z}));
+ pruefe('Weit daneben ist kein Tor',await E(()=>{KK.spZu();KK.miniSpiel('tor');KK.spiel.schuss(4,1);run(30);return KK.spiel.erg[0]===false}));
+ await E(()=>{KK.spZu();KK.hinein('platz');run(30)});pruefe('Angelknopf am Teich',await p.isVisible('#spKn')&&await E(()=>document.getElementById('spKn').dataset.a==='angeln'));
+ const f=await E(()=>{document.getElementById('spKn').click();const xs=[];run(2);for(const f of KK.spiel.fi)xs.push(f.o.position.x);for(let i=0;i<900&&!KK.spiel.aus;i++){const s=KK.spiel,v=s.fi.filter(f=>Math.abs(f.o.position.x)<s.b)[0];if(s.fest)s.ziel.set(0,.7,.1);else if(v)s.ziel.set(v.o.position.x,v.o.position.y+.35,.1);run(1)}return[xs,KK.spiel.z,KK.spiel.aus,Object.keys(KK.W.fisch||{})]});
+ pruefe('Angeln: Fische verteilt, gefangen, Zeit läuft ab',f[1]>4&&f[2]===1&&f[3].length>1&&Math.max(...f[0])-Math.min(...f[0])>1.5,f);await E(()=>KK.spZu());pruefe('Wieder im Ort',await E(()=>{run(3);return!document.body.classList.contains('spielt')}))}
 //ENDE
 await ende(b);
