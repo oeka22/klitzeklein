@@ -524,6 +524,13 @@ Herzen|Hearts|Kalpler|Corazones|قلوب
 Comic|Comic|Çizgi roman|Cómic|كوميك
 Sterne|Stars|Yıldızlar|Estrellas|نجوم
 Tiere|Pets|Hayvanlar|Mascotas|الحيوانات
+Hoodie|Hoodie|Kapüşonlu|Sudadera|هودي
+Fee|Fairy|Peri|Hada|جنية
+Superheld|Superhero|Süper kahraman|Superhéroe|بطل خارق
+Zopf|Ponytail|At kuyruğu|Coleta|ذيل حصان
+Haare|Hair|Saç|Pelo|الشعر
+Figuren|Characters|Karakterler|Figuras|الشخصيات
+Überraschung|Surprise|Sürpriz|Sorpresa|مفاجأة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
