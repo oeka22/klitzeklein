@@ -28,6 +28,13 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
 - **Bauen:** neue Zimmer, Stockwerke und Felder anlegen, Wände und Böden wechseln, wieder abreißen
+- **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
+- **Malen:** unter „Bauen“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
+- **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
+- **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz
+- **Post:** jeden Tag ein Brief mit Geschenk und Briefmarke, verpasste Tage kosten nichts
+- **Kleine Spiele:** Elfmeterschießen am Fußballtor, Angeln am Teich, Kuscheln und Tricks mit den Tieren
+- **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
 - **In eine Figur schlüpfen:** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
 - **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“

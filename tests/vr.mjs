@@ -47,7 +47,7 @@ T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
 // Rückgängig über die Tafel, danach im Editor bis "Neue Figur" blättern
 {const n=await E(()=>KK.hist.length);T2('Tafel: Rückgängig',await press('Rückgängig'));await W(900);await trig(1);await W(400);await trig(0);await W(900);pruefe('VR: Rückgängig',n-1===await E(()=>KK.hist.length),n)}
 await press('Figur');await W(900);await trig(1);await W(400);await trig(0);await W(900);
-await E(()=>KK.select(F('figur').id));await W(500);
+await E(()=>{KK.select(F('figur').id);KK.umTab('wer')});await W(500);
 for(let i=0;i<4&&await press('Platz für noch eine')!==1;i++){await press('▼');await W(900);await trig(1);await W(400);await trig(0);await W(900)}
 pruefe('VR: Figurenmenü bis unten erreichbar',await press('Platz für noch eine')===1,await E(()=>[KK.phase,KK.pbtn.map(b=>b.k)]));
 await E(()=>{const c=document.createElement('canvas');c.width=896;c.height=992;c.getContext('2d').drawImage(KK.panel.material.map.image,0,0);window.png=c.toDataURL()});(await import('fs')).writeFileSync('panel.png',Buffer.from((await E(()=>png)).split(',')[1],'base64'));

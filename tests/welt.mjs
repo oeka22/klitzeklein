@@ -27,7 +27,7 @@ await W(30);
 z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.plaetze('home')});pruefe('Bauplätze',z.length===3,z);
 const vor=await E(()=>snap());await p.click('#sheet button:has-text("+ Erdgeschoss ganz links")');await W(40);await p.click('#sheet button:has-text("Kino")');await W(60);
 z=await E(()=>{const r=KK.raeume('home').find(r=>r.type==='kino');run(3);return[!!r,r?.c,I('leinwand','home').length,!!KK.weg('home',{x:0,z:1,f:0},{x:-10,z:1.5,f:0})]});pruefe('Kino angebaut und begehbar',z[0]&&z[1]===-2&&z[2]===1&&z[3],z);
-await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);pruefe('Tapete gewechselt',await E(()=>KK.raeume('home').find(r=>r.type==='kino').w===5));
+await E(()=>KK.bTab('wand'));await W(60);await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);await E(()=>KK.bTab('zimmer'));pruefe('Tapete gewechselt',await E(()=>KK.raeume('home').find(r=>r.type==='kino').w===5));
 z=await E(()=>{KK.bauen({c:1,f:3},'flur');KK.fit();return[KK.raeume('home').filter(r=>r.f===3).length,!!KK.weg('home',{x:0,z:1,f:0},{x:5,z:1.3,f:3}),KK.plaetze('home').some(s=>s.f===3)]});pruefe('3. Stock mit Treppe',z[0]===1&&z[1]&&z[2],z);await W(30);
 await p.screenshot({path:'w1.png'});
 await E(()=>{KK.gehe(N('Juri').id,-10,1.5,0);run(250)});await W(30);z=await E(()=>{const r=KK.raeume('home').find(r=>r.type==='kino'),m=N('Juri');const da=pos(m.id)[0]<-8;const s=snap(),n=KK.hist.length;KK.abreissen(r);const weg=!KK.W.rooms[r.id],lebt=!!N('Juri');return{da,weg,lebt,leinwand:I('leinwand','home').length,s,n}});await W(30);pruefe('Abreißen, Juri bleibt',z.da&&z.weg&&z.lebt&&!z.leinwand,[z.da,z.weg,z.lebt,z.leinwand]);
