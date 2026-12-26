@@ -552,6 +552,31 @@ Bögen|Arches|Kemerler|Arcos|أقواس
 Berge|Mountains|Dağlar|Montañas|جبال
 Meer|Sea|Deniz|Mar|بحر
 Einfarbig|Plain|Düz renk|Liso|لون واحد
+Pizza|Pizza|Pizza|Pizza|بيتزا
+Spaghetti|Spaghetti|Spagetti|Espaguetis|سباغيتي
+Nudelauflauf|Pasta bake|Fırın makarna|Pasta al horno|معكرونة بالفرن
+Gemüsesuppe|Vegetable soup|Sebze çorbası|Sopa de verduras|حساء خضار
+Pfannkuchen|Pancakes|Pankek|Tortitas|فطائر
+Burger|Burger|Burger|Hamburguesa|برغر
+Hotdog|Hot dog|Sosisli|Perrito caliente|هوت دوغ
+Käsetoast|Cheese toast|Peynirli tost|Tostada de queso|توست بالجبن
+Omelett|Omelette|Omlet|Tortilla|عجة
+Obstsalat|Fruit salad|Meyve salatası|Macedonia|سلطة فواكه
+Schokotorte|Chocolate cake|Çikolatalı pasta|Tarta de chocolate|كعكة شوكولاتة
+Eisbecher|Sundae|Dondurma kupası|Copa de helado|كأس مثلجات
+Bananenshake|Banana shake|Muzlu süt|Batido de plátano|مخفوق الموز
+Kakao|Hot chocolate|Sıcak çikolata|Chocolate caliente|كاكاو ساخن
+Zaubersuppe|Magic soup|Sihirli çorba|Sopa mágica|حساء سحري
+Es brutzelt …|Sizzling …|Cızırdıyor …|Se está cocinando …|يُطهى الآن …
+Kochen!|Cook!|Pişir!|¡A cocinar!|اطبخ!
+Der Topf ist leer. Wirf bis zu drei Zutaten hinein!|The pot is empty. Throw in up to three ingredients!|Tencere boş. En fazla üç malzeme at!|La olla está vacía. ¡Echa hasta tres ingredientes!|القدر فارغ. ارمِ فيه حتى ثلاثة مكونات!
+Zutaten|Ingredients|Malzemeler|Ingredientes|المكونات
+Dein Kochbuch: {} von {}|Your cookbook: {} of {}|Yemek kitabın: {} / {}|Tu recetario: {} de {}|كتاب وصفاتك: {} من {}
+Da ist {} drin. Probier es aus!|It contains {}. Try it out!|İçinde {} var. Dene bakalım!|Lleva {}. ¡Pruébalo!|يحتوي على {}. جرّب!
+Neues Rezept: {}|New recipe: {}|Yeni tarif: {}|Receta nueva: {}|وصفة جديدة: {}
+Ups, das wurde eine Zaubersuppe!|Oops, that turned into magic soup!|Hoppala, sihirli çorba oldu!|¡Ups, ha salido una sopa mágica!|عفوًا، صار حساءً سحريًا!
+{} ist fertig!|{} is ready!|{} hazır!|¡{} está listo!|{} جاهز!
+{} + ?|{} + ?|{} + ?|{} + ?|{} + ؟
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

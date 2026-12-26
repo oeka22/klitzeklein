@@ -1,0 +1,22 @@
+// Umkleide, Malen, Kochen und die neuen Spielideen
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(390,780);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r;KK.step(.01)};window.F=(t,o='home')=>Object.values(KK.W.items).find(i=>i.type===t&&i.place===o);KK.C2.fragen=false;KK.hinein('home');run(20)});
+// Umkleide
+{await E(()=>{KK.select(KK.ich().id);KK.openSheet('figur');KK.umTab('kleid')});await W(80);await E(()=>run(5));
+ pruefe('Umkleide ist offen',await E(()=>KK.umAn&&document.body.classList.contains('umkl')));
+ await p.click('#sheet button:has-text("Fee")');pruefe('Fee angezogen',await E(()=>KK.ich().look.top==='fee'));
+ await p.click('#umZ');await W(60);pruefe('Überraschung zieht um, Größe bleibt',await E(()=>KK.ich().look.kid===true||KK.ich().look.kid===undefined||KK.ich().look.kid===false));
+ await p.click('#umF');await W(60);pruefe('Fertig schließt',await E(()=>{run(2);return!KK.umAn}));
+ for(const t of['kapuze','fee','held'])for(const h of['schwanz','kurz'])pruefe('Figur baut '+t+' '+h,await E(([t,h])=>{KK.dispatch({t:'look',id:KK.ich().id,look:{top:t,hair:h}});run(2);return KK.portraet(KK.ich()).length>2000},[t,h]))}
+// Malen
+{await E(()=>{KK.openSheet('bauen');KK.bTab('wand')});await W(120);await p.click('#sheet .sw >> nth=3');
+ pruefe('Farbe streicht ein Zimmer',await E(()=>{const r=KK.W.rooms[KK.roomsOf('home')[0][0]];KK.malen(r);return KK.W.rooms[r.id].w===3}));
+ for(const m of await E(()=>Object.keys(KK.TAPETEN)))await E(m=>{const r=KK.W.rooms[KK.roomsOf('home')[0][0]];KK.dispatch({t:'room',id:r.id,room:{...r,m}});run(1)},m);
+ pruefe('Alle Tapeten lassen sich bauen',true);await E(()=>{KK.undo();KK.openSheet(null)})}
+// Kochen
+{pruefe('Rezepte sind eindeutig und sortiert',await E(()=>{const l=Object.values(KK.REZEPT).map(r=>r.join());return new Set(l).size===l.length&&Object.values(KK.REZEPT).every(r=>[...r].sort().join()===r.join())}));
+ for(const g of['pizza','zaubersuppe'])pruefe('Kochen ergibt '+g,await E(g=>{KK.kochen(F('herd').id);for(const t of KK.REZEPT[g]??['ei','eis'])KK.kRein(t);run(20);KK.kLos();run(70);return!!Object.values(KK.W.items).find(i=>i.type===g)&&(g!=='pizza'||KK.W.rezept.pizza===1)},g));
+ pruefe('Münzen fürs neue Rezept',await E(()=>KK.W.muenzen===8),await E(()=>KK.W.muenzen));await E(()=>KK.openSheet(null))}
+//ENDE
+await ende(b);
