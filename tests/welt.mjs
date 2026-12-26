@@ -19,7 +19,7 @@ z=await E(()=>{KK.focus;const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.zim
 // Haustiere
 z=await E(()=>{const s=snap();const b=I('busch','home').find(i=>i.s.fig!=null);KK.use(b.id);run(20);const h=N('Yuna');return{r:[!!h,KK.W.puppen.Yuna],s}});pruefe('Yuna gefunden',z.r[0]&&z.r[1],z.r);
 pruefe('Finden rückgängig',await E(s=>{KK.undo();run(3);return snap()===s},z.s));await W(30);
-z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(700);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&z[3]<1.7&&Math.abs(z[4])<.1,z);
+z=await E(()=>{KK.stelleSterne(99);KK.kaufen('hase');run(20);const h=I('hase','home')[0];KK.select(N('Oma Rosi').id);KK.folgen(h.id);const o=N('Oma Rosi');KK.gehe(o.id,-5,1.2,1);run(700);const a=pos(o.id),c=pos(h.id);return[h.s.owner===o.id,a,c,Math.hypot(a[0]-c[0],a[2]-c[2]),a[1]-c[1]]});pruefe('Hase folgt Oma Rosi nach oben',z[0]&&Math.abs(z[1][1]-2.85)<.05&&z[3]<1.7&&Math.abs(z[4])<.1,z);
 pruefe('Tier füttern',await E(()=>{const h=I('hase','home')[0],a=I('moehre','home')[0]??I('apfel','home')[1];KK.grab(a.id,'t');KK.V[a.id].position.copy(KK.mouth(h));KK.drop(a.id);return!KK.W.items[a.id]}));
 z=await E(()=>{KK.kaufen('drache');KK.goPlace('platz');KK.rufen('drache');run(3);const r=I('drache','platz').length;KK.goPlace('home');return r});pruefe('Tier rufen',z===1,z);
 await W(30);
