@@ -507,6 +507,23 @@ Schließen|Close|Kapat|Cerrar|إغلاق
 {}: {}|{}: {}|{}: {}|{}: {}|{}: {}
 Von selbst|Automatic|Kendiliğinden|Automática|تلقائي
 Musik|Music|Müzik|Música|الموسيقى
+Speichern|Save|Kaydet|Guardar|حفظ
+Teilen|Share|Paylaş|Compartir|مشاركة
+Nochmal|Again|Tekrar|Otra vez|مرة أخرى
+Winken|Wave|El salla|Saludar|لوّح
+Springen|Jump|Zıpla|Saltar|اقفز
+Tanzen|Dance|Dans et|Bailar|ارقص
+Fotos|Photos|Fotoğraflar|Fotos|الصور
+Foto|Photo|Fotoğraf|Foto|صورة
+Film|Film|Film|Película|فيلم
+Stopp|Stop|Dur|Parar|إيقاف
+Zurück|Back|Geri|Atrás|رجوع
+Fertig|Done|Tamam|Listo|تم
+Weiß|White|Beyaz|Blanco|أبيض
+Herzen|Hearts|Kalpler|Corazones|قلوب
+Comic|Comic|Çizgi roman|Cómic|كوميك
+Sterne|Stars|Yıldızlar|Estrellas|نجوم
+Tiere|Pets|Hayvanlar|Mascotas|الحيوانات
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

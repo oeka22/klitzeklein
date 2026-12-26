@@ -14,7 +14,7 @@ await E(()=>run(60));{const q=await E(()=>lot('tierladen'));await p.mouse.move(.
 await E(()=>KK.use(A('kasse').find(k=>k.place==='tierladen').id));await W(60);await p.click('#sheet button:has-text("Tiere ansehen")');await W(60);pruefe('Kasse führt zum Tiershop',(await p.textContent('#sheet')).includes('Tiere kaufen'));await E(()=>KK.openSheet(null));
 // Sterne
 z=await E(()=>{const o={};for(const i of A('stern')){const w=KK.W.items[i.parent];if(!w)return'lose';o[i.place]=(o[i.place]||0)+1}return o});pruefe('Sterne an jedem Ort versteckt',typeof z==='object'&&Object.keys(z).length>=11&&Object.values(z).every(n=>n>=1),z);
-z=await E(()=>{const s=A('stern').find(s=>s.place==='home');KK.goPlace('home');const w=KK.W.items[s.parent],zu=KK.V[s.id].visible;KK.use(w.id);run(20);const auf=KK.V[s.id].visible;KK.use(s.id);return[zu,auf,KK.W.sterne,!KK.W.items[s.id],KK.hist.length]});pruefe('Schrank auf, Stern sammeln',!z[0]&&z[1]&&z[2]===1&&z[3],z);
+z=await E(()=>{const s=A('stern').find(s=>s.place==='home'&&KK.W.items[s.parent].type!=='schultisch');KK.goPlace('home');const w=KK.W.items[s.parent],zu=KK.V[s.id].visible;KK.use(w.id);run(20);const auf=KK.V[s.id].visible;KK.use(s.id);return[zu,auf,KK.W.sterne,!KK.W.items[s.id],KK.hist.length]});pruefe('Schrank auf, Stern sammeln',!z[0]&&z[1]&&z[2]===1&&z[3],z);
 await W(30);z=await E(()=>{KK.undo();return KK.W.sterne});pruefe('Rückgängig nimmt keinen Stern weg',z===1,z);
 z=await E(()=>{const t=A('theke').find(t=>t.place==='home'),k=Object.values(KK.W.items).find(i=>i.parent===t.id&&i.type!=='stern');if(t.s.on)KK.use(t.id);run(20);return k&&KK.V[k.id].visible});pruefe('Sachen auf dem Schrank bleiben sichtbar',z);
 // jeder Stern ist erreichbar: Schrank öffnen und Strahl trifft ihn
