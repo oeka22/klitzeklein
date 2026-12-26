@@ -628,6 +628,7 @@ Zieh hoch!|Pull up!|Yukarı çek!|¡Tira hacia arriba!|اسحب للأعلى!
 Schwing den Arm wie ein Bein. Oder ziele mit dem Strahl aufs Tor und drücke ab.|Swing your arm like a leg. Or point the beam at the goal and press.|Kolunu bacak gibi salla. Ya da ışını kaleye tut ve bas.|Balancea el brazo como una pierna. O apunta el rayo a la portería y pulsa.|أرجح ذراعك كأنها ساق. أو وجّه الشعاع نحو المرمى واضغط.
 Streck die Hände dahin, wo der Ball ankommt.|Reach out to where the ball arrives.|Ellerini topun geldiği yere uzat.|Lleva las manos adonde llega el balón.|مدّ يديك إلى حيث تصل الكرة.
 Senk die Angel, bis der Haken bei einem Fisch ist. Dann hoch damit!|Lower the rod until the hook is near a fish. Then lift it!|Kanca bir balığa gelene kadar oltayı indir. Sonra kaldır!|Baja la caña hasta que el anzuelo esté junto a un pez. ¡Luego súbela!|أنزل الصنارة حتى يقترب الخطاف من سمكة. ثم ارفعها!
+Reden|Talk|Konuş|Hablar|تحدّث
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

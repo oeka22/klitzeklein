@@ -27,6 +27,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Versteckte Puppen:** zehn Puppen warten in Büschen, Kartons und hohlen Bäumen
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
+- **Zurück:** der gelbe Pfeil neben dem Ortsnamen führt eine Ebene hinaus, wie Herauszoomen
 - **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
 - **Malen:** Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
 - **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
@@ -36,7 +37,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Spiele in der Brille:** Elfmeter mit Armschwung (die Hand führt den Schuh), selbst im Tor halten, Angeln mit der Angel in der Hand, Tiere mit der Hand streicheln
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
-- **In eine Figur schlüpfen:** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
+- **In eine eigene Figur schlüpfen (nicht in Bewohner):** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
 - **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“
 - **Rucksack:** nimmt Figuren und kleine Sachen an andere Orte mit, keine Möbel
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü

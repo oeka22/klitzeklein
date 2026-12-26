@@ -44,7 +44,7 @@ T('Moebel nimmt Dinge mit',await E(()=>{const t=F('tisch'),pl=F('teller',2);cons
 await E(()=>{KK.dispatch({t:'world',k:'night',v:true});KK.use(F('nachtlampe').id);KK.use(F('tv').id);KK.goPlace('home');KK.setPlaceNow();run(20)});
 await E(()=>{KK.goPlace('platz');const g=Object.values(KK.W.items).find(i=>i.name==='Pia'),r=Object.values(KK.W.items).find(i=>i.type==='rutsche');window.G=g.id;mv(g.id,KK.seatPos(r,0).toArray())});await p.waitForTimeout(900);
 T('gerutscht',await E(()=>{run(40);return[KK.W.items[G].slot,KK.wp(KK.V[G]).toArray()]}));
-T('Rucksack',await E(()=>{KK.select(G);return new Promise(r=>setTimeout(()=>{[...document.querySelectorAll('#sel button')].find(b=>b.textContent==='Einpacken').click();const a=KK.W.items[G].place;KK.goPlace('schule');KK.openSheet('tasche');setTimeout(()=>{[...document.querySelectorAll('#sheet button')][0].click();run(10);r([a,KK.W.items[G].place])},50)},50))}));
+T('Rucksack',await E(()=>{KK.select(G);return new Promise(r=>setTimeout(()=>{KK.dispatch({t:'put',id:G,place:'bag',parent:null,p:[0,0,0],r:0,d:0});const a=KK.W.items[G].place;KK.goPlace('schule');KK.openSheet('tasche');setTimeout(()=>{[...document.querySelectorAll('#sheet button')][0].click();run(10);r([a,KK.W.items[G].place])},50)},50))}));
 await E(()=>{KK.openSheet('figur');KK.setPlaceNow();run(2)});await p.waitForTimeout(80);await p.setViewportSize({width:400,height:800});await p.waitForTimeout(100);await E(()=>{KK.closeUp();KK.setPlaceNow();run(1)});
 T('Replay==Zustand',await E(()=>{const w=W0;ops.forEach(o=>KK.reduce(w,o));const n=x=>JSON.stringify(Object.keys(x.items).sort().map(k=>x.items[k]));return[ops.length,n(w)===n(KK.W)]}));
 T('scale',await E(()=>Object.values(KK.V).filter(o=>Math.abs(o.scale.x-1)>.01).length));

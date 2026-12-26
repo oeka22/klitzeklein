@@ -16,9 +16,9 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  pruefe('Nichts davon in Rückgängig',await E(()=>KK.hist.length)===0,await E(()=>KK.hist.length));
  pruefe('Selbst essen',await E(()=>{const a=F('banane').id;KK.self(a);return!KK.W.items[a]}));
  pruefe('Geht mit in die Schule',await E(()=>{KK.goPlace('schule');run(5);return N('Mila').place})==='schule');
- await E(()=>{KK.select(N('Frau Lind').id)});await W(50);await p.click('#sel button:has-text("Reinschlüpfen")');await E(()=>run(40));pruefe('Figur wechseln',await E(()=>KK.av===N('Frau Lind').id&&KK.V[N('Mila').id].userData.vis.visible));
+ await E(()=>{KK.select(N('Frau Lind').id)});await W(50);pruefe('Bewohner: nur reden, nicht reinschlüpfen',await p.$$eval('#sel button',l=>l.map(b=>b.textContent).join())==='Reden');await E(()=>{KK.enter?.(N('Frau Lind').id);run(3)});pruefe('Ich bleibe Mila',await E(()=>KK.av===N('Mila').id));await p.click('#sel button:has-text("Reden")');await E(()=>run(3));pruefe('Reden öffnet die Sprechblase',await E(()=>KK.blase?.id===N('Frau Lind').id));await E(()=>KK.blaseZu());
  await p.screenshot({path:'f3.png'});
- await p.click('#mode');await E(()=>run(40));pruefe('Zurück im Puppenhaus',await E(()=>!KK.av&&KK.V[N('Frau Lind').id].userData.vis.visible&&KK.mode==='doll'));
+ await p.click('#mode');await E(()=>run(40));pruefe('Zurück im Puppenhaus',await E(()=>!KK.av&&KK.V[N('Mila').id].userData.vis.visible&&KK.mode==='doll'));
  const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='schule').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
  pruefe('Möbel nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&(await knopf('teddy')).includes('Einpacken')&&(await knopf('figur')).includes('Einpacken'));
  for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<11},n));

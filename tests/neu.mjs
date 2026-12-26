@@ -39,5 +39,10 @@ await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R
 {const v=await E(()=>{KK.hinein('home');run(10);KK.dispatch({t:'muenze',n:20});const wo=()=>JSON.stringify(Object.values(KK.W.items).filter(i=>i.type==='figur'&&!i.s?.eigen).map(i=>[i.name,i.place,i.parent,i.slot]).sort()),a=wo(),m=KK.W.muenzen;KK.party();run(20);const da=Object.values(KK.W.items).filter(i=>i.type==='figur'&&i.place==='home').length,n=KK.W.night;run(1010);return{gleich:wo()===a,da,n,nachher:KK.W.night,weg:!KK.paG&&!KK.W.party,kosten:m-KK.W.muenzen,a,b:wo()}});
  pruefe('Party: Gäste kommen, tanzen und gehen wieder heim',v.gleich&&v.da>=6&&v.n&&!v.nachher&&v.weg&&v.kosten===5,v);
  pruefe('Party endet beim Ortswechsel',await E(()=>{KK.party();run(5);KK.goPlace('schule');run(5);return!KK.paG&&!KK.W.party&&!KK.W.night}))}
+// Zurück-Knopf und Startseite im Querformat
+{const o=[];await E(()=>{KK.hinein('home');run(30);KK.zimmerZoom(KK.roomsOf('home')[1]);run(30)});await W(60);for(let i=0;i<3;i++){await p.click('#zurueck');await E(()=>run(40));await W(60);o.push(await E(()=>[KK.mode,!!KK.focus,document.body.classList.contains('wahlt')].join()))}
+ pruefe('Zurück: Zimmer, Haus, Karte, Orte',o.join(' ')==='doll,false,false karte,false,false karte,false,true',o);
+ for(const[w,h]of[[740,330],[667,300],[844,390]]){await p.setViewportSize({width:w,height:h});await W(120);pruefe('Querformat '+w+': Orte sichtbar',await E(()=>{const r=document.querySelector('.stadt').getBoundingClientRect(),b=document.getElementById('staedte').getBoundingClientRect(),l=document.getElementById('los').getBoundingClientRect();return r.top>40&&r.bottom<=innerHeight&&b.height>120&&l.bottom<=innerHeight}))}
+ await p.setViewportSize({width:900,height:560});await W(120);pruefe('Niedriges Fenster lässt sich scrollen',await E(()=>{const e=document.getElementById('wahl');e.scrollTop=9999;const r=document.querySelector('.stadt').getBoundingClientRect();return r.bottom<=innerHeight&&r.height>120}));await p.setViewportSize({width:390,height:780})}
 //ENDE
 await ende(b);
