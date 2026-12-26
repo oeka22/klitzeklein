@@ -98,6 +98,33 @@ suche:schluessel|Der Schlüssel vom Skikeller ist weg. Hilfst du mir suchen?|The
 bringe:brot|Für das Abendessen fehlt noch Brot. Bringst du mir eins?|We still need bread for dinner. Will you bring me some?|Akşam yemeği için ekmek eksik. Bana getirir misin?|Falta pan para la cena. ¿Me traes uno?|ينقصنا الخبز للعشاء. هل تحضر لي خبزًا؟
 bringe:ei!|Ein Gast wünscht sich ein Spiegelei. Brätst du eins für mich?|A guest would like a fried egg. Will you fry one for me?|Bir misafir sahanda yumurta istiyor. Benim için pişirir misin?|Un huésped quiere un huevo frito. ¿Me fríes uno?|ضيف يريد بيضة مقلية. هل تقلي لي واحدة؟
 suche:muetze|Meine warme Mütze ist verschwunden. Findest du sie?|My warm hat has vanished. Can you find it?|Sıcak berem kayboldu. Bulabilir misin?|Ha desaparecido mi gorro. ¿Lo encuentras?|اختفت قبعتي الدافئة. هل تجدها؟`,
+'Carla':`
+suche:kamm|Mein Kamm ist weg! Hilfst du mir beim Suchen?|My comb is gone! Will you help me look?|Tarağım kayboldu! Aramama yardım eder misin?|¡Mi peine ha desaparecido! ¿Me ayudas a buscarlo?|مشطي اختفى! هل تساعدني في البحث؟
+bringe:shampoo|Gleich kommt eine Kundin. Bringst du mir ein Shampoo?|A customer is coming soon. Will you bring me a shampoo?|Birazdan müşteri gelecek. Bana şampuan getirir misin?|Viene una clienta. ¿Me traes un champú?|زبونة قادمة قريبًا. هل تحضر لي شامبو؟
+nutze:haube:2|Die Trockenhauben müssen warm werden. Tippst du beide an?|The dryer hoods need to warm up. Will you tap both?|Kurutma başlıkları ısınmalı. İkisine de dokunur musun?|Los secadores deben calentarse. ¿Tocas los dos?|يجب أن تسخن خوذات التجفيف. هل تلمسهما؟
+`,
+'Bella':`
+suche:schluessel|Ich habe meinen Schlüssel verloren. Siehst du ihn irgendwo?|I lost my key. Can you see it anywhere?|Anahtarımı kaybettim. Bir yerde görüyor musun?|He perdido mi llave. ¿La ves por algún sitio?|أضعت مفتاحي. هل تراه في مكان ما؟
+nutze:waschsessel:1|Bitte einmal Haare waschen! Machst du das Wasser an?|A hair wash, please! Will you turn on the water?|Saç yıkama lütfen! Suyu açar mısın?|¡Lavado de pelo, por favor! ¿Abres el agua?|غسل شعر من فضلك! هل تفتح الماء؟
+`,
+'Enzo':`
+bringe:tomate|Für die Pizza fehlt mir eine Tomate. Bringst du sie mir?|I need a tomato for the pizza. Will you bring me one?|Pizza için bir domates eksik. Getirir misin?|Me falta un tomate para la pizza. ¿Me lo traes?|تنقصني طماطم للبيتزا. هل تحضرها لي؟
+bringe:kaese|Ohne Käse schmeckt es nicht! Bringst du mir welchen?|It's no good without cheese! Will you bring me some?|Peynirsiz olmaz! Bana biraz getirir misin?|¡Sin queso no sabe bien! ¿Me traes un poco?|لا طعم بدون جبن! هل تحضر لي بعضه؟
+nutze:pizzaofen:1|Tippst du bitte den Pizzaofen an?|Will you tap the pizza oven, please?|Pizza fırınına dokunur musun lütfen?|¿Tocas el horno de pizza, por favor?|هل تلمس فرن البيتزا من فضلك؟
+`,
+'Mina':`
+sammle:papier:4|Meine Bestellzettel sind heruntergefallen. Sammelst du vier Zettel auf?|I dropped my order slips. Will you pick up four of them?|Sipariş kâğıtlarım düştü. Dört tanesini toplar mısın?|Se me cayeron las notas de los pedidos. ¿Recoges cuatro?|سقطت مني أوراق الطلبات. هل تجمع أربع ورقات؟
+bringe:teller|Der Tisch ist noch nicht gedeckt. Bringst du mir einen Teller?|The table isn't set yet. Will you bring me a plate?|Masa henüz hazır değil. Bana bir tabak getirir misin?|La mesa no está puesta. ¿Me traes un plato?|الطاولة ليست جاهزة. هل تحضر لي طبقًا؟
+`,
+'Schwester Ines':`
+bringe:verband|Ich brauche schnell einen Verband. Bringst du mir einen?|I need a bandage quickly. Will you bring me one?|Hemen sargı bezi lazım. Bana getirir misin?|Necesito una venda rápido. ¿Me traes una?|أحتاج ضمادة بسرعة. هل تحضر لي واحدة؟
+suche:uhr|Meine Uhr ist verschwunden. Suchst du sie für mich?|My watch has disappeared. Will you look for it?|Saatim kayboldu. Benim için arar mısın?|Mi reloj ha desaparecido. ¿Lo buscas?|اختفت ساعتي. هل تبحث عنها لي؟
+hole:Paul|Paul ist jetzt dran. Bringst du ihn zu mir?|It's Paul's turn now. Will you bring him to me?|Sıra Paul'de. Onu bana getirir misin?|Ahora le toca a Paul. ¿Me lo traes?|حان دور باول. هل تحضره إلي؟
+`,
+'Dr. Adler':`
+suche:brille|Ohne Brille sehe ich nichts! Findest du sie?|I can't see without my glasses! Can you find them?|Gözlüksüz göremiyorum! Bulabilir misin?|¡Sin gafas no veo nada! ¿Las encuentras?|لا أرى بدون نظارتي! هل تجدها؟
+nutze:babybett:2|Die Babys möchten ein Schlaflied. Tippst du beide Bettchen an?|The babies want a lullaby. Will you tap both cots?|Bebekler ninni istiyor. İki yatağa da dokunur musun?|Los bebés quieren una nana. ¿Tocas las dos cunas?|الأطفال يريدون تهويدة. هل تلمس السريرين؟
+`,
 'Mikko':`
 sammle:schneeball:5|Ich plane eine Schneeballschlacht! Sammelst du fünf Schneebälle?|I'm planning a snowball fight! Will you collect five snowballs?|Kartopu savaşı yapacağım! Beş kartopu toplar mısın?|¡Quiero hacer una guerra de nieve! ¿Recoges cinco bolas?|أخطط لمعركة كرات ثلج! هل تجمع خمس كرات؟
 suche:muetze|Mir sind die Ohren kalt! Suchst du meine Mütze?|My ears are cold! Will you find my hat?|Kulaklarım üşüyor! Beremi arar mısın?|¡Tengo frío en las orejas! ¿Buscas mi gorro?|أذناي باردتان! هل تبحث عن قبعتي؟

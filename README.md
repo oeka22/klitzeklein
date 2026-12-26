@@ -24,7 +24,9 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Sprachen:** Deutsch, Englisch, Türkisch, Spanisch, Arabisch
 - **Eigene Figuren:** eine zu Beginn, zwei weitere Plätze für 10 und 20 Sterne. Nur sie lassen sich gestalten
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
-- **Versteckte Puppen:** zehn Puppen warten in Büschen, Kartons und hohlen Bäumen
+- **Bittys:** dreizehn kleine Fantasiewesen verstecken sich in Büschen, Kartons und hohlen Bäumen. Gefundene kann man mitnehmen und zu Hause aufstellen
+- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen
+- **Quatsch:** Gummihuhn, Pupskissen, Froschkönig, Tanzkaktus und mehr reagieren beim Antippen, Figuren in der Nähe lachen mit
 - **Spiegel:** zeigen drinnen die eigene Figur, in der Brille mit Kopf- und Armbewegung
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
 - **Zimmeransicht:** die Kamera steht an der offenen Vorderwand, das Zimmer füllt das ganze Bild. Am Handy zieht man seitlich, die Kamera folgt der eigenen Figur
@@ -43,7 +45,6 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
 - **In eine eigene Figur schlüpfen (nicht in Bewohner):** Figur antippen, dann „Als Liya rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
-- **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“
 - **Rucksack:** nimmt Figuren und eigene kleine Sachen an andere Orte mit, keine Möbel
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
@@ -87,7 +88,7 @@ npm test
 | 5–6 | Szene, Effekte, Ton |
 | 7 | Spielregeln: greifen, ablegen, benutzen, kochen |
 | 7e | Bewohner: Rollen (`ROLLE`), Namen und Berufe (`BEWOHNER`) |
-| 7c–7d | Landkarten, Sterne, Shop, versteckte Puppen, Spiegel |
+| 7c–7d | Landkarten, Sterne, Shop, versteckte Bittys, Spiegel |
 | 7f–7h | Münzen, Einkaufen, Codes, Sprechblasen, Aufgaben, Tierpflege |
 | 7b | Laufen (A* je Stockwerk, Treppen) und Haustiere |
 | 8–10 | Bildschirmsteuerung, Menü, WebXR |
@@ -104,7 +105,7 @@ Ein neues Zimmer ist ein neuer `RT`-Eintrag mit Ausstattung, der Name kommt zus�
 - [x] Anime-Figuren mit Mimik
 - [x] Aus der Sicht einer Figur spielen
 - [x] Größere Orte, Ausbauen, Laufbefehle, Haustiere
-- [x] Landkarten, Sterne, Shop, versteckte Puppen, Spiegel
+- [x] Landkarten, Sterne, Shop, versteckte Bittys, Spiegel
 - [x] Drei eigene Figuren, Bewohner mit Berufen
 - [x] Supermarkt, Münzen, Aufgaben, Tierpflege, fünf Sprachen, Verwaltung
 - [ ] Test und Feinschliff auf echter Quest 3S

@@ -22,7 +22,7 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='schule').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
  pruefe('Möbel nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&!(await knopf('teddy')).includes('Einpacken')&&(await knopf('figur')).includes('Einpacken'));
  for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<11},n));
- pruefe('Stil umschalten und zurück',await E(()=>{const id=N('Liya').id,a=()=>!!KK.V[id].userData.vis.userData.rig.anime,v=a();KK.dispatch({t:'world',k:'style',v:'puppe'});const w=a();run(3);KK.undo();return v&&!w&&a()}));
+ pruefe('Nur eine Ansicht für Figuren',await E(()=>{KK.dispatch({t:'world',k:'style',v:'puppe'},'still');run(2);return!!KK.V[N('Liya').id].userData.vis.userData.rig.anime&&(KK.openSheet('mehr'),1)})&&!/Puppe/.test(await(async()=>{await W(60);const x=await p.textContent('#sheet');await E(()=>KK.openSheet(null));return x})()));
  await b.close()}
 {const{b,p}=await open(360,280,true);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);await p.waitForSelector('#vr:not([hidden])');
  await E(()=>{dev.position.set(0,1.6,0);dev.controllers.right.position.set(.2,1.1,-.25);dev.controllers.left.position.set(-.2,1.1,-.25);KK.select(N('Liya').id);KK.setMode('life')});await p.click('#vr');await W(3500);

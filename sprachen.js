@@ -478,13 +478,11 @@ Du hast sie! Tippe mich an, dann bringst du sie mir.|You've got them! Tap me and
 Danke, du bist ein Schatz! Fünf Sterne für dich. Wer ein Ausrufezeichen über dem Kopf hat, braucht auch deine Hilfe.|Thank you, you're a treasure! Five stars for you. Anyone with an exclamation mark needs your help too.|Teşekkürler, bir tanesin! Sana beş yıldız. Başının üstünde ünlem olan herkesin yardımına ihtiyacı var.|¡Gracias, eres un tesoro! Cinco estrellas para ti. Quien tenga un signo de exclamación también necesita tu ayuda.|شكرًا، أنت كنز! خمس نجوم لك. من فوق رأسه علامة تعجب يحتاج أيضًا إلى مساعدتك.
 Los geht’s!|Let's go!|Haydi başlayalım!|¡Vamos!|هيا بنا!
 Überspringen|Skip|Atla|Saltar|تخطٍّ
-Geschafft!|You did it!|Başardın!|¡Lo lograste!|أحسنت!
 Freundebuch|Friends book|Arkadaş defteri|Libro de amigos|دفتر الأصدقاء
 Freunde|Friends|Arkadaşlar|Amigos|الأصدقاء
 Versteckte Puppen|Hidden dolls|Saklı bebekler|Muñecos escondidos|الدمى المخبأة
 Hilf ihnen, dann werdet ihr Freunde. Tippe jemanden an, um ihn zu besuchen.|Help them and you'll become friends. Tap someone to visit them.|Onlara yardım et, arkadaş olun. Ziyaret etmek için birine dokun.|Ayúdalos y os haréis amigos. Toca a alguien para visitarlo.|ساعدهم لتصبحوا أصدقاء. المس أحدهم لزيارته.
 {} von {} gesammelt|{} of {} collected|{} / {} toplandı|{} de {} reunidos|تم جمع {} من {}
-Schließen|Close|Kapat|Cerrar|إغلاق
 {}. Dafür gibt es {} Sterne!|{}. That earns {} stars!|{}. Bunun için {} yıldız!|{}. ¡Ganas {} estrellas!|{}. لك {} نجوم!
 {}: {}|{}: {}|{}: {}|{}: {}|{}: {}
 Von selbst|Automatic|Kendiliğinden|Automática|تلقائي
@@ -645,6 +643,94 @@ Der Fahrstuhl ist eingebaut und fährt in jedes Stockwerk.|The elevator is insta
 Rechts neben dem Treppenhaus ist kein Platz.|There is no room to the right of the stairwell.|Merdivenin sağında yer yok.|No hay sitio a la derecha de la escalera.|لا مكان على يمين الدرج.
 Wohin fahren?|Where to?|Hangi kata?|¿A qué piso?|إلى أين؟
 Erdgeschoss|Ground floor|Zemin kat|Planta baja|الطابق الأرضي
+Friseursalon|Hair salon|Kuaför salonu|Peluquería|صالون الحلاقة
+Waschen und Färben|Wash and colour|Yıkama ve boyama|Lavado y color|غسل وصبغ
+Restaurant|Restaurant|Restoran|Restaurante|المطعم
+Gastraum|Dining room|Yemek salonu|Comedor|صالة الطعام
+Restaurantküche|Restaurant kitchen|Restoran mutfağı|Cocina del restaurante|مطبخ المطعم
+Krankenhaus|Hospital|Hastane|Hospital|المستشفى
+Empfang|Reception|Danışma|Recepción|الاستقبال
+Krankenzimmer|Ward|Hasta odası|Habitación|غرفة المرضى
+Untersuchung|Examination room|Muayene odası|Consulta|غرفة الفحص
+Quatsch|Silly stuff|Komik şeyler|Tonterías|أشياء مضحكة
+Gummihuhn|Rubber chicken|Lastik tavuk|Pollo de goma|دجاجة مطاطية
+Pupskissen|Whoopee cushion|Pırt yastığı|Cojín de pedos|وسادة مضحكة
+Froschkönig|Frog king|Kurbağa kral|Rey rana|الملك الضفدع
+Tanzkaktus|Dancing cactus|Dans eden kaktüs|Cactus bailarín|الصبار الراقص
+Kuckucksuhr|Cuckoo clock|Guguklu saat|Reloj de cuco|ساعة الوقواق
+Lavalampe|Lava lamp|Lav lambası|Lámpara de lava|مصباح الحمم
+Friseurstuhl|Salon chair|Kuaför koltuğu|Silla de peluquería|كرسي الحلاقة
+Frisierspiegel|Styling mirror|Kuaför aynası|Espejo de peluquería|مرآة التصفيف
+Waschsessel|Wash chair|Yıkama koltuğu|Lavacabezas|كرسي غسل الشعر
+Trockenhaube|Hair dryer hood|Saç kurutma başlığı|Secador de casco|خوذة التجفيف
+Shampoo|Shampoo|Şampuan|Champú|شامبو
+Föhn|Hair dryer|Fön|Secador|مجفف الشعر
+Kamm|Comb|Tarak|Peine|مشط
+Esstisch|Dining table|Yemek masası|Mesa de comedor|طاولة الطعام
+Pizzaofen|Pizza oven|Pizza fırını|Horno de pizza|فرن البيتزا
+Menütafel|Menu board|Menü tahtası|Pizarra del menú|لوحة القائمة
+Krankenbett|Hospital bed|Hasta yatağı|Cama de hospital|سرير المستشفى
+Babybettchen|Baby cot|Bebek yatağı|Cuna|سرير الطفل
+Tropf|Drip|Serum|Suero|المحلول
+Röntgengerät|X-ray machine|Röntgen cihazı|Máquina de rayos X|جهاز الأشعة
+Rollstuhl|Wheelchair|Tekerlekli sandalye|Silla de ruedas|كرسي متحرك
+Empfangstresen|Reception desk|Danışma masası|Mostrador|مكتب الاستقبال
+Verband|Bandage|Sargı bezi|Venda|ضمادة
+Stethoskop|Stethoscope|Stetoskop|Estetoscopio|سماعة الطبيب
+Bitty|Bitty|Bitty|Bitty|بيتي
+Bittys|Bittys|Bittyler|Bittys|البيتيز
+Bittys: {} von {} gefunden|Bittys: {} of {} found|Bittyler: {} / {} bulundu|Bittys: {} de {} encontrados|البيتيز: وجدت {} من {}
+{} gefunden! {} von {} Bittys.|Found {}! {} of {} Bittys.|{} bulundu! {} / {} Bitty.|¡Has encontrado a {}! {} de {} Bittys.|وجدت {}! {} من {} بيتيز.
+{} gefunden. Jetzt hast du alle Bittys!|Found {}. Now you have all the Bittys!|{} bulundu. Artık bütün Bittyler sende!|Has encontrado a {}. ¡Ya tienes todos los Bittys!|وجدت {}. لديك الآن كل البيتيز!
+• Ein Bitty raschelt im Garten von Zuhause|• A Bitty is rustling in the garden at home|• Bir Bitty evin bahçesinde hışırdıyor|• Un Bitty hace ruido en el jardín de casa|• بيتي يخشخش في حديقة المنزل
+• Ein Bitty spielt Verstecken bei der Schule|• A Bitty is playing hide and seek at school|• Bir Bitty okulda saklambaç oynuyor|• Un Bitty juega al escondite en la escuela|• بيتي يلعب الغميضة في المدرسة
+• Ein Bitty steckt im Kaufhaus in einem Karton|• A Bitty is hiding in a box at the store|• Bir Bitty mağazada bir kutuda saklanıyor|• Un Bitty está en una caja en los grandes almacenes|• بيتي مختبئ في صندوق بالمتجر
+• Ein Bitty sitzt im Park im Gebüsch|• A Bitty is sitting in the bushes at the park|• Bir Bitty parkta çalılıkta oturuyor|• Un Bitty está entre los arbustos del parque|• بيتي يجلس بين شجيرات الحديقة
+• Ein Bitty wohnt im Wald im hohlen Baum|• A Bitty lives in a hollow tree in the forest|• Bir Bitty ormanda ağaç kovuğunda yaşıyor|• Un Bitty vive en un árbol hueco del bosque|• بيتي يسكن في شجرة مجوفة بالغابة
+• Ein Bitty hat sich im Schwimmbad versteckt|• A Bitty is hiding at the pool|• Bir Bitty havuzda saklanıyor|• Un Bitty se ha escondido en la piscina|• بيتي مختبئ في المسبح
+• Ein Bitty ist irgendwo am Strand|• A Bitty is somewhere on the beach|• Bir Bitty plajda bir yerde|• Un Bitty está en algún lugar de la playa|• بيتي في مكان ما على الشاطئ
+• Ein Bitty steckt im Hotel in einem Karton|• A Bitty is hiding in a box at the hotel|• Bir Bitty otelde bir kutuda|• Un Bitty está en una caja en el hotel|• بيتي داخل صندوق في الفندق
+• Ein Bitty spielt Verstecken in der Skihütte|• A Bitty is playing hide and seek in the ski hut|• Bir Bitty kayak evinde saklambaç oynuyor|• Un Bitty juega al escondite en la cabaña de esquí|• بيتي يلعب الغميضة في كوخ التزلج
+• Ein Bitty friert im Winterland im hohlen Baum|• A Bitty is freezing in a hollow tree in winterland|• Bir Bitty kış diyarında ağaç kovuğunda üşüyor|• Un Bitty tiene frío en un árbol hueco del invierno|• بيتي يرتجف في شجرة مجوفة بأرض الشتاء
+• Ein Bitty wartet beim Friseur auf eine neue Frisur|• A Bitty is waiting for a new haircut at the salon|• Bir Bitty kuaförde yeni saç modeli bekliyor|• Un Bitty espera un peinado nuevo en la peluquería|• بيتي ينتظر تسريحة جديدة عند الحلاق
+• Ein Bitty schnuppert hinter dem Restaurant|• A Bitty is sniffing around the restaurant|• Bir Bitty restoranın arkasında kokluyor|• Un Bitty olfatea detrás del restaurante|• بيتي يشم الروائح خلف المطعم
+• Ein Bitty versteckt sich beim Krankenhaus vor der Spritze|• A Bitty is hiding from the injection at the hospital|• Bir Bitty hastanede iğneden saklanıyor|• Un Bitty se esconde de la inyección en el hospital|• بيتي يختبئ من الحقنة عند المستشفى
+Friseurin|Hairdresser|Kuaför|Peluquera|مصففة شعر
+Kellnerin|Waitress|Garson|Camarera|نادلة
+Stammgast|Regular guest|Müdavim|Clienta habitual|زبونة دائمة
+Krankenschwester|Nurse|Hemşire|Enfermera|ممرضة
+Arzt|Doctor|Doktor|Médico|طبيب
+Kinderärztin|Children's doctor|Çocuk doktoru|Pediatra|طبيبة أطفال
+Patient|Patient|Hasta|Paciente|مريض
+Schwester {}|Nurse {}|Hemşire {}|Enfermera {}|الممرضة {}
+Opa {}|Grandpa {}|{} Dede|Abuelo {}|الجد {}
+Aushelfen|Help out|Yardım et|Echar una mano|تقديم المساعدة
+Du hilfst beim Friseur!|You're helping at the salon!|Kuaförde yardım ediyorsun!|¡Ayudas en la peluquería!|أنت تساعد في صالون الحلاقة!
+Du hilfst im Restaurant!|You're helping at the restaurant!|Restoranda yardım ediyorsun!|¡Ayudas en el restaurante!|أنت تساعد في المطعم!
+Du hilfst im Krankenhaus!|You're helping at the hospital!|Hastanede yardım ediyorsun!|¡Ayudas en el hospital!|أنت تساعد في المستشفى!
+So möchte ich aussehen!|I want to look like this!|Böyle görünmek istiyorum!|¡Quiero verme así!|أريد أن أبدو هكذا!
+Das hätte ich gern:|I would like:|Şunları istiyorum:|Me gustaría:|أود أن أطلب:
+Mir ist so heiß!|I feel so hot!|Çok sıcakladım!|¡Tengo mucho calor!|أشعر بحر شديد!
+Aua, mein Knie!|Ouch, my knee!|Ah, dizim!|¡Ay, mi rodilla!|آه، ركبتي!
+Mein Arm tut weh!|My arm hurts!|Kolum acıyor!|¡Me duele el brazo!|ذراعي تؤلمني!
+Hicks! Hicks!|Hic! Hic!|Hık! Hık!|¡Hip! ¡Hip!|حُق! حُق!
+Mein Bauch grummelt!|My tummy is rumbling!|Karnım gurulduyor!|¡Me ruge la barriga!|بطني يقرقر!
+Ich habe grüne Punkte!|I have green spots!|Yeşil beneklerim var!|¡Tengo puntos verdes!|لدي نقاط خضراء!
+Waschen|Wash|Yıka|Lavar|غسل
+Fieber messen|Take temperature|Ateş ölç|Tomar la fiebre|قياس الحرارة
+Pflaster|Plaster|Yara bandı|Tirita|لاصق جروح
+Abhören|Listen|Dinle|Auscultar|فحص بالسماعة
+Salbe|Cream|Merhem|Pomada|مرهم
+Buh!|Boo!|Böö!|¡Bu!|بوو!
+Tee|Tea|Çay|Té|شاي
+Huch!|Oops!|Hoppala!|¡Uy!|أوه!
+Lieber nicht!|Better not!|Yok, olmaz!|¡Mejor no!|الأفضل لا!
+Hihi, nein!|Hee hee, no!|Hi hi, hayır!|¡Ji ji, no!|هيهي، لا!
+Perfekt!|Perfect!|Mükemmel!|¡Perfecto!|رائع!
+Super Aushilfe!|Super helper!|Süper yardımcı!|¡Superayudante!|مساعد رائع!
+Danke für die Hilfe!|Thanks for helping!|Yardımın için teşekkürler!|¡Gracias por ayudar!|شكرًا على المساعدة!
+{} von 5 rundum zufrieden|{} of 5 completely happy|5 kişiden {} çok memnun|{} de 5 totalmente contentos|{} من 5 راضون تمامًا
+Zuhause, Schule, Läden, Friseur, Restaurant und Krankenhaus|Home, school, shops, hair salon, restaurant and hospital|Ev, okul, dükkânlar, kuaför, restoran ve hastane|Casa, escuela, tiendas, peluquería, restaurante y hospital|المنزل والمدرسة والمتاجر والحلاق والمطعم والمستشفى
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
