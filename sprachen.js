@@ -140,7 +140,7 @@ Zurück geht es mit dem Mausrad: herauszoomen.|To go back, zoom out with the mou
 Du steuerst jetzt {}.|You now control {}.|Artık {} karakterini yönetiyorsun.|Ahora controlas a {}.|أنت تتحكم الآن في {}.
 Gefunden! Tippe jetzt {} an, dann übergibt deine Figur es.|Found! Now tap {} and your character will hand it over.|Buldun! Şimdi {} üzerine dokun, karakterin teslim etsin.|¡Encontrado! Ahora toca a {} y tu personaje se lo dará.|وجدته! المس {} الآن وستسلّمه شخصيتك.
 Du hast alles. Tippe {} an, dann übergibt deine Figur es.|You have everything. Tap {} and your character will hand it over.|Her şey sende. {} üzerine dokun, karakterin teslim etsin.|Lo tienes todo. Toca a {} y tu personaje se lo dará.|لديك كل شيء. المس {} وستسلّمه شخصيتك.
-Zieh es zu mir, oder tippe es an und wähle „Geben“.|Drag it to me, or tap it and choose “Give”.|Bana sürükle ya da dokunup “Ver”i seç.|Arrástralo hasta mí, o tócalo y elige «Dar».|اسحبه إليّ، أو المسه واختر «أعطِ».
+Nimm es in die Hand und komm zu mir.|Take it in your hand and come to me.|Onu eline al ve bana gel.|Cógelo en la mano y ven hasta mí.|خذه في يدك وتعال إليّ.
 Tippe es an, wenn du es siehst. Dann tippe mich an.|Tap it when you see it. Then tap me.|Görünce ona dokun. Sonra bana dokun.|Tócalo cuando lo veas. Luego tócame a mí.|المسه عندما تراه، ثم المسني.
 Tippe alles an. Dann tippe mich an.|Tap them all. Then tap me.|Hepsine dokun. Sonra bana dokun.|Tócalos todos. Luego tócame a mí.|المسها كلها، ثم المسني.
 Zieh die Figur zu mir.|Drag the character to me.|Karakteri bana sürükle.|Arrastra al personaje hasta mí.|اسحب الشخصية إليّ.
@@ -200,7 +200,7 @@ Verkleiden|Dress up|Kostüm|Disfraces|تنكر
 Draußen|Outdoors|Dışarısı|Exterior|في الخارج
 Garten & Tiere|Garden & pets|Bahçe ve hayvanlar|Jardín y mascotas|الحديقة والحيوانات
 Antippen zum Hinstellen|Tap to place|Yerleştirmek için dokun|Toca para colocar|المس للوضع
-Antippen zum Auspacken|Tap to unpack|Çıkarmak için dokun|Toca para sacar|المس للإخراج
+Antippen nimmt es in die Hand|Tap to take it in your hand|Eline almak için dokun|Toca para cogerlo en la mano|المس لتأخذه في يدك
 Der Rucksack ist leer. Tippe eine Figur, ein Tier oder etwas Kleines an und wähle „Einpacken“, um es an einen anderen Ort mitzunehmen.|The backpack is empty. Tap a figure, a pet or something small and choose "Pack" to take it to another place.|Sırt çantası boş. Bir karaktere, hayvana ya da küçük bir şeye dokun ve başka yere götürmek için "Paketle"yi seç.|La mochila está vacía. Toca una figura, una mascota o algo pequeño y elige "Guardar" para llevarlo a otro lugar.|حقيبة الظهر فارغة. المس شخصية أو حيوانًا أو شيئًا صغيرًا واختر «احزم» لتأخذه إلى مكان آخر.
 Aussehen der Figuren|Look of the figures|Karakterlerin görünümü|Aspecto de las figuras|مظهر الشخصيات
 Anime|Anime|Anime|Anime|أنمي
@@ -837,6 +837,16 @@ Wer willst du sein?|Who do you want to be?|Kim olmak istersin?|¿Quién quieres 
 Dein Name|Your name|Adın|Tu nombre|اسمك
 Vorherige Figur|Previous character|Önceki karakter|Personaje anterior|الشخصية السابقة
 Nächste Figur|Next character|Sonraki karakter|Personaje siguiente|الشخصية التالية
+In die Hand|Take in hand|Eline al|A la mano|خذ في اليد
+In der Hand|In your hand|Elinde|En la mano|في اليد
+Ablegen|Put down|Bırak|Dejar|ضعه
+Jetzt in der Hand.|Now in your hand.|Şimdi elinde.|Ya lo tienes en la mano.|أصبح في يدك.
+Jetzt in der Hand. {} ist im Rucksack.|Now in your hand. In the backpack: {}.|Şimdi elinde. Sırt çantasında: {}.|Ya lo tienes en la mano. En la mochila: {}.|أصبح في يدك. في حقيبة الظهر: {}.
+In der Hand! Geh jetzt zu {}.|In your hand! Now go to {}.|Elinde! Şimdi şuna git: {}.|¡En la mano! Ahora ve hasta {}.|في يدك! اذهب الآن إلى {}.
+Das hast du im Rucksack! Tippe {} an.|You have it in your backpack! Tap {}.|Bu sırt çantanda var! Şuna dokun: {}.|¡Lo tienes en la mochila! Toca a {}.|إنه في حقيبتك! المس {}.
+Das hast du dabei. Geh damit zu {}.|You have it with you. Take it to {}.|Yanında var. Şuna götür: {}.|Lo llevas contigo. Llévaselo a {}.|إنه معك. خذه إلى {}.
+{} wünscht sich: {}.|{} would like: {}.|{} şunu istiyor: {}.|{} quiere: {}.|{} يريد: {}.
+Nicht mehr merken|Forget it|Unut|Olvidarlo|انسَ الأمر
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
