@@ -35,5 +35,9 @@ await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R
  pruefe('Streicheln bringt Herzen und einen Trick',await E(()=>{const s=KK.spiel,w=innerWidth/2;s.ab(w,380);for(let i=0;i<90;i++)s.weiter(w+(i%2?45:-45),380+(i%5)*8);s.auf();run(3);const l=KK.liebe(KK.W.items[H].type);return l>=4&&[...document.querySelectorAll('#spWerk button')].some(b=>b.textContent==='Rolle')}));
  pruefe('Bürsten macht sauber',await E(()=>{const s=KK.spiel;s.werk='buerste';s.ab(100,300);for(let y=250;y<620;y+=6)for(let x=90;x<300;x+=22)s.weiter(x,y);run(2);return s.dreck.length===0&&KK.W.items[H].s.fell>=50}));
  pruefe('Tricks laufen durch',await E(()=>{const s=KK.spiel;for(const[n]of KK.TRICKS){s.tr=n;s.trT=0;run(40);if(s.tr)return n}s.ballT=.01;run(30);KK.spZu();run(2);return true})===true)}
+// Party
+{const v=await E(()=>{KK.hinein('home');run(10);KK.dispatch({t:'muenze',n:20});const wo=()=>JSON.stringify(Object.values(KK.W.items).filter(i=>i.type==='figur'&&!i.s?.eigen).map(i=>[i.name,i.place,i.parent,i.slot]).sort()),a=wo(),m=KK.W.muenzen;KK.party();run(20);const da=Object.values(KK.W.items).filter(i=>i.type==='figur'&&i.place==='home').length,n=KK.W.night;run(1010);return{gleich:wo()===a,da,n,nachher:KK.W.night,weg:!KK.paG&&!KK.W.party,kosten:m-KK.W.muenzen,a,b:wo()}});
+ pruefe('Party: Gäste kommen, tanzen und gehen wieder heim',v.gleich&&v.da>=6&&v.n&&!v.nachher&&v.weg&&v.kosten===5,v);
+ pruefe('Party endet beim Ortswechsel',await E(()=>{KK.party();run(5);KK.goPlace('schule');run(5);return!KK.paG&&!KK.W.party&&!KK.W.night}))}
 //ENDE
 await ende(b);

@@ -628,6 +628,11 @@ Neuer Trick:|New trick:|Yeni numara:|Truco nuevo:|حركة جديدة:
 Blitzsauber!|Squeaky clean!|Tertemiz!|¡Reluciente!|نظيف تمامًا!
 Streichle|Stroke|Okşa:|Acaricia a|داعب
 Kein {} da.|No {} here.|{} yok.|No hay {}.|لا يوجد {}.
+Party!|Party!|Parti!|¡Fiesta!|حفلة!
+Party feiern|Throw a party|Parti ver|Hacer una fiesta|أقم حفلة
+Freunde einladen und tanzen|Invite friends and dance|Arkadaşlarını davet et ve dans et|Invita a tus amigos y baila|ادعُ أصدقاءك وارقص
+Das war eine tolle Party!|That was a great party!|Harika bir partiydi!|¡Qué gran fiesta!|كانت حفلة رائعة!
+Für eine Party brauchst du {} Münzen.|You need {} coins for a party.|Parti için {} jeton gerekiyor.|Necesitas {} monedas para una fiesta.|تحتاج إلى {} عملات لإقامة حفلة.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
