@@ -577,6 +577,10 @@ Neues Rezept: {}|New recipe: {}|Yeni tarif: {}|Receta nueva: {}|وصفة جدي�
 Ups, das wurde eine Zaubersuppe!|Oops, that turned into magic soup!|Hoppala, sihirli çorba oldu!|¡Ups, ha salido una sopa mágica!|عفوًا، صار حساءً سحريًا!
 {} ist fertig!|{} is ready!|{} hazır!|¡{} está listo!|{} جاهز!
 {} + ?|{} + ?|{} + ?|{} + ?|{} + ؟
+Wunsch erfüllt!|Wish granted!|Dilek gerçekleşti!|¡Deseo cumplido!|تحققت الأمنية!
+Ich wünsche mir: {}!|I wish for: {}!|Şunu istiyorum: {}!|¡Me gustaría: {}!|أتمنى: {}!
+Kochen|Cook|Pişir|Cocinar|اطبخ
+Etwas anderes|Something else|Başka bir şey|Otra cosa|شيء آخر
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
