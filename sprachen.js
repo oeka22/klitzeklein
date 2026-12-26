@@ -617,7 +617,6 @@ Das war eine tolle Party!|That was a great party!|Harika bir partiydi!|¡Qué gr
 Für eine Party brauchst du {} Münzen.|You need {} coins for a party.|Parti için {} jeton gerekiyor.|Necesitas {} monedas para una fiesta.|تحتاج إلى {} عملات لإقامة حفلة.
 Das Foto liegt im Freundebuch.|The photo is in your friends book.|Fotoğraf arkadaş defterinde.|La foto está en el libro de amigos.|الصورة في كتاب الأصدقاء.
 Malen|Paint|Boya|Pintar|تلوين
-Solange du hier bist, kannst du auch Herd, Wanne und andere feste Möbel verschieben.|While you are here you can also move the stove, bathtub and other fixtures.|Buradayken ocak, küvet ve diğer sabit eşyaları da taşıyabilirsin.|Mientras estés aquí también puedes mover la cocina, la bañera y otros muebles fijos.|ما دمت هنا يمكنك أيضًا تحريك الموقد وحوض الاستحمام وغيرهما من الأثاث الثابت.
 Ich gehe ins Tor|I'll be goalkeeper|Kaleye ben geçiyorum|Yo me pongo de portero|سأقف في المرمى
 Ich schieße|I'll shoot|Ben şut atıyorum|Yo tiro|سأسدد
 {} von 5 gehalten|{} of 5 saved|5 atıştan {} kurtarış|{} de 5 parados|تصديت لـ {} من 5
@@ -629,6 +628,23 @@ Schwing den Arm wie ein Bein. Oder ziele mit dem Strahl aufs Tor und drücke ab.
 Streck die Hände dahin, wo der Ball ankommt.|Reach out to where the ball arrives.|Ellerini topun geldiği yere uzat.|Lleva las manos adonde llega el balón.|مدّ يديك إلى حيث تصل الكرة.
 Senk die Angel, bis der Haken bei einem Fisch ist. Dann hoch damit!|Lower the rod until the hook is near a fish. Then lift it!|Kanca bir balığa gelene kadar oltayı indir. Sonra kaldır!|Baja la caña hasta que el anzuelo esté junto a un pez. ¡Luego súbela!|أنزل الصنارة حتى يقترب الخطاف من سمكة. ثم ارفعها!
 Reden|Talk|Konuş|Hablar|تحدّث
+Haus|House|Ev|Casa|المنزل
+Das gehört hierher und bleibt da.|That belongs here and stays.|Bu buraya ait ve burada kalıyor.|Esto es de aquí y se queda.|هذا ينتمي إلى هنا ويبقى هنا.
+Ausbau|Extend|Genişlet|Ampliar|توسيع
+Neues Stockwerk|New floor|Yeni kat|Piso nuevo|طابق جديد
+{}. Stock: zwei neue Zimmer und ein Treppenhaus|Floor {}: two new rooms and a stairwell|{}. kat: iki yeni oda ve bir merdiven|Piso {}: dos habitaciones nuevas y una escalera|الطابق {}: غرفتان جديدتان ودرج
+Welches Zimmer soll nach links?|Which room goes on the left?|Sola hangi oda gelsin?|¿Qué habitación va a la izquierda?|أي غرفة توضع على اليسار؟
+Welches Zimmer soll in die Mitte?|Which room goes in the middle?|Ortaya hangi oda gelsin?|¿Qué habitación va en el centro?|أي غرفة توضع في الوسط؟
+Abbrechen|Cancel|Vazgeç|Cancelar|إلغاء
+Dein Haus hat ein neues Stockwerk!|Your house has a new floor!|Evinin yeni bir katı var!|¡Tu casa tiene un piso nuevo!|صار لبيتك طابق جديد!
+Dein Haus ist jetzt ganz oben angekommen. Höher geht es nicht.|Your house has reached the top. It can't go any higher.|Evin en yükseğe ulaştı. Daha yükseğe çıkılamaz.|Tu casa ha llegado a lo más alto. No puede crecer más.|وصل بيتك إلى أقصى ارتفاع. لا يمكن أن يعلو أكثر.
+Fahrstuhl am Treppenhaus|Elevator by the stairwell|Merdivenin yanında asansör|Ascensor junto a la escalera|مصعد بجانب الدرج
+Fahrstuhl einbauen|Install elevator|Asansör yaptır|Instalar ascensor|تركيب مصعد
+Der Fahrstuhl ist da!|The elevator is here!|Asansör geldi!|¡Ya está el ascensor!|وصل المصعد!
+Der Fahrstuhl ist eingebaut und fährt in jedes Stockwerk.|The elevator is installed and goes to every floor.|Asansör kuruldu, her kata gidiyor.|El ascensor está instalado y llega a todos los pisos.|تم تركيب المصعد وهو يصل إلى كل طابق.
+Rechts neben dem Treppenhaus ist kein Platz.|There is no room to the right of the stairwell.|Merdivenin sağında yer yok.|No hay sitio a la derecha de la escalera.|لا مكان على يمين الدرج.
+Wohin fahren?|Where to?|Hangi kata?|¿A qué piso?|إلى أين؟
+Erdgeschoss|Ground floor|Zemin kat|Planta baja|الطابق الأرضي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

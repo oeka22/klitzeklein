@@ -6,16 +6,16 @@ await E(helfer);
 // Alle Zimmer jedes Ortes sind zu Fuß erreichbar
 pruefe('Wege zwischen allen Zimmern',await E(()=>{const bad=[];for(const k of['home','schule','laden','platz','wald']){KK.goPlace(k);const l=KK.raeume(k),q=r=>({x:r.c*(k==='platz'||k==='wald'?7:5),z:1.3,f:r.f});for(const a of l)for(const c of l)if(!KK.weg(k,q(a),q(c)))bad.push(a.id+'>'+c.id)}KK.goPlace('home');return bad}).then(x=>(globalThis.x=x,!x.length)),globalThis.x);
 pruefe('Alle sitzenden Figuren kommen los',await E(()=>{const bad=[];for(const i of Object.values(KK.W.items).filter(i=>i.type==='figur')){let r=i;while(r.parent)r=KK.W.items[r.parent];KK.goPlace(r.place);const v=KK.wp(KK.V[i.id]),f=r.place==='platz'||r.place==='wald'?0:Math.max(0,Math.floor((v.y+.4)/2.75));if(!KK.weg(r.place,{x:v.x,z:v.z,f},{x:0,z:3,f:0}))bad.push(i.name)}KK.goPlace('home');return bad}).then(x=>(globalThis.x=x,!x.length)),globalThis.x);
-// Mit der Maus: Mila antippen, Boden antippen
+// Mit der Maus: Liya antippen, Boden antippen
 const klick=async(x,y,z)=>{const q=await E(([x,y,z])=>{const v=new KK.T.Vector3(x,y,z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},[x,y,z]);await p.mouse.click(...q);await W(40)};
-await E(()=>{KK.zimmerZoom(KK.roomsOf('home').find(r=>r[1]==='Wohnzimmer'));run(60);KK.setPlaceNow();run(2)});await klick(...await E(()=>{const v=KK.V[N('Mila').id].userData.vis.getObjectByName('head');return KK.wp(v).toArray()}));
-pruefe('Mila antippen wählt nichts aus',!await p.isVisible('#sel'));await E(()=>run(30));
-const p0=await E(()=>pos(N('Mila').id));const h0=await E(()=>KK.hist.length);await klick(1.2,.1,1.2);pruefe('Mila läuft los',await E(()=>KK.walkers.size>=1&&KK.walkers.has(N('Mila').id)));await E(()=>run(8));const m=await E(()=>pos(N('Mila').id));await E(()=>run(140));
-let z=await E(()=>[pos(N('Mila').id),KK.walkers.has(N('Mila').id),KK.hist.length,document.querySelector('#sel b')?.textContent,N('Mila').parent]);pruefe('Mila kommt an',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&!z[3],[m,z]);
-await E(()=>{KK.undo();run(12)});pruefe('Laufen rückgängig',await E(q=>Math.hypot(pos(N('Mila').id)[0]-q[0],pos(N('Mila').id)[2]-q[2])<.05,p0));
+await E(()=>{KK.zimmerZoom(KK.roomsOf('home').find(r=>r[1]==='Wohnzimmer'));run(60);KK.setPlaceNow();run(2)});await klick(...await E(()=>{const v=KK.V[N('Liya').id].userData.vis.getObjectByName('head');return KK.wp(v).toArray()}));
+pruefe('Liya antippen wählt nichts aus',!await p.isVisible('#sel'));await E(()=>run(30));
+const p0=await E(()=>pos(N('Liya').id));const h0=await E(()=>KK.hist.length);await klick(1.2,.1,1.2);pruefe('Liya läuft los',await E(()=>KK.walkers.size>=1&&KK.walkers.has(N('Liya').id)));await E(()=>run(8));const m=await E(()=>pos(N('Liya').id));await E(()=>run(140));
+let z=await E(()=>[pos(N('Liya').id),KK.walkers.has(N('Liya').id),KK.hist.length,document.querySelector('#sel b')?.textContent,N('Liya').parent]);pruefe('Liya kommt an',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&!z[3],[m,z]);
+await E(()=>{KK.undo();run(12)});pruefe('Laufen rückgängig',await E(q=>Math.hypot(pos(N('Liya').id)[0]-q[0],pos(N('Liya').id)[2]-q[2])<.05,p0));
 // In den 2. Stock, dabei über die Treppe
-z=await E(()=>{const id=N('Mila').id;KK.gehe(id,-5,1.5,2);let hoch=0,q=0;for(let i=0;i<600&&KK.walkers.has(id);i++){run(1);const v=pos(id);if(v[1]>.7&&v[1]<2.5){hoch++;if(Math.abs(v[0]-5)>2.6)q++}}return[pos(id),hoch,q]});pruefe('Über die Treppen in den 2. Stock',Math.abs(z[0][1]-5.6)<.06&&Math.abs(z[0][0]+5)<.4&&z[1]>5&&!z[2],z);
-z=await E(()=>{KK.focus;const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.zimmerZoom(KK.raumBei(v));KK.befehl({p:v,n:new KK.T.Vector3(0,1,0),it:s});run(200);return[N('Mila').parent===s.id,N('Mila').slot]});pruefe('Läuft ins Bett',z[0]&&z[1]===0,z);
+z=await E(()=>{const id=N('Liya').id;KK.gehe(id,-5,1.5,2);let hoch=0,q=0;for(let i=0;i<600&&KK.walkers.has(id);i++){run(1);const v=pos(id);if(v[1]>.7&&v[1]<2.5){hoch++;if(Math.abs(v[0]-5)>2.6)q++}}return[pos(id),hoch,q]});pruefe('Über die Treppen in den 2. Stock',Math.abs(z[0][1]-5.6)<.06&&Math.abs(z[0][0]+5)<.4&&z[1]>5&&!z[2],z);
+z=await E(()=>{KK.focus;const s=I('bett','home').at(-1),v=KK.seatPos(s,0);KK.zimmerZoom(KK.raumBei(v));KK.befehl({p:v,n:new KK.T.Vector3(0,1,0),it:s});run(200);return[N('Liya').parent===s.id,N('Liya').slot]});pruefe('Läuft ins Bett',z[0]&&z[1]===0,z);
 // Haustiere
 z=await E(()=>{const s=snap();const b=I('busch','home').find(i=>i.s.fig!=null);KK.use(b.id);run(20);const h=N('Yuna');return{r:[!!h,KK.W.puppen.Yuna],s}});pruefe('Yuna gefunden',z.r[0]&&z.r[1],z.r);
 pruefe('Finden rückgängig',await E(s=>{KK.undo();run(3);return snap()===s},z.s));await W(30);
@@ -25,9 +25,9 @@ z=await E(()=>{KK.kaufen('drache');KK.goPlace('platz');KK.rufen('drache');run(3)
 await W(30);
 // Malen statt Bauen: keine neuen Zimmer, kein Abreißen, dafür Farbe
 z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.raeume('home').length});await W(60);
-pruefe('Malen: nur Farbe, Tapete, Boden',z===9&&await E(()=>{const t=document.querySelector('#sheet').textContent;return!/Stock|abreißen|bauen/i.test(t)&&document.querySelectorAll('#sheet .reiter button').length===3&&KK.bauen===undefined&&document.querySelector('#tabs').textContent.includes('Malen')}));
+pruefe('Haus: Ausbau, Farbe, Tapete, Boden',z===9&&await E(()=>{const t=document.querySelector('#sheet').textContent;return/Neues Stockwerk/.test(t)&&/Fahrstuhl einbauen/.test(t)&&document.querySelectorAll('#sheet .reiter button').length===4&&KK.bauen===undefined&&document.querySelector('#tabs').textContent.includes('Haus')}));await E(()=>KK.bTab('wand'));await W(40);
 await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);pruefe('Tippen streicht das Zimmer',await E(()=>{const r=KK.W.rooms[KK.roomsOf('home')[1][0]];KK.malen(r);return KK.W.rooms[r.id].w===5}));
-pruefe('Draußen gibt es kein Malen',await E(async()=>{KK.goPlace('platz');await new Promise(r=>setTimeout(r,60));const a=!document.querySelector('#tabs').textContent.includes('Malen')&&document.querySelector('#sheet').hidden;KK.goPlace('home');return a}));
+pruefe('Draußen gibt es kein Malen',await E(async()=>{KK.goPlace('platz');await new Promise(r=>setTimeout(r,60));const a=!document.querySelector('#tabs').textContent.includes('Haus')&&document.querySelector('#sheet').hidden;KK.goPlace('home');return a}));
 await p.screenshot({path:'w1.png'});
 // Alter Spielstand zieht um
 await E(()=>{const f={id:'aaaaaa1',type:'figur',place:'home',parent:null,slot:null,p:[-1,.1,1],r:0,s:{},name:'Selbstgemacht',look:{skin:'#ffdcc2',hair:'lang',hairC:'#2d1f1c',top:'shirt',topC:'#f2664f',botC:'#33507d',mouth:'froh'}},s={id:'aaaaaa2',type:'sofa',place:'home',parent:null,slot:null,p:[2,.1,-1.2],r:0,s:{}},h={id:'aaaaaa3',type:'hut',place:'home',parent:'aaaaaa1',slot:'head',p:[0,0,0],r:0,s:{}},g={id:'aaaaaa4',type:'teddy',place:'bag',parent:null,slot:null,p:[0,0,0],r:0,s:{}};window.stop();localStorage.clear();localStorage.setItem('klitzeklein-1',JSON.stringify({v:1,night:true,items:{[f.id]:f,[s.id]:s,[h.id]:h,[g.id]:g}}));window.saveOff=1;KK.W.v=0;const x=localStorage.setItem.bind(localStorage);Storage.prototype.setItem=()=>{}});

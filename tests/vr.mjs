@@ -37,7 +37,7 @@ if(!await E(()=>F('kuehlschrank').s.on))console.log(JSON.stringify(await E(()=>{
 T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 // Tafel: als eigene Figur hinein
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
-T('Tafel',await press('Als Mila rein'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
+T('Tafel',await press('Als Liya rein'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
 T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
 await E(()=>{KK.panel.visible=false;aimAt(new V3(-4.2,.1,1.2))});await W(800);const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});/* direkt auslösen: das Testbild läuft zu langsam für einen kurzen Druck */await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');h.down();h.up()});await W(3500);
 T('teleport',await E(()=>KK.wp(KK.R.xr.getCamera()).toArray()));

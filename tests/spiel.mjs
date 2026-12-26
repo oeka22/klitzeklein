@@ -23,7 +23,7 @@ const pruefung={
  'Laden':x=>x[0]===x[1],
 };
 const T=(n,x)=>pruefe(n,!!pruefung[n](x),x);
-// echte Zeigerbedienung: Apfel zu Mila ziehen
+// echte Zeigerbedienung: Apfel zu Liya ziehen
 let a=await E(()=>{KK.goRoom('kueche');KK.setPlaceNow();run(1);const m=KK.mouth(F('figur')).project(KK.cam);return[scr(F('apfel',1).id),[(m.x+1)/2*innerWidth,(1-m.y)/2*innerHeight]]});
 await p.mouse.move(...a[0]);await p.mouse.down();await p.mouse.move(a[0][0]-40,a[0][1]-30,{steps:3});await p.mouse.move(...a[1],{steps:4});await p.mouse.up();
 T('Apfel gegessen',await E(()=>!F('apfel',1)&&ops.at(-1)));await E(()=>run(4));

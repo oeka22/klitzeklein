@@ -1,4 +1,4 @@
-# Klitzeklein
+# Itty Bitty World
 
 Ein digitales 3D-Puppenhaus zum freien Spielen. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
 
@@ -29,7 +29,10 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Figuren losschicken:** im Puppenhaus Figur oder Tier antippen, dann ein Ziel. Sie laufen um Möbel herum, über Treppen, setzen sich auf Stühle und legen sich ins Bett
 - **Zurück:** der gelbe Pfeil neben dem Ortsnamen führt eine Ebene hinaus, wie Herauszoomen
 - **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
-- **Malen:** Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
+- **Einrichten:** nur im eigenen Zuhause. Alle anderen Orte sind fest gebaut, dort bewegt man Gebrauchsgegenstände (Vasen, Kisten, Einkaufswagen, Aufgabendinge) und alles, was man selbst mitgebracht oder gekauft hat
+- **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
+- **Fahrstuhl:** Schacht oder gelbes Schild antippen und das Stockwerk wählen. Schule, Kaufhaus und Hotel haben ihn schon
+- **Malen:** unter „Haus“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
 - **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
 - **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz
 - **Post:** jeden Tag ein Brief mit Geschenk und Briefmarke, verpasste Tage kosten nichts
@@ -37,16 +40,16 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Spiele in der Brille:** Elfmeter mit Armschwung (die Hand führt den Schuh), selbst im Tor halten, Angeln mit der Angel in der Hand, Tiere mit der Hand streicheln
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
-- **In eine eigene Figur schlüpfen (nicht in Bewohner):** Figur antippen, dann „Als Mila rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
+- **In eine eigene Figur schlüpfen (nicht in Bewohner):** Figur antippen, dann „Als Liya rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
 - **Aussehen der Figuren:** Anime (Standard) oder Puppe, umschaltbar unter „Mehr“
-- **Rucksack:** nimmt Figuren und kleine Sachen an andere Orte mit, keine Möbel
+- **Rucksack:** nimmt Figuren und eigene kleine Sachen an andere Orte mit, keine Möbel
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus, heranziehen vergrößert. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
 
 ## Verwaltung
 
-`admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „Klitzeklein“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.
+`admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „Itty Bitty World“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.
 
 - **Ohne Server:** Einstellungen, Spielerdaten, Geschenke und Codes gelten auf dem eigenen Gerät. Die PIN hält Mitspieler ab, ist aber kein echter Schutz, denn die Seite ist öffentlich. Einstellungen und Codes für alle: unter „Einstellungen“ `config.json` herunterladen und hier ins Repository legen. Codes stehen darin nur als Prüfsumme. Ob andere Geräte sie benutzt haben, sieht man ohne Server nicht.
 - **Mit Supabase:** `supabase-setup.sql` im SQL Editor ausführen, einen Benutzer anlegen, ihn mit der letzten Zeile der Datei zum Admin machen, URL und anon-Key unter „Server“ eintragen, `config.json` herunterladen und einchecken. Dann sieht man alle Spieler, die Online eingeschaltet haben, kann ihnen schenken, und Codes gelten weltweit nur so oft wie erlaubt. Den service_role-Key niemals eintragen.
@@ -69,7 +72,7 @@ npx playwright install chromium
 npm test
 ```
 
-`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Malen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/start.mjs` prüft Titelbild und erste Minute, `tests/album.mjs` Freundebuch, Kamera und Tageszeiten, `tests/musik.mjs` die Musik, `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/haende.mjs` die Anime-Hände, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
+`tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/fahrstuhl.mjs` den Fahrstuhl in der Brille, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Malen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/start.mjs` prüft Titelbild und erste Minute, `tests/album.mjs` Freundebuch, Kamera und Tageszeiten, `tests/musik.mjs` die Musik, `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/haende.mjs` die Anime-Hände, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
 
 ## Aufbau von `index.html`
 

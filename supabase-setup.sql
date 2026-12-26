@@ -1,4 +1,4 @@
--- Klitzeklein: einmal im Supabase SQL Editor ausführen.
+-- Itty Bitty World: einmal im Supabase SQL Editor ausführen.
 -- Danach: 1. Authentication > Users: eigenen Admin-Benutzer anlegen (E-Mail, Passwort)
 --         2. letzte Zeile unten mit dieser E-Mail ausführen
 --         3. Projekt-URL und anon/publishable Key in admin.html unter "Server" eintragen,

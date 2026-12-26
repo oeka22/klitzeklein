@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Klitzeklein Verwaltung</title>
+<title>Itty Bitty World Verwaltung</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -32,9 +32,9 @@ pre{background:var(--feld);padding:14px;overflow-x:auto;border-radius:12px;font-
 </style>
 </head>
 <body>
-<div id="tuer"><h1>Klitzeklein Verwaltung</h1><p id="tuerText"></p><form id="tuerForm"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" minlength="4" required><div class="reihe"><button class="haupt" id="tuerKn">Öffnen</button><a class="knopf" href="./">Zurück zum Spiel</a></div></form></div>
+<div id="tuer"><h1>Itty Bitty World Verwaltung</h1><p id="tuerText"></p><form id="tuerForm"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" minlength="4" required><div class="reihe"><button class="haupt" id="tuerKn">Öffnen</button><a class="knopf" href="./">Zurück zum Spiel</a></div></form></div>
 <div id="app" hidden>
-<header><div><h1>Klitzeklein Verwaltung</h1><a class="knopf" href="./">Zum Spiel</a></div><nav id="nav"></nav></header>
+<header><div><h1>Itty Bitty World Verwaltung</h1><a class="knopf" href="./">Zum Spiel</a></div><nav id="nav"></nav></header>
 <main id="main"></main>
 </div>
 <div id="meldung" role="status" hidden></div>
@@ -56,7 +56,7 @@ async function zeige(s=seite,neu=true){seite=s;$('nav').replaceChildren(...Objec
 const woher=()=>mitServer()?'Daten vom Server, alle Spieler, die Online eingeschaltet haben.':'Ohne Server siehst du nur dieses Gerät. Unter „Server“ schaltest du alle Geräte zusammen.';
 const bau={
  start(m){const f=D.codes.filter(c=>c.max&&c.benutzt.length>=c.max).length,h=D.spieler.filter(p=>Date.now()-new Date(p.zuletzt)<864e5).length;m.append(el('section',{},el('h2',{},'Auf einen Blick'),el('p',{},woher()),el('div',{class:'zahlen'},[['Spieler',D.spieler.length],['heute aktiv',h],['Aufgaben gelöst',D.spieler.reduce((a,p)=>a+(p.aufgaben||0),0)],['Codes',D.codes.length],['davon verbraucht',f]].map(([t,n])=>el('div',{},el('b',{},String(n)),t)))),
-   el('section',{},el('h2',{},'So kommst du hierher'),el('p',{},'Im Spiel siebenmal schnell auf den Schriftzug „Klitzeklein“ tippen oder admin.html an die Adresse hängen. Die Seite ist nirgends verlinkt.'),el('p',{},'Die PIN schützt nur vor neugierigen Mitspielern auf diesem Gerät. Echten Schutz bietet erst der Server mit Anmeldung.')))},
+   el('section',{},el('h2',{},'So kommst du hierher'),el('p',{},'Im Spiel siebenmal schnell auf den Schriftzug „Itty Bitty World“ tippen oder admin.html an die Adresse hängen. Die Seite ist nirgends verlinkt.'),el('p',{},'Die PIN schützt nur vor neugierigen Mitspielern auf diesem Gerät. Echten Schutz bietet erst der Server mit Anmeldung.')))},
  spieler(m){m.append(el('section',{},el('h2',{},'Spieler'),el('p',{},woher()),D.spieler.length?tabelle(['Name','Sterne','Münzen','Aufgaben','Spielzeit','Sammlung','Gerät','Zuletzt','Schenken'],D.spieler.map(p=>[p.name||'ohne Namen',String(p.sterne??0),String(p.muenzen??0),String(p.aufgaben??0),(p.minuten??0)+' Min.',`${p.tiere??0} Tiere, ${p.puppen??0} Puppen, ${p.figuren??0} Figuren`,`${p.geraet??'–'} (${p.sprache??'–'})`,zeit(p.zuletzt),el('span',{},el('button',{onclick:()=>schenken(p)},'Schenken'),' ',mitServer()?el('button',{class:'weg',onclick:e=>sicher(e.target,async()=>{await q('/rest/v1/kk_spieler?id=eq.'+p.id,{method:'DELETE'});sag('Daten gelöscht.');zeige()})},'Daten löschen'):null)])):el('p',{},mitServer()?'Noch hat niemand Online eingeschaltet.':'Hier wurde noch nicht gespielt. Öffne das Spiel einmal für etwa eine Minute.')),el('div',{id:'schenkbox'}));
    if(D.geschenke.length)m.append(el('section',{},el('h2',{},'Verschenkt'),tabelle(['An','Was','Notiz','Erstellt','Angekommen'],D.geschenke.map(g=>[D.spieler.find(p=>p.id===g.spieler)?.name||'ohne Namen',`${g.wert} ${ARTEN[g.art]}`,g.notiz||'–',zeit(g.erstellt),g.abgeholt?zeit(g.abgeholt):'wartet']))))},
  codes(m){const art=el('select',{id:'cart',onchange:()=>feld()},Object.entries(ARTEN).map(([k,v])=>el('option',{value:k},v))),wert=el('label',{},'Wert'),n=el('input',{id:'canz',type:'number',min:1,max:200,value:1}),mx=el('input',{id:'cmax',type:'number',min:0,max:99999,value:1}),ab=el('input',{id:'cab',type:'date'}),no=el('input',{id:'cnot',maxlength:80,placeholder:'z. B. Geburtstag Mia'});
