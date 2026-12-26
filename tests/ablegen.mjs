@@ -1,0 +1,11 @@
+// Ablegen dort, wo man hinschaut: Figur am Lagerfeuer, Bild auf die andere Seite geschoben
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(390,780,false);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);
+await E(()=>{KK.R.setAnimationLoop(null);KK.R.render=()=>{};window.run=n=>{for(let i=0;i<n;i++)KK.step(.05)};KK.W.neu=0;window.pos=i=>{const v=KK.wp(KK.V[i]);return[v.x,v.y,v.z].map(x=>+x.toFixed(2))};window.bild=i=>{const q=KK.wp(KK.V[i]).project(KK.cam);return Math.abs(q.x)<1&&Math.abs(q.y)<1}});
+for(const ort of['strand','wald']){const v=await E(ort=>{KK.hinein(ort);run(40);KK.blaseZu();const me=KK.ich().id,fe=Object.values(KK.W.items).find(i=>i.place===ort&&i.type==='feuer'),f=KK.wp(KK.V[fe.id]);window.g='g'+ort;KK.dispatch({t:'put',id:me,place:ort,parent:null,slot:null,p:[f.x+1,0,f.z+.8],r:0,d:0});KK.dispatch({t:'add',item:{id:g,type:'gitarre',place:ort,parent:null,slot:null,p:[f.x+1.4,0,f.z+.9],r:0,s:{}}});run(5);KK.indieHand(g);run(30);KK.wegpacken(KK.W.items[g]);const s=f.x>0?1:-1;for(let i=0;i<14;i++){KK.pan(s*90,0);run(4)}run(20);return{feuer:pos(fe.id),figurImBild:bild(me)}},ort);
+ await E(()=>KK.openSheet('tasche'));await W(100);await p.click('#sheet button:has-text("Gitarre")');await E(()=>run(60));await W(60);await p.click('#traeg');await W(80);await p.click('#sel button:has-text("Ablegen")');
+ const n=await E(()=>{run(60);return{g:pos(g),ich:pos(KK.ich().id),bild:bild(g),lose:!KK.W.items[g].parent}});pruefe('Abgelegt, wo man hinschaut: '+ort,!v.figurImBild&&n.bild&&n.lose&&Math.hypot(n.g[0]-v.feuer[0],n.g[2]-v.feuer[2])>3&&Math.hypot(n.g[0]-n.ich[0],n.g[2]-n.ich[2])<1.2,[v,n]);
+ pruefe('Bleibt dort liegen: '+ort,await E(n=>{run(400);const a=pos(g);const w=structuredClone(KK.W);KK.loadWorld(w);run(5);const c=pos(g);return Math.hypot(a[0]-n[0],a[2]-n[2])<.05&&Math.hypot(c[0]-n[0],c[2]-n[2])<.05},n.g))}
+// Schon in der Hand, dann erst das Bild verschoben: die Figur läuft hin und legt dort ab
+{const v=await E(()=>{KK.indieHand(g);run(60);const x0=pos(g)[0],s=KK.orb.t.x>0?1:-1;for(let i=0;i<14;i++){KK.pan(s*90,0);run(4)}run(20);const weg=!bild(KK.ich().id);KK.ablegen(g);run(80);return[weg,bild(g),!KK.W.items[g].parent,Math.abs(pos(g)[0]-x0)>3,pos(g)]});pruefe('Mit vollen Händen verschoben: Figur kommt und legt ab',v.slice(0,4).every(Boolean),v)}
+await ende(b);
