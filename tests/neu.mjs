@@ -21,5 +21,7 @@ await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R
 // Wünsche
 {pruefe('Wunsch erfüllt bringt Münzen und Herz',await E(()=>{KK.hinein('home');run(20);const f=Object.values(KK.W.items).find(i=>i.type==='figur'&&i.place==='home'&&i.id!==KK.ich().id);KK.wunsch[f.id]='teddy';KK.denk(f.id,'teddy',60);run(3);const a=KK.W.muenzen,n=KK.denkB.size,d=F('teddy');KK.V[d.id].position.copy(KK.wp(KK.V[f.id]).add(new KK.T.Vector3(0,.8,0)));KK.held?.add?.(d.id);KK.drop(d.id);run(5);return n===1&&KK.W.muenzen===a+2&&!KK.wunsch[f.id]&&KK.W.freund?.[f.name]>=1}));
  pruefe('Denkblase verschwindet beim Ortswechsel',await E(()=>{const f=Object.values(KK.W.items).find(i=>i.type==='figur'&&i.place==='home'&&i.id!==KK.ich().id);KK.denk(f.id,'zzz',60);KK.ruhe(false);KK.goPlace('schule');run(12);const n=KK.denkB.size;KK.ruhe(true);return n===0||![...KK.denkB.keys()].includes(f.id)}))}
+// Post
+{for(let n=0;n<12;n++)pruefe('Brief '+(n+1),await E(n=>{KK.hinein('home');KK.dispatch({t:'world',k:'neu',v:0});KK.dispatch({t:'world',k:'post',v:{n,tag:'x'}});if(!KK.postDa())return'nicht da';const a=[KK.W.sterne,KK.W.muenzen,Object.keys(KK.W.items).length];KK.post();document.querySelector('.umschlag').click();document.querySelector('.umschlag').click();document.querySelector('#post .go').click();run(3);const b=[KK.W.sterne,KK.W.muenzen,Object.keys(KK.W.items).length];return document.getElementById('post').hidden&&!KK.postDa()&&KK.W.post.n===n+1&&b.some((v,i)=>v>a[i])},n)===true)}
 //ENDE
 await ende(b);

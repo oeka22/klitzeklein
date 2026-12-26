@@ -581,6 +581,21 @@ Wunsch erfüllt!|Wish granted!|Dilek gerçekleşti!|¡Deseo cumplido!|تحققت
 Ich wünsche mir: {}!|I wish for: {}!|Şunu istiyorum: {}!|¡Me gustaría: {}!|أتمنى: {}!
 Kochen|Cook|Pişir|Cocinar|اطبخ
 Etwas anderes|Something else|Başka bir şey|Otra cosa|شيء آخر
+Dino|Dino|Dinozor|Dino|ديناصور
+Rakete|Rocket|Roket|Cohete|صاروخ
+Roboter|Robot|Robot|Robot|روبوت
+Schneekugel|Snow globe|Kar küresi|Bola de nieve|كرة ثلجية
+Pokal|Trophy|Kupa|Trofeo|كأس
+Hallo {}! Ich habe heute an dich gedacht. Komm mich bald besuchen!|Hello {}! I thought of you today. Come and visit me soon!|Merhaba {}! Bugün seni düşündüm. Yakında beni ziyarete gel!|¡Hola, {}! Hoy he pensado en ti. ¡Ven a verme pronto!|مرحبًا {}! فكرت بك اليوم. تعال لزيارتي قريبًا!
+Liebe Grüße an {}! Ich habe etwas Tolles für dich eingepackt.|Best wishes to {}! I packed something great for you.|{} için sevgiler! Sana harika bir şey paketledim.|¡Saludos para {}! Te he envuelto algo genial.|تحياتي إلى {}! لقد أعددت لك شيئًا رائعًا.
+{}, mit dir macht alles mehr Spaß. Das hier ist für dich!|{}, everything is more fun with you. This is for you!|{}, seninle her şey daha eğlenceli. Bu senin için!|{}, contigo todo es más divertido. ¡Esto es para ti!|{}، كل شيء أكثر متعة معك. هذا لك!
+Huhu {}! Weißt du noch, wie lustig es neulich war? Hier kommt eine Überraschung!|Hey {}! Remember how much fun we had? Here comes a surprise!|Hey {}! Geçen gün ne kadar eğlenmiştik, hatırlıyor musun? İşte bir sürpriz!|¡Eh, {}! ¿Recuerdas lo bien que lo pasamos? ¡Aquí va una sorpresa!|أهلًا {}! هل تذكر كم استمتعنا؟ إليك مفاجأة!
+Hallo {}! Wollen wir bald zusammen kochen? Bis dahin gibt es das hier.|Hello {}! Shall we cook together soon? Until then, here is this.|Merhaba {}! Yakında birlikte yemek yapalım mı? O zamana kadar bu senin.|¡Hola, {}! ¿Cocinamos juntos pronto? Hasta entonces, toma esto.|مرحبًا {}! هل نطبخ معًا قريبًا؟ حتى ذلك الحين، هذا لك.
+Post für dich!|Mail for you!|Sana mektup var!|¡Tienes correo!|لديك رسالة!
+Tippen zum Öffnen|Tap to open|Açmak için dokun|Toca para abrir|المس للفتح
+Briefmarken|Stamps|Pullar|Sellos|الطوابع
+Jeden Tag kommt ein Brief mit einer neuen Marke.|A letter with a new stamp comes every day.|Her gün yeni pullu bir mektup gelir.|Cada día llega una carta con un sello nuevo.|تصل كل يوم رسالة بطابع جديد.
+Dein Geschenk liegt im Rucksack.|Your gift is in the backpack.|Hediyen sırt çantanda.|Tu regalo está en la mochila.|هديتك في حقيبة الظهر.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
