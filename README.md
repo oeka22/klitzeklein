@@ -64,6 +64,11 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Comic:** der frühere gezeichnete Stil, Umschalter unter „Mehr“
 - Die Fotos sind gemeinfrei, Herkunft in `texturen/LIES_MICH.md`. Ruckelt ein Gerät, rechnet das Spiel von selbst mit weniger Bildpunkten
 
+## Figuren
+
+- Puppen mit großem Kopf, fünf Altersstufen vom Baby bis zu den Großeltern, 14 Frisuren
+- Im Kleiderschrank lassen sich Oberteil, Hose oder Rock, Schuhe, Socken, Schmuck und alle Farben einzeln wählen
+
 ## Kostüme, Statisten, Umzug
 
 - **Kostüme:** 21 Stück, versteckt in Kostümkisten, Spinden und Müllcontainern. Antippen öffnet, dann auf sich oder einen Bewohner ziehen. Bewohner sehen nach dem Ausziehen wieder aus wie vorher. Bei der eigenen Figur bleibt die alte Kleidung am Fundort liegen. Eigene Kostüme gibt es im Shop oder mit der Post

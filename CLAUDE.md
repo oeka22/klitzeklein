@@ -36,6 +36,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Brille | `vr brille brillenspiele haende fahrstuhl` |
 | Kostüme, Statisten, Umkleideraum, Umzug | `kostuem umkleidebrille server` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
+| Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -63,6 +64,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
+- Figuren baut `PUPPE(it)`: eigene Maße je Alter in `PFORM` (Beine H, Rumpf B, Kopf R), `formVon(look)` gibt Hüfte, Schulter, Augenhöhe und Sitzhöhe in Spielgröße. Neue Frisur in `haare`, neues Oberteil in `bau` und `TOP`, Schuhe in `SCHUH` und `SCHUHE`, Socken in `SOCKH` und `SOCKEN`. Verzierungen in alter Machart (`KOST.d`) biegt `biege()` auf den neuen Körper. Kopf immer in Radius .3 gebaut, damit Hüte passen, Feinabstimmung in `KOPFG`. Handy und Brille bekommen weniger Punkte (`klein`)
 - Kostüme: `KOST` (Aussehen), `Kz` (Kopfteile), `KOSTORT` (Verstecke). Ein Kostüm liegt als `look.an` über der eigenen Kleidung, nie `look` selbst überschreiben. Neues Kopfteil auch in `STOFF`
 - Zwei Aussehen: `ECHT` (Vorgabe) mit Fotos aus `texturen/` und Comic (`localStorage klitzeklein-aussehen`, `?echt`, `?comic`). Jedes Teil bekommt beim Bauen eine Oberfläche: `ART` gibt den Zusammenhang vor, die Farbe entscheidet (`artVon`), Ausnahme mit `{art:0}`. Neue Gegenstände im Echt-Modus ansehen. `ABEND` und `skyM.uniforms.n` steuern Sonnenuntergang und Nacht. Tests laufen im Comic-Aussehen, mit `ECHT=1` im echten
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
@@ -90,5 +92,6 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort
 - Dinge nicht zu leicht verschenken. Preise in Relation: aufwendige Kostüme, besondere Tiere und Grundstücke kosten deutlich mehr
 - Neue Gebäude in Hometown dazwischenquetschen, dicht und bunt
+- Figuren: puppenhaft wie Sammelfiguren, großer Kopf, kurze Glieder, glatt und ohne Umriss. Kinder mit kurzen Beinen, Erwachsene als Ankleidepuppe mit längeren. Rundliche Puppenhände auch in der Brille. Keine Figuren aus Animes nachbauen
 - Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
 - Keine fremden Marken, Figuren oder Grafiken übernehmen

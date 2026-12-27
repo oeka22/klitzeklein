@@ -964,6 +964,25 @@ Das Kostüm ist wieder in seinem Versteck.|The costume is back in its hiding pla
 Aussehen|Look|Görünüm|Aspecto|المظهر
 Echt|Realistic|Gerçekçi|Realista|واقعي
 Abend|Evening|Akşam|Tarde|المساء
+Hose oder Rock|Trousers or skirt|Pantolon ya da etek|Pantalón o falda|بنطال أو تنورة
+Schuhe|Shoes|Ayakkabılar|Zapatos|الأحذية
+Socken|Socks|Çoraplar|Calcetines|الجوارب
+Farbe der Socken|Sock colour|Çorap rengi|Color de los calcetines|لون الجوارب
+Turnschuhe|Trainers|Spor ayakkabı|Zapatillas|حذاء رياضي
+Halbschuhe|Shoes, plain|Düz ayakkabı|Zapatos sencillos|حذاء بسيط
+Riemchenschuhe|Strap shoes|Bantlı ayakkabı|Merceditas|حذاء بحزام
+Ballerinas|Ballet flats|Babet|Bailarinas|حذاء باليه
+Sandalen|Sandals|Sandalet|Sandalias|صندل
+Stiefel|Boots|Bot|Botas|حذاء طويل
+Hasenschuhe|Bunny slippers|Tavşan terlik|Pantuflas de conejo|خف الأرنب
+Barfuß|Barefoot|Yalınayak|Descalzo|حافي القدمين
+Keine Socken|No socks|Çorapsız|Sin calcetines|بلا جوارب
+Rüschensocken|Frilly socks|Fırfırlı çorap|Calcetines con volantes|جوارب مكشكشة
+Ringelsocken|Striped socks|Çizgili çorap|Calcetines a rayas|جوارب مخططة
+Kniestrümpfe|Knee socks|Diz çorabı|Calcetines altos|جوارب للركبة
+Lange Strümpfe|Long stockings|Uzun çorap|Medias largas|جوارب طويلة
+Stulpen|Leg warmers|Tozluk|Calentadores|مدفئات الساق
+Rüschenkleid|Frilly dress|Fırfırlı elbise|Vestido con volantes|فستان مكشكش
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

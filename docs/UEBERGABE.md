@@ -4,13 +4,13 @@ Stand: 27. Dezember 2026. Fasst zusammen, was im bisherigen Chat entstanden ist 
 
 ## Idee
 
-Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Quest 3S, am Handy und am PC läuft. Man wechselt zwischen Puppenhausblick und lebensgroß aus der Sicht der eigenen Figur. Multiplayer soll später dazukommen.
+Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Sammelpuppen, das in der Quest 3S, am Handy und am PC läuft. Man wechselt zwischen Puppenhausblick und lebensgroß aus der Sicht der eigenen Figur. Multiplayer soll später dazukommen.
 
 ## Was fertig ist
 
 - **Welt:** drei Karten (Hometown, Sonnenbucht, Schneetal), Gebäude, Fahrstühle, Tageszeiten, Wetter, Musik
 - **Zuhause:** einrichten, malen, färben, Stockwerke und Fahrstuhl gegen Sterne, Garten und zweites Haus
-- **Figuren:** bis zu drei eigene, Outfits, Gefühle, fünf Altersstufen, Auswahl beim ersten Start
+- **Figuren:** Puppen mit großem Kopf, Schuhe und Socken einzeln wählbar, bis zu drei eigene, Outfits, Gefühle, fünf Altersstufen, Auswahl beim ersten Start
 - **Bewohner:** Berufe, Wünsche, 82 Aufgaben, Freundebuch
 - **Sammeln und Spielen:** Sterne, Münzen, Bittys, Kochbuch, Post, Elfmeter, Angeln, Tiere, Aushelfen, geheime Räume, Party
 - **Kostüme und Statisten:** 21 Kostüme in Verstecken, Umkleideraum, bis zu zehn Statisten
@@ -30,6 +30,7 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Qu
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
+- [ ] Auf echter Quest 3S prüfen: neue Puppenhände und Augenhöhe der Figuren
 - [ ] Auf echter Quest 3S prüfen: neues Aussehen, ob es flüssig läuft. Sonst dort Comic als Vorgabe
 - [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
 - [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei
