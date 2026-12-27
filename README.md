@@ -58,6 +58,12 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus, heranziehen vergrößert. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
 
+## Aussehen
+
+- **Echt** (Vorgabe): Fotos echter Oberflächen, tagsüber blauer Himmel, abends Sonnenuntergang, nachts Neonlicht und nasse Straßen. Unter „Mehr“ gibt es „Von selbst“, „Tag“, „Abend“ und „Nacht“
+- **Comic:** der frühere gezeichnete Stil, Umschalter unter „Mehr“
+- Die Fotos sind gemeinfrei, Herkunft in `texturen/LIES_MICH.md`. Ruckelt ein Gerät, rechnet das Spiel von selbst mit weniger Bildpunkten
+
 ## Kostüme, Statisten, Umzug
 
 - **Kostüme:** 21 Stück, versteckt in Kostümkisten, Spinden und Müllcontainern. Antippen öffnet, dann auf sich oder einen Bewohner ziehen. Bewohner sehen nach dem Ausziehen wieder aus wie vorher. Bei der eigenen Figur bleibt die alte Kleidung am Fundort liegen. Eigene Kostüme gibt es im Shop oder mit der Post

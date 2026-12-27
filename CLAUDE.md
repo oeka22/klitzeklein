@@ -1,6 +1,6 @@
 # Itty Bitty World
 
-3D-Puppenhaus im Anime-Stil, angelehnt an die Spielidee von Toca Boca, für Meta Quest 3S (WebXR), Handy und PC. Three.js 0.170, kein Build-Schritt.
+3D-Puppenhaus mit echten Oberflächen (wahlweise im Comic-Stil), angelehnt an die Spielidee von Toca Boca, für Meta Quest 3S (WebXR), Handy und PC. Three.js 0.170, kein Build-Schritt.
 
 - Repository: `oeka22/klitzeklein` (öffentlich, alter Projektname), Zweig `main`
 - Online: https://oeka22.github.io/klitzeklein/ (GitHub Pages, jeder Push auf `main` geht nach etwa 30 Sekunden live)
@@ -36,6 +36,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Brille | `vr brille brillenspiele haende fahrstuhl` |
 | Kostüme, Statisten, Umkleideraum, Umzug | `kostuem umkleidebrille server` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
+| Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
 
@@ -63,6 +64,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
 - Kostüme: `KOST` (Aussehen), `Kz` (Kopfteile), `KOSTORT` (Verstecke). Ein Kostüm liegt als `look.an` über der eigenen Kleidung, nie `look` selbst überschreiben. Neues Kopfteil auch in `STOFF`
+- Zwei Aussehen: `ECHT` (Vorgabe) mit Fotos aus `texturen/` und Comic (`localStorage klitzeklein-aussehen`, `?echt`, `?comic`). Jedes Teil bekommt beim Bauen eine Oberfläche: `ART` gibt den Zusammenhang vor, die Farbe entscheidet (`artVon`), Ausnahme mit `{art:0}`. Neue Gegenstände im Echt-Modus ansehen. `ABEND` und `skyM.uniforms.n` steuern Sonnenuntergang und Nacht. Tests laufen im Comic-Aussehen, mit `ECHT=1` im echten
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
@@ -88,4 +90,5 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort
 - Dinge nicht zu leicht verschenken. Preise in Relation: aufwendige Kostüme, besondere Tiere und Grundstücke kosten deutlich mehr
 - Neue Gebäude in Hometown dazwischenquetschen, dicht und bunt
+- Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
 - Keine fremden Marken, Figuren oder Grafiken übernehmen

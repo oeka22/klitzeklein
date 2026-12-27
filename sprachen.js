@@ -961,6 +961,9 @@ Normale Ansicht|Normal view|Normal görünüm|Vista normal|العرض العاد
 Hüte, Mützen und Brillen|Hats, caps and glasses|Şapkalar, bereler ve gözlükler|Sombreros, gorras y gafas|القبعات والنظارات
 Hüte und Mützen im Kleiderschrank|Hats and caps in your wardrobe|Dolabındaki şapka ve bereler|Sombreros y gorras en tu armario|القبعات في خزانتك
 Das Kostüm ist wieder in seinem Versteck.|The costume is back in its hiding place.|Kostüm yine saklandığı yerde.|El disfraz ha vuelto a su escondite.|عاد الزي إلى مخبئه.
+Aussehen|Look|Görünüm|Aspecto|المظهر
+Echt|Realistic|Gerçekçi|Realista|واقعي
+Abend|Evening|Akşam|Tarde|المساء
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

@@ -30,6 +30,7 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Qu
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
+- [ ] Auf echter Quest 3S prüfen: neues Aussehen, ob es flüssig läuft. Sonst dort Comic als Vorgabe
 - [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
 - [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei
 - [ ] Am echten Handy prüfen: Umzug als Datei, Drehen ins Querformat, Autofahrt, Ton
