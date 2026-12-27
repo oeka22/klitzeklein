@@ -1,7 +1,7 @@
 // Jede Aufgabe jeder Hauptfigur wird angenommen und gelöst, dazu Blase, Abstand und Siegerehrung
 import{open,pruefe,ende}from'./browser.mjs';
 const{b,p}=await open(1100,800);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);let z;
-await E(()=>{KK.R.setAnimationLoop(null);window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.wo=i=>{while(i.parent)i=KK.W.items[i.parent];return i.place};window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r}});
+/* Hier zählt nur das Antippen, das Malen prüft malen.mjs */await E(()=>{KK.D.tafel.mal=KK.D.staffelei.mal=undefined});await E(()=>{KK.R.setAnimationLoop(null);window.N=n=>Object.values(KK.W.items).find(i=>i.name===n);window.wo=i=>{while(i.parent)i=KK.W.items[i.parent];return i.place};window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r}});
 await E(()=>{KK.C2.ruheSek=0});z=await E(()=>Object.entries(KK.AUFGABEN).map(([n,l])=>[n,l.length,!!N(n),n&&N(n)&&wo(N(n))]));pruefe('Jede Hauptfigur hat mindestens 5 Aufgaben',z.every(x=>z.filter(y=>y[3]===x[3]).reduce((a,y)=>a+y[1],0)>=5&&x[2]),z);
 {const orte=await E(()=>Object.keys(KK.P));const mit=z.map(x=>x[3]);console.log('Orte ohne Auftraggeber:',orte.filter(o=>!mit.includes(o)).join()||'keine')}
 pruefe('Alle Texte in 5 Sprachen',await E(()=>Object.values(KK.AUFGABEN).flat().every(a=>['de','en','tr','ar','es'].every(s=>a.text[s]?.length>4))));

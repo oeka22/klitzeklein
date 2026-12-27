@@ -37,6 +37,9 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Kostüme, Statisten, Umkleideraum, Umzug | `kostuem umkleidebrille server` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
+| Aushelfen, Berufe | `rollen neu` |
+| Käufe, Preise | `kaufen admin` |
+| Malen | `malen brillenmalen` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -82,7 +85,12 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Nur eigene Figuren steuern, höchstens drei. Bewohner spricht man an, man schlüpft nicht in sie hinein
 - Gefundene Kostüme kann man nur tauschen, nie in den Kleiderschrank mitnehmen. Eigene sind gekauft oder geschenkt
 - Statisten: höchstens zehn, nicht spielbar, überall aufstellbar, bewegen sich nur ganz leicht
-- Berufe immer nur als Aushilfe
+- Berufe immer nur als Aushilfe, und nur in der passenden Berufskleidung. Die muss man erst finden (Spind im selben Ort) oder im eigenen Schrank haben. Neue Rolle: Eintrag in `JOBS`, Kostüm gleichen Namens in `KOST` und ein Versteck in `KOSTORT`, `tests/rollen.mjs` prüft das
+- Jeder Kauf fragt vorher nach (`kaufFrage`), auch in der Brille. Neue Käufe nur darüber, `tests/kaufen.mjs` sucht Abbuchungen ohne Nachfrage
+- Kostüme zum Behalten kosten mindestens 150 Münzen
+- Alle Preise und Regeln gehören ins Admin-Menü: Eintrag in `FELDER` (online.js), übernommen in `anwenden()`
+- Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
+- Kellnern ist ein Merkspiel: Bestellung zehn Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material

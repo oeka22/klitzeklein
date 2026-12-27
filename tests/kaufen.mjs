@@ -1,0 +1,18 @@
+// Jeder Kauf mit Sternen oder Münzen fragt vorher nach. Nein kostet nichts, Ja kauft genau einmal
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(390,780,false,{karte:1,kauf:1});const E=(f,a)=>p.evaluate(f,a);let z;
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r};KK.W.neu=0;KK.wahl(false);window.reich=()=>{KK.dispatch({t:'stern',n:900-(KK.W.sterne||0)},'still');KK.dispatch({t:'muenze',n:900-(KK.W.muenzen||0)},'still')};window.geld=()=>[KK.W.sterne||0,KK.W.muenzen||0]});
+z=await E(()=>{KK.wahl(true);run(10);reich();[...document.querySelectorAll('#staedte button')].find(b=>/Schneetal/.test(b.textContent)).click();run(3);return[!!KK.kaufO,geld(),document.getElementById('kauf')?.textContent,!!KK.W.frei?.schneetal]});
+await p.waitForTimeout(100);pruefe('Schneetal antippen kauft nicht, sondern fragt',z[0]&&z[1][0]===900&&/Schneetal freischalten\?/.test(z[2])&&/25|Sterne/.test(z[2])&&!z[3],z);
+await p.locator('#kauf button:has-text("Nein")').click();z=await E(()=>[!!KK.kaufO,!!document.getElementById('kauf'),geld()[0],Object.keys(KK.W.frei||{}).length]);pruefe('Nein: nichts gekauft, nichts bezahlt',!z[0]&&!z[1]&&z[2]===900&&z[3]===0,z);
+await E(()=>{[...document.querySelectorAll('#staedte button')].find(b=>/Schneetal/.test(b.textContent)).click();run(2)});await p.locator('#kauf button:has-text("Ja, freischalten")').click();z=await E(()=>[geld()[0],Object.keys(KK.W.frei||{}).length,!!document.getElementById('kauf')]);pruefe('Ja: einmal bezahlt und offen',z[0]<900&&z[1]===1&&!z[2],z);
+await E(()=>{KK.wahl(false);KK.hinein('home');run(20)});
+z=await E(()=>{const o={};const t=(n,f)=>{reich();const a=geld();try{f()}catch(e){o[n]='Fehler '+e.message;return}const m=!!KK.kaufO&&geld().join()===a.join();if(!m){o[n]=['fragt nicht',!!KK.kaufO,a,geld()];return}KK.kaufEnde(true);run(2);o[n]=geld().join()!==a.join()?'ok':['nicht gekauft',a,geld()]};
+ t('Tier',()=>KK.kaufen(Object.keys(KK.D).find(k=>KK.D[k].pet&&!Object.values(KK.W.items).some(i=>i.type===k))));t('Kostüm',()=>KK.kostKaufen('pirat'));t('Hut',()=>KK.hutKaufen(Object.keys(KK.HUTPREIS)[0]));t('Tauschen',()=>KK.tauschen(1));t('Fahrstuhl',()=>KK.liftKaufen());KK.hinein('home');run(10);t('Stockwerk',()=>KK.stockBauen(['schlaf','bad']));KK.hinein('home');run(10);t('Party',()=>KK.party());KK.partyEnde();t('Garten',()=>KK.grundKaufen('garten'));return o});
+pruefe('Tiere, Kostüme, Hüte, Tausch, Fahrstuhl, Stockwerk, Party, Garten fragen alle nach',Object.values(z).every(v=>v==='ok'),z);
+// Preise: kein Kostüm unter 150 Münzen, alles im Admin-Menü einstellbar
+z=await E(()=>{const p=Object.values(KK.KOST).map(k=>k.p),alt=KK.KOST.pirat.p;localStorage.setItem('klitzeklein-admin-config',JSON.stringify({kost_pirat:222,lift:7,hut_krone:99,kaufFrage:false,jobKleid:false,merkSek:4}));KK.anwenden();reich();const m=geld()[1];KK.W.kost={};KK.kostKaufen('pirat');const o=[Math.min(...p),alt,KK.KOST.pirat.p,KK.HUTPREIS.krone,!!KK.kaufO,m-geld()[1],KK.rolleDa('arzt'),KK.C2.merkSek,!!KK.W.kost.pirat];localStorage.removeItem('klitzeklein-admin-config');KK.anwenden();return[...o,KK.KOST.pirat.p]});
+pruefe('Kostüme kosten mindestens 150 Münzen und bleiben im Schrank, Preise und Regeln sind einstellbar',z[0]>=150&&z[2]===222&&z[3]===99&&!z[4]&&z[5]===222&&z[6]===true&&z[7]===4&&z[8]&&z[9]===z[1],z);
+// Kein Kauf im Code ohne Nachfrage
+const code=(await import('fs')).readFileSync('index.html','utf8'),ab=[...code.matchAll(/t:'(?:stern|muenze)',n:-/g)].map(m=>code.slice(Math.max(0,m.index-900),m.index)).filter(v=>!/kaufFrage\(/.test(v)&&!/PAPREIS/.test(v)).length;pruefe('Keine Abbuchung ohne Nachfrage im Code',ab===0,ab);
+await ende(b);

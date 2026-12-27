@@ -983,6 +983,50 @@ Kniestrümpfe|Knee socks|Diz çorabı|Calcetines altos|جوارب للركبة
 Lange Strümpfe|Long stockings|Uzun çorap|Medias largas|جوارب طويلة
 Stulpen|Leg warmers|Tozluk|Calentadores|مدفئات الساق
 Rüschenkleid|Frilly dress|Fırfırlı elbise|Vestido con volantes|فستان مكشكش
+Merk dir die Bestellung!|Remember the order!|Siparişi aklında tut!|¡Recuerda el pedido!|تذكّر الطلب!
+Was war bestellt?|What was ordered?|Ne sipariş edildi?|¿Qué han pedido?|ماذا طُلب؟
+Servieren|Serve|Servis yap|Servir|قدّم الطعام
+Das habe ich nicht bestellt!|That's not what I ordered!|Ben bunu istemedim!|¡No he pedido esto!|لم أطلب هذا!
+Mehr passt nicht auf den Tisch!|No more room on the table!|Masada yer kalmadı!|¡No cabe más en la mesa!|لا مكان على الطاولة!
+Zum Aushelfen brauchst du zuerst die Kleidung: {}. Such in den Spinden!|To help out you first need the outfit: {}. Look in the lockers!|Yardım etmek için önce kıyafet gerekli: {}. Dolaplara bak!|Para ayudar necesitas primero la ropa: {}. ¡Busca en las taquillas!|للمساعدة تحتاج أولاً إلى الملابس: {}. ابحث في الخزائن!
+Die Kleidung dafür trägt gerade {}. Zieh sie zuerst selbst an.|{} is wearing that outfit right now. Put it on yourself first.|O kıyafeti şu an {} giyiyor. Önce sen giy.|Esa ropa la lleva ahora {}. Póntela tú primero.|هذه الملابس يرتديها الآن {}. ارتدِها أنت أولاً.
+Kostüm {} kaufen?|Buy the {} costume?|{} kostümü alınsın mı?|¿Comprar el disfraz de {}?|هل تشتري زي {}؟
+{} kaufen?|Buy {}?|{} alınsın mı?|¿Comprar {}?|هل تشتري {}؟
+{} freischalten?|Unlock {}?|{} açılsın mı?|¿Desbloquear {}?|هل تفتح {}؟
+Platz für noch eine Figur kaufen?|Buy room for one more character?|Bir karakter yeri daha alınsın mı?|¿Comprar sitio para otro personaje?|هل تشتري مكانًا لشخصية أخرى؟
+Eine Party feiern?|Throw a party?|Parti yapılsın mı?|¿Hacer una fiesta?|هل تقيم حفلة؟
+Deinen Einkauf bezahlen?|Pay for your shopping?|Alışverişin ödensin mi?|¿Pagar tu compra?|هل تدفع ثمن مشترياتك؟
+Sterne gegen {} Münzen tauschen?|Swap stars for {} coins?|Yıldızlar {} jetonla değişilsin mi?|¿Cambiar estrellas por {} monedas?|هل تبدّل النجوم بـ {} عملات؟
+{} zurückholen?|Bring {} back?|{} geri getirilsin mi?|¿Traer de vuelta a {}?|هل تعيد {}؟
+Ein neues Stockwerk bauen?|Build a new floor?|Yeni bir kat yapılsın mı?|¿Construir un piso nuevo?|هل تبني طابقًا جديدًا؟
+Einen Fahrstuhl bauen?|Build a lift?|Asansör yapılsın mı?|¿Construir un ascensor?|هل تبني مصعدًا؟
+Alle Möbel „{}“ kaufen?|Buy all “{}” furniture?|Tüm “{}” mobilyaları alınsın mı?|¿Comprar todos los muebles «{}»?|هل تشتري كل أثاث «{}»؟
+Danach hast du noch {} Sterne.|You will have {} stars left.|Sonra {} yıldızın kalır.|Te quedarán {} estrellas.|سيبقى لديك {} نجوم.
+Danach hast du noch 1 Stern.|You will have 1 star left.|Sonra 1 yıldızın kalır.|Te quedará 1 estrella.|ستبقى لديك نجمة واحدة.
+Danach hast du noch {} Münzen.|You will have {} coins left.|Sonra {} jetonun kalır.|Te quedarán {} monedas.|سيبقى لديك {} عملات.
+Danach hast du noch 1 Münze.|You will have 1 coin left.|Sonra 1 jetonun kalır.|Te quedará 1 moneda.|ستبقى لديك عملة واحدة.
+Ja, kaufen|Yes, buy|Evet, al|Sí, comprar|نعم، اشترِ
+Ja, freischalten|Yes, unlock|Evet, aç|Sí, desbloquear|نعم، افتح
+Ja, feiern|Yes, party!|Evet, kutla|Sí, celebrar|نعم، احتفل
+Ja, bezahlen|Yes, pay|Evet, öde|Sí, pagar|نعم، ادفع
+Ja, tauschen|Yes, swap|Evet, değiştir|Sí, cambiar|نعم، بدّل
+Ja, zurückholen|Yes, bring back|Evet, geri getir|Sí, traer|نعم، أعده
+Ja, bauen|Yes, build|Evet, yap|Sí, construir|نعم، ابنِ
+Preis|Price|Fiyat|Precio|السعر
+Kreide|Chalk|Tebeşir|Tiza|طباشير
+Dicke Kreide|Thick chalk|Kalın tebeşir|Tiza gruesa|طباشير عريض
+Schwamm|Sponge|Sünger|Esponja|إسفنجة
+Buntstift|Coloured pencil|Boya kalemi|Lápiz de color|قلم تلوين
+Filzstift|Felt-tip pen|Keçeli kalem|Rotulador|قلم فلوماستر
+Pinsel|Paintbrush|Fırça|Pincel|فرشاة
+Sprühfarbe|Spray paint|Sprey boya|Pintura en espray|بخاخ ألوان
+Farbeimer|Paint bucket|Boya kovası|Cubo de pintura|دلو الألوان
+Radiergummi|Rubber|Silgi|Goma de borrar|ممحاة
+Herz|Heart|Kalp|Corazón|قلب
+Klein|Small|Küçük|Pequeño|صغير
+Mittel|Medium|Orta|Mediano|متوسط
+Groß|Large|Büyük|Grande|كبير
+Neues Blatt|New sheet|Yeni sayfa|Hoja nueva|ورقة جديدة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
