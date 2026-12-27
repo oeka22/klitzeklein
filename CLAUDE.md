@@ -31,7 +31,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Geändert | Tests |
 | --- | --- |
 | Kamera, Größe, Ansichten | `ebenen frontal anfang start karte figur vr` |
-| Hand, Rucksack, Wünsche, Aufgaben | `hand ablegen aufgaben leben` |
+| Hand, Rucksack, Wünsche, Aufgaben, Stoffe | `hand ablegen stoffe aufgaben leben` |
 | Karte, Orte, Auto | `karte anfang welt neu` |
 | Brille | `vr brille brillenspiele haende fahrstuhl` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
@@ -59,7 +59,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 9, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht, und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
-- Neuer Gegenstand: `def(...)`. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
+- Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
@@ -75,7 +75,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Umräumen und Einrichten nur auf eigenen Grundstücken. Andere Orte sind fest, dort bewegt man nur Gebrauchsgegenstände, und Fremdes bleibt dort
 - Nur eigene Figuren steuern, höchstens drei. Bewohner spricht man an, man schlüpft nicht in sie hinein
 - Berufe immer nur als Aushilfe
-- Nur Sterne und Münzen, keine Erfahrungspunkte
+- Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
+- Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
+- Jedes tragbare Ding verhält sich wie sein Material
 - Versteckt werden Bittys (Fantasiewesen), keine Puppen
 - Startsprache Englisch, Hauptfigur Liya
 - Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild

@@ -877,6 +877,11 @@ Mädchen|Girl|Kız|Chica|فتاة
 Junge|Boy|Erkek|Chico|فتى
 Neue Münzen gibt es hier in {} Min.|New coins here in {} min.|Burada yeni paralar {} dk. sonra.|Nuevas monedas aquí en {} min.|عملات جديدة هنا بعد {} دقيقة.
 Spielen kannst du immer!|You can always play!|Her zaman oynayabilirsin!|¡Siempre puedes jugar!|يمكنك اللعب دائمًا!
+Wackelpudding|Jelly|Jöle|Gelatina|جيلي
+Squishy|Squishy|Squishy|Squishy|سكويشي
+Wasserglas|Glass of water|Su bardağı|Vaso de agua|كوب ماء
+Handy|Phone|Telefon|Móvil|هاتف
+Taschenlampe|Torch|El feneri|Linterna|مصباح يدوي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
