@@ -847,6 +847,20 @@ Das hast du im Rucksack! Tippe {} an.|You have it in your backpack! Tap {}.|Bu s
 Das hast du dabei. Geh damit zu {}.|You have it with you. Take it to {}.|Yanında var. Şuna götür: {}.|Lo llevas contigo. Llévaselo a {}.|إنه معك. خذه إلى {}.
 {} wünscht sich: {}.|{} would like: {}.|{} şunu istiyor: {}.|{} quiere: {}.|{} يريد: {}.
 Nicht mehr merken|Forget it|Unut|Olvidarlo|انسَ الأمر
+Klar|Clear|Berrak|Claro|صافٍ
+Kulleraugen|Big round eyes|Kocaman gözler|Ojos redondos|عيون مستديرة
+Mandelaugen|Almond eyes|Badem gözler|Ojos almendrados|عيون لوزية
+Verträumt|Dreamy|Hayalperest|Soñador|حالم
+Sanft|Gentle|Nazik|Dulce|لطيف
+Knopfaugen|Button eyes|Düğme gözler|Ojos de botón|عيون كالأزرار
+Frech|Cheeky|Yaramaz|Travieso|مشاكس
+Sommersprossen|Freckles|Çilli|Pecas|نمش
+Mund|Mouth|Ağız|Boca|الفم
+Grinsend|Grinning|Sırıtan|Sonriente|مبتسم بمكر
+Zahnlücke|Tooth gap|Eksik diş|Diente caído|سن ناقصة
+Katzenmund|Cat mouth|Kedi ağzı|Boca de gato|فم قطة
+Schmollend|Pouting|Somurtkan|Enfurruñado|عابس
+Zunge raus|Tongue out|Dil dışarı|Lengua fuera|لسان للخارج
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

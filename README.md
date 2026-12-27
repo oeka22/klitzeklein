@@ -34,7 +34,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Zimmeransicht:** die Kamera steht an der offenen Vorderwand, das Zimmer füllt das ganze Bild. Am Handy zieht man seitlich, die Kamera folgt der eigenen Figur
 - **Sprache:** startet auf Englisch, umschaltbar auf der Startseite und unter „Mehr“
 - **Zurück:** der gelbe Pfeil neben dem Ortsnamen führt eine Ebene hinaus, wie Herauszoomen
-- **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf
+- **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf. Acht Gesichter und acht Münder lassen sich frei mischen
 - **Einrichten:** nur im eigenen Zuhause. Alle anderen Orte sind fest gebaut, dort bewegt man Gebrauchsgegenstände (Vasen, Kisten, Einkaufswagen, Aufgabendinge) und alles, was man selbst mitgebracht oder gekauft hat
 - **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
 - **In die Hand:** Kleine Dinge antippen und „In die Hand“ wählen, oder im Rucksack antippen. Die Figur trägt sie sichtbar und gibt sie von selbst ab, sobald sie bei jemandem steht, der sie haben möchte. Nimmt sie etwas Neues, wandert das Alte in den Rucksack
