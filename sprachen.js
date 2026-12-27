@@ -882,6 +882,81 @@ Squishy|Squishy|Squishy|Squishy|سكويشي
 Wasserglas|Glass of water|Su bardağı|Vaso de agua|كوب ماء
 Handy|Phone|Telefon|Móvil|هاتف
 Taschenlampe|Torch|El feneri|Linterna|مصباح يدوي
+Monster|Monster|Canavar|Monstruo|وحش
+Pirat|Pirate|Korsan|Pirata|قرصان
+Zauberer|Wizard|Büyücü|Mago|ساحر
+Astronaut|Astronaut|Astronot|Astronauta|رائد فضاء
+Ninja|Ninja|Ninja|Ninja|نينجا
+Hai|Shark|Köpek balığı|Tiburón|قرش
+Kürbis|Pumpkin|Bal kabağı|Calabaza|يقطينة
+König|King|Kral|Rey|ملك
+Feuerwehr|Firefighter|İtfaiyeci|Bombero|إطفائي
+Kellner|Waiter|Garson|Camarero|نادل
+Friseur|Hairdresser|Kuaför|Peluquero|حلاق
+Rettungsschwimmer|Lifeguard|Cankurtaran|Socorrista|منقذ سباحة
+Hotelpage|Bellhop|Otel görevlisi|Botones|عامل فندق
+Skianzug|Ski suit|Kayak kıyafeti|Traje de esquí|بدلة تزلج
+Tierpflege|Animal care|Hayvan bakıcısı|Cuidador de animales|رعاية الحيوانات
+Fußballer|Footballer|Futbolcu|Futbolista|لاعب كرة قدم
+Heldenmaske|Hero mask|Kahraman maskesi|Máscara de héroe|قناع البطل
+Monsterkapuze|Monster hood|Canavar başlığı|Capucha de monstruo|قلنسوة الوحش
+Piratenhut|Pirate hat|Korsan şapkası|Sombrero pirata|قبعة القرصان
+Zauberhut|Wizard hat|Büyücü şapkası|Sombrero de mago|قبعة الساحر
+Astronautenhelm|Astronaut helmet|Astronot kaskı|Casco de astronauta|خوذة رائد الفضاء
+Ninjamaske|Ninja mask|Ninja maskesi|Máscara ninja|قناع النينجا
+Roboterhelm|Robot helmet|Robot kaskı|Casco de robot|خوذة الروبوت
+Haikapuze|Shark hood|Köpek balığı başlığı|Capucha de tiburón|قلنسوة القرش
+Kürbishut|Pumpkin hat|Bal kabağı şapkası|Gorro de calabaza|قبعة اليقطين
+Feuerwehrhelm|Fire helmet|İtfaiyeci kaskı|Casco de bombero|خوذة الإطفائي
+Stirnspiegel|Head mirror|Alın aynası|Espejo frontal|مرآة الجبين
+Sonnenbrille|Sunglasses|Güneş gözlüğü|Gafas de sol|نظارة شمسية
+Pagenkappe|Bellhop cap|Otel görevlisi şapkası|Gorra de botones|قبعة عامل الفندق
+Skimütze mit Brille|Ski hat with goggles|Gözlüklü kayak beresi|Gorro de esquí con gafas|قبعة تزلج مع نظارة
+Katzenohren|Cat ears|Kedi kulakları|Orejas de gato|آذان قطة
+Kostüm|Costume|Kostüm|Disfraz|زي
+Kostümkiste|Costume chest|Kostüm sandığı|Baúl de disfraces|صندوق الأزياء
+Müllcontainer|Dumpster|Çöp konteyneri|Contenedor de basura|حاوية قمامة
+Spind|Locker|Dolap|Taquilla|خزانة
+Gefunden: {}! Zieh es auf jemanden oder tippe es an.|Found: {}! Drag it onto someone or tap it.|Bulundu: {}! Birinin üstüne sürükle ya da dokun.|¡Encontrado: {}! Arrástralo sobre alguien o tócalo.|وجدت: {}! اسحبه على شخص أو المسه.
+Hier ist gerade nichts drin.|Nothing in here right now.|Şu an içi boş.|Ahora no hay nada dentro.|لا شيء هنا الآن.
+{} hängt jetzt in deinem Kleiderschrank.|In your wardrobe now: {}.|Artık dolabında: {}.|Ahora en tu armario: {}.|أصبح في خزانتك: {}.
+Mehr als zehn Statisten gehen nicht.|You can have up to ten extras.|En fazla on figüran olabilir.|Puedes tener hasta diez extras.|يمكنك الحصول على عشرة كومبارس كحد أقصى.
+Statist|Extra|Figüran|Extra|كومبارس
+Neuer Statist|New extra|Yeni figüran|Nuevo extra|كومبارس جديد
+Statisten: {} von {}. Stell sie auf, wo du willst.|Extras: {} of {}. Place them wherever you like.|Figüranlar: {} / {}. İstediğin yere koy.|Extras: {} de {}. Colócalos donde quieras.|الكومبارس: {} من {}. ضعهم حيث تشاء.
+Selbst anziehen|Put it on|Kendin giy|Ponérmelo|ارتدِه أنت
+Umkleideraum|Dressing room|Giyinme odası|Vestuario|غرفة الملابس
+Ausziehen|Take off|Çıkar|Quitar|اخلعه
+Kostüm ausziehen|Take off costume|Kostümü çıkar|Quitar disfraz|اخلع الزي
+Schau mal, wie ich aussehe!|Look at me!|Bak nasıl görünüyorum!|¡Mira qué pinta tengo!|انظر كيف أبدو!
+Steht mir das?|Does it suit me?|Bana yakıştı mı?|¿Me queda bien?|هل يناسبني؟
+So wollte ich schon immer aussehen!|I always wanted to look like this!|Hep böyle görünmek istemiştim!|¡Siempre quise verme así!|لطالما أردت أن أبدو هكذا!
+Super!|Great!|Harika!|¡Genial!|رائع!
+Kostüme im Kleiderschrank|Costumes in your wardrobe|Dolabındaki kostümler|Disfraces en tu armario|الأزياء في خزانتك
+Kostüme gibt es im Shop oder versteckt in Kisten, Spinden und Müllcontainern.|Find costumes in the shop or hidden in chests, lockers and dumpsters.|Kostümler mağazada ya da sandık, dolap ve çöp konteynerlerinde saklı.|Hay disfraces en la tienda o escondidos en baúles, taquillas y contenedores.|الأزياء في المتجر أو مخبأة في الصناديق والخزائن وحاويات القمامة.
+Kostüme für deinen Kleiderschrank|Costumes for your wardrobe|Dolabın için kostümler|Disfraces para tu armario|أزياء لخزانتك
+Kopfteil ab|Hat off|Başlığı çıkar|Quitar gorro|انزع غطاء الرأس
+Wieder ganz du!|Back to being you!|Yine kendin oldun!|¡Otra vez tú!|عدت كما أنت!
+Zieh etwas auf die Figur!|Drag something onto the figure!|Karakterin üstüne bir şey sürükle!|¡Arrastra algo sobre la figura!|اسحب شيئًا على الشخصية!
+In der Brille ziehst du dich am schönsten im Umkleideraum um.|In the headset, the dressing room is the best place to change.|Gözlükte en güzeli giyinme odasında giyinmek.|Con las gafas, lo mejor es cambiarse en el vestuario.|مع النظارة، غرفة الملابس أفضل مكان لتبديل الثياب.
+Spiel-ID: {}|Game ID: {}|Oyun kimliği: {}|ID de juego: {}|معرّف اللعبة: {}
+Bei Fragen oder Problemen gib diese ID an. Sie gehört nur zu diesem Gerät.|Give this ID if you need help. It belongs to this device only.|Yardım gerekirse bu kimliği söyle. Yalnızca bu cihaza aittir.|Indica este ID si necesitas ayuda. Es solo de este dispositivo.|اذكر هذا المعرّف عند طلب المساعدة. يخص هذا الجهاز فقط.
+Kopieren|Copy|Kopyala|Copiar|نسخ
+Kopiert!|Copied!|Kopyalandı!|¡Copiado!|تم النسخ!
+Auf ein anderes Gerät umziehen|Move to another device|Başka cihaza taşı|Pasar a otro dispositivo|الانتقال إلى جهاز آخر
+Umzugscode holen|Get moving code|Taşıma kodu al|Obtener código|احصل على رمز النقل
+Als Datei sichern|Save as file|Dosya olarak kaydet|Guardar como archivo|احفظ كملف
+Datei laden|Load file|Dosya yükle|Cargar archivo|تحميل ملف
+Dein Umzugscode: {}. Er gilt sieben Tage und genau einmal.|Your moving code: {}. Valid for seven days, one time only.|Taşıma kodun: {}. Yedi gün ve yalnızca bir kez geçerli.|Tu código: {}. Vale siete días y una sola vez.|رمز النقل: {}. صالح سبعة أيام ولمرة واحدة.
+Umzugscode eingeben|Enter moving code|Taşıma kodunu gir|Introduce el código|أدخل رمز النقل
+Gefunden: {} mit {} Sternen. Dein jetziges Spiel auf diesem Gerät wird ersetzt.|Found: {} with {} stars. Your current game on this device will be replaced.|Bulundu: {}, {} yıldız. Bu cihazdaki oyunun yerine geçecek.|Encontrado: {} con {} estrellas. Reemplazará tu partida en este dispositivo.|وُجد: {} مع {} نجوم. سيحل محل لعبتك على هذا الجهاز.
+Ja, umziehen|Yes, move|Evet, taşı|Sí, pasar|نعم، انقل
+Umzug geschafft! Dein Spiel ist jetzt hier.|Done! Your game is here now.|Taşındı! Oyunun artık burada.|¡Listo! Tu partida ya está aquí.|تم! لعبتك هنا الآن.
+Gerade zu viele Versuche. Probier es später noch einmal.|Too many tries. Please try again later.|Çok fazla deneme. Sonra tekrar dene.|Demasiados intentos. Prueba más tarde.|محاولات كثيرة. حاول لاحقًا.
+Diesen Umzugscode gibt es nicht oder nicht mehr.|This code does not exist or was already used.|Bu kod yok ya da kullanılmış.|Este código no existe o ya se usó.|هذا الرمز غير موجود أو مستخدم.
+Das hat nicht geklappt. Bitte prüfe das Internet.|That did not work. Please check your internet.|Olmadı. Lütfen interneti kontrol et.|No funcionó. Revisa tu internet.|لم ينجح ذلك. تحقق من الإنترنت.
+Dein Umzugscode wird vorbereitet …|Preparing your moving code …|Taşıma kodun hazırlanıyor …|Preparando tu código …|يتم تجهيز رمز النقل …
+Das ist kein Spielstand von Itty Bitty World.|This is not an Itty Bitty World save.|Bu bir Itty Bitty World kaydı değil.|Esto no es una partida de Itty Bitty World.|هذا ليس حفظًا للعبة Itty Bitty World.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

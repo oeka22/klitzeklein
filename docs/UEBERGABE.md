@@ -13,7 +13,8 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Qu
 - **Figuren:** bis zu drei eigene, Outfits, Gefühle, fünf Altersstufen, Auswahl beim ersten Start
 - **Bewohner:** Berufe, Wünsche, 82 Aufgaben, Freundebuch
 - **Sammeln und Spielen:** Sterne, Münzen, Bittys, Kochbuch, Post, Elfmeter, Angeln, Tiere, Aushelfen, geheime Räume, Party
-- **Technik:** fünf Sprachen, Rückgängig, Admin mit Codes, Geschenken und Eventday, Supabase vorbereitet
+- **Kostüme und Statisten:** 21 Kostüme in Verstecken, Umkleideraum, bis zu zehn Statisten
+- **Technik:** Spiel-ID, Umzug per Datei oder Code, fünf Sprachen, Rückgängig, Admin mit Codes, Geschenken und Eventday, Supabase vorbereitet
 
 ## Zuletzt gemacht (26. Dezember)
 
@@ -29,7 +30,9 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Qu
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
-- [ ] Am echten Handy prüfen: Drehen ins Querformat, Autofahrt, Ton
+- [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
+- [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei
+- [ ] Am echten Handy prüfen: Umzug als Datei, Drehen ins Querformat, Autofahrt, Ton
 - [ ] Rückmeldung des Nutzers zum Ablegen in der Sicht der Figur (Sprung zum Lagerfeuer ließ sich dort nicht nachstellen)
 - [ ] Beispiel-Event „Happy New Year“ (31.12.2026 bis 1.1.2027) steht in `config.json` und gilt für alle. Behalten oder löschen?
 - [ ] Repository und Adresse heißen noch `klitzeklein`. Umbenennen ändert die Spieladresse, und weil Spielstände an der Adresse hängen, vorher überlegen. Bisher nicht entschieden

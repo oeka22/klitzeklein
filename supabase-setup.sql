@@ -4,7 +4,7 @@
 --         3. Projekt-URL und anon/publishable Key in admin.html unter "Server" eintragen,
 --            die erzeugte config.json ins Repository legen
 -- Spieler haben kein Konto: nur eine zufällige Kennung mit Geheimnis. Tabellen sind für sie gesperrt,
--- sie erreichen nur die zwei Funktionen kk_melden und kk_einloesen.
+-- sie erreichen nur die Funktionen kk_melden, kk_einloesen, kk_umzug_ablegen und kk_umzug_holen.
 
 create table if not exists public.kk_admins (uid uuid primary key);
 create table if not exists public.kk_config (id int primary key default 1 check (id = 1), data jsonb not null default '{}', updated_at timestamptz not null default now());
@@ -62,6 +62,47 @@ begin
   insert into public.kk_einloesungen (code, spieler, name) values (c.code, p_id, s.name);
   return jsonb_build_object('art', c.art, 'wert', c.wert);
 end $$;
+
+-- Umzug auf ein anderes Gerät: Spielstand (gepackt) unter einem Zufallscode, sieben Tage, genau einmal abholbar.
+-- Gespeichert wird nur die Prüfsumme des Codes.
+create table if not exists public.kk_umzug (code_hash text primary key, daten text not null, erstellt timestamptz not null default now());
+create table if not exists public.kk_umzug_zaehler (minute timestamptz primary key, abgelegt int not null default 0, daneben int not null default 0);
+
+create or replace function public.kk_umzug_ablegen(p_daten text) returns text language plpgsql security definer set search_path = '' as $$
+declare abc text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; b bytea; c text := ''; i int; x int; n int;
+begin
+  if p_daten is null or length(p_daten) < 40 or length(p_daten) > 700000 or p_daten !~ '^[A-Za-z0-9+/=]+$' then raise exception 'ungültig'; end if;
+  delete from public.kk_umzug where erstellt < now() - interval '7 days';
+  delete from public.kk_umzug_zaehler where minute < now() - interval '1 day';
+  insert into public.kk_umzug_zaehler as z (minute, abgelegt) values (date_trunc('minute', now()), 1) on conflict (minute) do update set abgelegt = z.abgelegt + 1 returning z.abgelegt into n;
+  if n > 30 or (select count(*) from public.kk_umzug) >= 3000 then raise exception 'zu viele Umzüge'; end if;
+  while length(c) < 8 loop
+    b := sha256(uuid_send(gen_random_uuid()) || uuid_send(gen_random_uuid()));
+    for i in 0..31 loop x := get_byte(b, i); if x < 248 and length(c) < 8 then c := c || substr(abc, x % 31 + 1, 1); end if; end loop;
+  end loop;
+  c := substr(c, 1, 4) || '-' || substr(c, 5, 4);
+  insert into public.kk_umzug (code_hash, daten) values (encode(sha256(convert_to(c, 'UTF8')), 'hex'), p_daten);
+  return c;
+end $$;
+
+create or replace function public.kk_umzug_holen(p_code text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare d text; n int;
+begin
+  select daneben into n from public.kk_umzug_zaehler where minute = date_trunc('minute', now());
+  if coalesce(n, 0) >= 40 then return jsonb_build_object('fehler', 'spaeter'); end if;
+  delete from public.kk_umzug where code_hash = encode(sha256(convert_to(coalesce(p_code,''), 'UTF8')), 'hex') and erstellt > now() - interval '7 days' returning daten into d;
+  if d is null then
+    insert into public.kk_umzug_zaehler as z (minute, daneben) values (date_trunc('minute', now()), 1) on conflict (minute) do update set daneben = z.daneben + 1;
+    return jsonb_build_object('fehler', 'gibtsnicht');
+  end if;
+  return jsonb_build_object('daten', d);
+end $$;
+
+alter table public.kk_umzug enable row level security;
+alter table public.kk_umzug_zaehler enable row level security;
+revoke all on public.kk_umzug, public.kk_umzug_zaehler from anon, authenticated;
+revoke all on function public.kk_umzug_ablegen(text), public.kk_umzug_holen(text) from public;
+grant execute on function public.kk_umzug_ablegen(text), public.kk_umzug_holen(text) to anon, authenticated;
 
 alter table public.kk_admins enable row level security;
 alter table public.kk_config enable row level security;

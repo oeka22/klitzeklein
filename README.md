@@ -58,6 +58,14 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus, heranziehen vergrößert. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.
 
+## Kostüme, Statisten, Umzug
+
+- **Kostüme:** 21 Stück, versteckt in Kostümkisten, Spinden und Müllcontainern. Antippen öffnet, dann auf sich oder einen Bewohner ziehen. Bewohner sehen nach dem Ausziehen wieder aus wie vorher. Bei der eigenen Figur bleibt die alte Kleidung am Fundort liegen. Eigene Kostüme gibt es im Shop oder mit der Post
+- **Umkleideraum:** schwebende Bühne mit Regal, Podest und Kleiderstange, am Handy, am PC und in der Brille
+- **Statisten:** bis zu zehn, unter „Figur“ → „Figuren“
+- **Spiel-ID:** steht unter „Mehr“ und in der Spielerliste der Verwaltung
+- **Umzug:** als Datei immer, mit Umzugscode nur mit eingerichtetem Supabase (`supabase-setup.sql` erneut ausführen). Ein Code gilt sieben Tage und genau einmal
+
 ## Verwaltung
 
 `admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „Itty Bitty World“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.

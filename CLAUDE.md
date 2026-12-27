@@ -34,6 +34,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Hand, Rucksack, Wünsche, Aufgaben, Stoffe | `hand ablegen stoffe aufgaben leben` |
 | Karte, Orte, Auto | `karte anfang welt neu` |
 | Brille | `vr brille brillenspiele haende fahrstuhl` |
+| Kostüme, Statisten, Umkleideraum, Umzug | `kostuem umkleidebrille server` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -56,11 +57,12 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 ## Regeln im Code
 
 - Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
-- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 9, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
+- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 10, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht, und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
+- Kostüme: `KOST` (Aussehen), `Kz` (Kopfteile), `KOSTORT` (Verstecke). Ein Kostüm liegt als `look.an` über der eigenen Kleidung, nie `look` selbst überschreiben. Neues Kopfteil auch in `STOFF`
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
@@ -74,6 +76,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 
 - Umräumen und Einrichten nur auf eigenen Grundstücken. Andere Orte sind fest, dort bewegt man nur Gebrauchsgegenstände, und Fremdes bleibt dort
 - Nur eigene Figuren steuern, höchstens drei. Bewohner spricht man an, man schlüpft nicht in sie hinein
+- Gefundene Kostüme kann man nur tauschen, nie in den Kleiderschrank mitnehmen. Eigene sind gekauft oder geschenkt
+- Statisten: höchstens zehn, nicht spielbar, überall aufstellbar, bewegen sich nur ganz leicht
 - Berufe immer nur als Aushilfe
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte

@@ -61,3 +61,9 @@ export const events=()=>{const l=lies(KV,null);return(l??datei.events??[]).map(p
 export const setzeEvents=l=>schreib(KV,l);
 export const heuteISO=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 export const eventStand=(e,h=heuteISO())=>h<e.von?'geplant':h>e.bis?'vorbei':'läuft';
+
+/* ---- Spiel-ID für Rückfragen: kurz, eindeutig, aus der zufälligen Kennung abgeleitet, verrät nichts über das Geheimnis ---- */
+export const kennung=id=>{let n=BigInt('0x'+String(id).replace(/[^0-9a-f]/gi,'').slice(0,12)||'0'),s='';for(let i=0;i<9;i++){s=ABC[Number(n%31n)]+s;n/=31n}return'IBW-'+s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6)};
+/* ---- Umzug: Spielstand für sieben Tage hinterlegen, genau einmal abholen ---- */
+export const umzugAblegen=async daten=>{const c=await rpc('kk_umzug_ablegen',{p_daten:daten});if(typeof c!=='string')throw new Error('Umzug');return c};
+export const umzugAbholen=async code=>{const c=norm(code);if(c.replace(/-/g,'').length!==8)return{fehler:'gibtsnicht'};return await rpc('kk_umzug_holen',{p_code:c})};
