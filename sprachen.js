@@ -861,6 +861,22 @@ Zahnlücke|Tooth gap|Eksik diş|Diente caído|سن ناقصة
 Katzenmund|Cat mouth|Kedi ağzı|Boca de gato|فم قطة
 Schmollend|Pouting|Somurtkan|Enfurruñado|عابس
 Zunge raus|Tongue out|Dil dışarı|Lengua fuera|لسان للخارج
+Seitenscheitel|Side parting|Yandan ayrık|Raya al lado|فرق جانبي
+Kurzschnitt|Buzz cut|Kısa kesim|Corte rapado|قصة قصيرة
+Wuschelkopf|Messy hair|Dağınık saç|Pelo revuelto|شعر منفوش
+Tolle|Quiff|Kabarık perçem|Tupé|غرّة مرفوعة
+Irokese|Mohawk|Mohikan|Cresta|موهوك
+Afro|Afro|Afro|Afro|أفرو
+Trikot|Football shirt|Forma|Camiseta de fútbol|قميص كرة قدم
+Karohemd|Checked shirt|Kareli gömlek|Camisa de cuadros|قميص كاروهات
+Jacke|Jacket|Ceket|Chaqueta|سترة
+Dino-Hoodie|Dino hoodie|Dino kapüşonlu|Sudadera de dino|هودي ديناصور
+Kappe|Cap|Şapka|Gorra|قبعة رياضية
+Bart|Beard|Sakal|Barba|لحية
+Mädchen|Girl|Kız|Chica|فتاة
+Junge|Boy|Erkek|Chico|فتى
+Neue Münzen gibt es hier in {} Min.|New coins here in {} min.|Burada yeni paralar {} dk. sonra.|Nuevas monedas aquí en {} min.|عملات جديدة هنا بعد {} دقيقة.
+Spielen kannst du immer!|You can always play!|Her zaman oynayabilirsin!|¡Siempre puedes jugar!|يمكنك اللعب دائمًا!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

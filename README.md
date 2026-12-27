@@ -11,7 +11,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Ansicht:** im Puppenhaus immer von vorn. Zwischen Ortsauswahl, Karte, Gebäude und Zimmer wechselt man nur durch Hinein- und Herauszoomen (Mausrad oder zwei Finger, in der Brille Stick vor und zurück). Ein Zimmer oder eine Tür antippen geht auch
 - **Meine Figur:** ist in jedem Ort dabei (roter Pfeil). Ein Tipp auf den Boden schickt sie los, ohne Auswahl. Andere Figuren lassen sich nur ziehen, Antippen heißt ansprechen. Ausgewählt werden nur Gegenstände und Tiere
 - **Aufgaben lösen:** „!“ = hat eine Aufgabe. Gesuchtes antippen, dann nimmt die Figur es in die Hand. Danach den Auftraggeber (grünes ✓) antippen, sie bringt es hin
-- **Start:** Titelbild mit lebender Karte. „Spielen“ führt direkt dorthin, wo man zuletzt war. Beim ersten Mal wählt man mit Pfeilen aus acht Figuren und gibt ihr einen Namen, danach zeigt Oma Rosi die Steuerung
+- **Start:** Titelbild mit lebender Karte. „Spielen“ führt direkt dorthin, wo man zuletzt war. Beim ersten Mal wählt man mit Pfeilen aus zehn Figuren (fünf Mädchen, fünf Jungen) und gibt ihr einen Namen, danach zeigt Oma Rosi die Steuerung
 - **Freundebuch:** gelöste Aufgaben bringen Herzen. Bei drei und fünf Herzen gibt es Sterne. Ein Porträt antippen führt zu der Person
 - **Kamera:** Fotos mit Rahmen, Posen und Filme bis 15 Sekunden. Alles bleibt auf dem Gerät, bis man selbst teilt
 - **Himmel und Musik:** Tag, Abend, Nacht und Regen wechseln von selbst, die Musik wird im Spiel erzeugt und ist je Ort anders. Beides unter „Mehr“ einstellbar
@@ -25,7 +25,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Eigene Figuren:** eine zu Beginn, zwei weitere Plätze für 10 und 20 Sterne. Nur sie lassen sich gestalten
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
 - **Bittys:** dreizehn kleine Fantasiewesen verstecken sich in Büschen, Kartons und hohlen Bäumen. Gefundene kann man mitnehmen und zu Hause aufstellen
-- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen
+- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen. Spielen geht immer, Münzen gibt es je Spiel höchstens sechs in zehn Minuten (im Admin-Menü einstellbar)
 - **Geheime Räume:** in fünf Gebäuden steckt ein seltsames Ding. Dreimal antippen öffnet ein verstecktes Zimmer, Hinweise stehen im Freundebuch
 - **Eventday:** im Admin-Menü mit Datum, Motto und Geschenk planen, mit Historie. An diesen Tagen ist die Welt geschmückt, und jeder bekommt einmal das Geschenk. Für alle Spieler: `config.json` herunterladen und im Repository ersetzen
 - **Quatsch:** Gummihuhn, Pupskissen, Froschkönig, Tanzkaktus und mehr reagieren beim Antippen, Figuren in der Nähe lachen mit
@@ -34,7 +34,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Zimmeransicht:** die Kamera steht an der offenen Vorderwand, das Zimmer füllt das ganze Bild. Am Handy zieht man seitlich, die Kamera folgt der eigenen Figur
 - **Sprache:** startet auf Englisch, umschaltbar auf der Startseite und unter „Mehr“
 - **Zurück:** der gelbe Pfeil neben dem Ortsnamen führt eine Ebene hinaus, wie Herauszoomen
-- **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf. Acht Gesichter und acht Münder lassen sich frei mischen
+- **Umkleide:** eigene Bühne mit Vorschaubildern für Haare, Kleidung und Gesicht, dazu ein Überraschungsknopf. Mädchen oder Junge, acht Gesichter und acht Münder, Frisuren und Kleidung lassen sich frei mischen
 - **Einrichten:** nur im eigenen Zuhause. Alle anderen Orte sind fest gebaut, dort bewegt man Gebrauchsgegenstände (Vasen, Kisten, Einkaufswagen, Aufgabendinge) und alles, was man selbst mitgebracht oder gekauft hat
 - **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
 - **In die Hand:** Kleine Dinge antippen und „In die Hand“ wählen, oder im Rucksack antippen. Die Figur trägt sie sichtbar und gibt sie von selbst ab, sobald sie bei jemandem steht, der sie haben möchte. Nimmt sie etwas Neues, wandert das Alte in den Rucksack
