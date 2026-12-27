@@ -957,6 +957,7 @@ Diesen Umzugscode gibt es nicht oder nicht mehr.|This code does not exist or was
 Das hat nicht geklappt. Bitte prüfe das Internet.|That did not work. Please check your internet.|Olmadı. Lütfen interneti kontrol et.|No funcionó. Revisa tu internet.|لم ينجح ذلك. تحقق من الإنترنت.
 Dein Umzugscode wird vorbereitet …|Preparing your moving code …|Taşıma kodun hazırlanıyor …|Preparando tu código …|يتم تجهيز رمز النقل …
 Das ist kein Spielstand von Itty Bitty World.|This is not an Itty Bitty World save.|Bu bir Itty Bitty World kaydı değil.|Esto no es una partida de Itty Bitty World.|هذا ليس حفظًا للعبة Itty Bitty World.
+Normale Ansicht|Normal view|Normal görünüm|Vista normal|العرض العادي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

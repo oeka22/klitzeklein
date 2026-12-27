@@ -1,0 +1,22 @@
+// Zwei-Finger-Zoom am Handy: Seite bleibt gleich groß, immer zurück zur Ausgangssicht; Ablegen-Knopf
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(390,780,false);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);let z;
+const c=await p.context().newCDPSession(p);await c.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+const kneif=async(m,a,e,m2=m)=>{const P=d=>[{x:m[0]-d,y:m[1],id:1},{x:m2[0]+d,y:m2[1],id:2}];await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:P(a)});for(let i=1;i<=8;i++){await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:P(a+(e-a)*i/8)});await W(30)}await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await W(500)};
+await E(()=>{KK.W.neu=0;KK.R.setAnimationLoop(null);KK.R.render=()=>{};window.run=n=>{for(let i=0;i<n;i++)KK.step(.05)};setInterval(()=>KK.step(.05),50);KK.hinein('strand')});await W(1800);await E(()=>KK.blaseZu());
+const st=()=>E(()=>({d:KK.orbT.d,x:KK.orbT.t.x,y:KK.orbT.t.y,s:visualViewport.scale,g:!document.getElementById('ganz').hidden,ort:KK.place,mode:KK.mode}));
+const v0=await st();pruefe('Am Anfang kein Knopf „Normale Ansicht“',!v0.g,v0);
+await kneif([195,400],40,95);z=await st();pruefe('Hineinzoomen: Spiel näher, Seite gleich groß, Knopf da',z.d<v0.d*.93&&z.s===1&&z.g,[v0,z]);
+await p.click('#ganz');await W(300);z=await st();pruefe('„Normale Ansicht“ stellt die Ausgangssicht her',Math.abs(z.d-v0.d)<.02&&Math.abs(z.x-v0.x)<.05&&Math.abs(z.y-v0.y)<.05&&!z.g,[v0,z]);
+for(const[n,q]of[['Leiste unten',[195,735]],['Knopf oben',[110,36]]]){await kneif(q,15,100);z=await st();pruefe('Zoomen auf '+n+' vergrößert nicht die Seite',z.s===1,z)}
+await kneif([195,735],20,60,[195,500]);z=await st();pruefe('Ein Finger auf der Leiste, einer im Bild',z.s===1,z);
+z=await E(()=>{const f=[];for(const e of document.querySelectorAll('*')){const t=getComputedStyle(e).touchAction;if(t==='auto'||t==='manipulation'||/pinch/.test(t))f.push(e.tagName+'#'+e.id)}return f});pruefe('Nirgends Seitenzoom erlaubt',!z.length,z);
+for(const s of['mehr','tasche','figur']){await E(s=>KK.openSheet(s),s);await W(250);await kneif([195,600],20,90);z=await st();pruefe('Zoomen im Menü '+s,z.s===1&&await E(()=>[...document.querySelectorAll('#sheet input')].every(i=>parseFloat(getComputedStyle(i).fontSize)>=16)),z)}await E(()=>KK.openSheet(null));
+// Draußen: nah am vorderen Rand, Figur ganz im freien Bild, auch im Querformat und mit Menü; herausgezoomt der ganze Ort
+await E(()=>{KK.R.render=()=>{};KK.dispatch({t:'world',k:'frei',v:{garten:true}},'still')});
+for(const[w,h]of[[390,780],[844,390]]){await p.setViewportSize({width:w,height:h});await W(900);const f=[];for(const o of['platz','garten','strand','wald','sport','schwimmbad','winter']){const q=await E(o=>{KK.zurKarte();run(30);KK.hinein(o);run(60);KK.blaseZu();const i=KK.ich(),k=KK.wp(KK.V[i.id]),t=k.clone().setY(k.y+1.3);KK.cam.updateMatrixWorld();const a=k.project(KK.cam),b=t.project(KK.cam);return[o,i.place===o,+a.x.toFixed(2),+a.y.toFixed(2),+b.y.toFixed(2),+KK.cam.position.z.toFixed(1)]},o);if(!q[1]||Math.abs(q[2])>.9||q[4]>.85||q[4]<-.35||q[4]-q[3]<.28||q[5]>7.5)f.push(q)}pruefe(`Draußen nah dran ${w}x${h}`,!f.length,f)}
+await p.setViewportSize({width:390,height:780});await W(900);z=await E(()=>{KK.zurKarte();run(30);KK.hinein('platz');run(40);KK.blaseZu();for(let i=0;i<30;i++){KK.zoom(1.1);run(2)}const d=KK.orbT.d;KK.cam.updateMatrixWorld();const l=[-9,9].map(x=>new KK.T.Vector3(x,.5,0).project(KK.cam).x);const m=KK.mode;return{d,l,m}});pruefe('Herauszoomen führt über den ganzen Park zur Karte',z.m==='karte'||z.l[0]>-1.2&&z.l[1]<1.2,z);
+await E(()=>{KK.zurKarte();run(30);KK.hinein('strand');run(40);KK.blaseZu()});
+// Ablegen: in beiden Ansichten, ohne etwas Neues zu nehmen oder zu geben
+for(const m of['doll','life']){await E(m=>{KK.setMode(m);run(40);window.dg='zz'+m;KK.dispatch({t:'add',item:{id:dg,type:'teddy',place:KK.place,parent:null,slot:null,p:[0,.2,1.5],r:0,s:{}}});KK.indieHand(dg);run(20)},m);await W(200);pruefe('Ablegen-Knopf da: '+m,await p.isVisible('#weglegen'));await p.click('#weglegen');await W(2500);z=await E(()=>[KK.W.items[dg].place,KK.W.items[dg].parent??null,!!KK.handDing(KK.W.items[KK.av]??KK.ich()),document.getElementById('weglegen').hidden]);pruefe('Abgelegt, liegt am Ort: '+m,z[0]==='strand'&&z[1]===null&&!z[2]&&z[3],z)}
+await ende(b);

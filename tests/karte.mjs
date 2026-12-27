@@ -22,7 +22,7 @@ z=await E(()=>{const bad=[];for(const k of['home','laden','hotel']){KK.goPlace(k
 // Puppen
 z=await E(()=>{const r=[];for(const k of['home','schule','laden','platz','wald','schwimmbad','strand','hotel','skihuette','winter','friseur','restaurant','krankenhaus']){KK.goPlace(k);for(const i of Object.values(KK.W.items).filter(i=>i.place===k&&i.s?.fig!=null))KK.use(i.id)}run(2);return[Object.keys(KK.W.bitty).length,KK.BITTY.every((p,n)=>Object.values(KK.W.items).some(i=>i.type==='bitty'&&i.s.n===n)),Object.values(KK.W.items).filter(i=>i.s?.pet).length]});pruefe('Alle dreizehn Bittys zu finden, keine Tiere mehr',z[0]===13&&z[1]&&z[2]===0,z);
 // Shop
-await W(30);z=await E(()=>{KK.goPlace('home');KK.stelleSterne(3);KK.kaufen('hase');const a=A('hase').length;KK.stelleSterne(30);KK.kaufen('hase');const c=[A('hase').length,KK.W.sterne];KK.kaufen('hase');return[a,...c,A('hase').length,KK.W.sterne]});pruefe('Hase kaufen, nur einmal',z[0]===0&&z[1]===1&&z[2]===25&&z[3]===1&&z[4]===25,z);
+await W(30);z=await E(()=>{KK.goPlace('home');KK.stelleSterne(3);KK.kaufen('hase');const a=A('hase').length;KK.stelleSterne(30);KK.kaufen('hase');const c=[A('hase').length,KK.W.sterne];KK.kaufen('hase');return[a,...c,A('hase').length,KK.W.sterne]});pruefe('Hase kaufen, nur einmal',z[0]===0&&z[1]===1&&z[2]===15&&z[3]===1&&z[4]===15,z);
 await W(30);z=await E(()=>{KK.undo();return[A('hase').length,KK.W.sterne]});pruefe('Kauf rückgängig gibt Sterne zurück',z[0]===0&&z[1]===30,z);
 z=await E(()=>{KK.freischalten('schneetal');return[KK.W.sterne,KK.W.frei.schneetal]});pruefe('Schneetal freischalten',z[0]===5&&z[1],z);
 // Spiegel

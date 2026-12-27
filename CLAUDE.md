@@ -30,7 +30,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 
 | Geändert | Tests |
 | --- | --- |
-| Kamera, Größe, Ansichten | `ebenen frontal anfang start karte figur vr` |
+| Kamera, Größe, Ansichten | `zoom ebenen frontal anfang start karte figur vr` |
 | Hand, Rucksack, Wünsche, Aufgaben, Stoffe | `hand ablegen stoffe aufgaben leben` |
 | Karte, Orte, Auto | `karte anfang welt neu` |
 | Brille | `vr brille brillenspiele haende fahrstuhl` |
@@ -85,5 +85,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Versteckt werden Bittys (Fantasiewesen), keine Puppen
 - Startsprache Englisch, Hauptfigur Liya
 - Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild
+- Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort
+- Dinge nicht zu leicht verschenken. Preise in Relation: aufwendige Kostüme, besondere Tiere und Grundstücke kosten deutlich mehr
 - Neue Gebäude in Hometown dazwischenquetschen, dicht und bunt
 - Keine fremden Marken, Figuren oder Grafiken übernehmen
