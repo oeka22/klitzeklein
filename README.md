@@ -50,6 +50,8 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz
 - **Post:** jeden Tag ein Brief mit Geschenk und Briefmarke, verpasste Tage kosten nichts
 - **Kleine Spiele:** Elfmeterschießen am Fußballtor, Angeln am Teich, Kuscheln und Tricks mit den Tieren
+- **Bewegen und Greifen in der Brille:** Zeigefinger-Knopf halten und sich vorwärts ziehen, mit Schwung gleitet man weiter. Auf einem Ding greift derselbe Knopf, loslassen legt ab, mit Schwung wirft man, und man kann Dinge von Hand zu Hand geben. Türen und Schubladen anfassen und ziehen
+- **Menüs:** liegen rechts neben dem Bild, das Zimmer bleibt sichtbar
 - **Spiele in der Brille:** Elfmeter mit Armschwung (die Hand führt den Schuh), selbst im Tor halten, Angeln mit der Angel in der Hand, Tiere mit der Hand streicheln
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur

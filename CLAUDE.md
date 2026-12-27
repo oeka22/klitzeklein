@@ -30,10 +30,10 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 
 | Geändert | Tests |
 | --- | --- |
-| Kamera, Größe, Ansichten | `zoom ebenen frontal anfang start karte figur vr` |
+| Kamera, Größe, Ansichten | `seite zoom ebenen frontal anfang start karte figur vr` |
 | Hand, Rucksack, Wünsche, Aufgaben, Stoffe | `hand ablegen stoffe aufgaben leben` |
 | Karte, Orte, Auto | `karte anfang welt neu` |
-| Brille | `vr brille brillenspiele haende fahrstuhl` |
+| Brille | `greifen vr brille brillenspiele haende fahrstuhl` |
 | Kostüme, Statisten, Umkleideraum, Umzug | `kostuem umkleidebrille server` |
 | Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
@@ -72,6 +72,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Zwei Aussehen: `ECHT` (Vorgabe) mit Fotos aus `texturen/` und Comic (`localStorage klitzeklein-aussehen`, `?echt`, `?comic`). Jedes Teil bekommt beim Bauen eine Oberfläche: `ART` gibt den Zusammenhang vor, die Farbe entscheidet (`artVon`), Ausnahme mit `{art:0}`. Neue Gegenstände im Echt-Modus ansehen. `ABEND` und `skyM.uniforms.n` steuern Sonnenuntergang und Nacht. Tests laufen im Comic-Aussehen, mit `ECHT=1` im echten
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
+- Menüs liegen seitlich: `SB` ist ihre Breite, `BW()` die freie Bildbreite links davon. Kamerarechnungen mit `BW()` statt `W2`, Klickpunkte weiter mit `W2`. Der Rest des Bildes wird mit `setViewOffset` rechts angehängt (`projektion`)
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
 - Zeichenaufwand klein halten: zu Hause etwa 410 Zeichenaufrufe am PC, 240 auf der Quest
 
@@ -91,6 +92,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Alle Preise und Regeln gehören ins Admin-Menü: Eintrag in `FELDER` (online.js), übernommen in `anwenden()`
 - Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
 - Kellnern ist ein Merkspiel: Bestellung zehn Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
+- Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan acht Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
+- Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
+- Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material
