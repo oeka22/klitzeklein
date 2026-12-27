@@ -1,0 +1,83 @@
+# Itty Bitty World
+
+3D-Puppenhaus im Anime-Stil, angelehnt an die Spielidee von Toca Boca, für Meta Quest 3S (WebXR), Handy und PC. Three.js 0.170, kein Build-Schritt.
+
+- Repository: `oeka22/klitzeklein` (öffentlich, alter Projektname), Zweig `main`
+- Online: https://oeka22.github.io/klitzeklein/ (GitHub Pages, jeder Push auf `main` geht nach etwa 30 Sekunden live)
+- Bedienung und Funktionen: `README.md`. Entscheidungen, Geschichte und offene Punkte: `docs/UEBERGABE.md`. Vor größeren Änderungen lesen
+
+## Zusammenarbeit
+
+- Antworten auf Deutsch, kurz und einfach, ohne Fachwörter und interne Namen. Der Nutzer schreibt oft schnell vom Handy
+- „Fertig“ heißt: getestet, eingecheckt, nach `main` gepusht, Pages-Lauf erfolgreich (`/fertig`)
+- Gemeldete Fehler erst nachstellen, dann beheben, dann als Test festhalten
+- Ehrlich sagen, was nicht geprüft ist: echte Quest 3S, Ton und echte Handys gehen nur beim Nutzer
+- Keine Schlüssel, PINs oder Zugangsdaten ins Repository, es ist öffentlich
+
+## Befehle
+
+```sh
+npm install && npx playwright install chromium   # einmalig
+npm start                      # http://localhost:8080
+npm run syntax                 # nach jeder Änderung, dauert Sekunden
+npm run test:eins hand karte   # einzelne Tests
+npm test                       # alles, dauert lange
+npm run bild "home,h_home,q_home"   # Bilder ansehen: bilder/uebersicht.png
+npm run texte neu.txt          # neue Texte in fünf Sprachen eintragen
+```
+
+Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimmt einen anderen Browser. Der Test `neu` braucht 5 bis 8 Minuten.
+
+| Geändert | Tests |
+| --- | --- |
+| Kamera, Größe, Ansichten | `ebenen frontal anfang start karte figur vr` |
+| Hand, Rucksack, Wünsche, Aufgaben | `hand ablegen aufgaben leben` |
+| Karte, Orte, Auto | `karte anfang welt neu` |
+| Brille | `vr brille brillenspiele haende fahrstuhl` |
+| Figuren, Möbel, neue Funktionen | `neu welt laden spiel` |
+| Texte | `sprachen` |
+| Admin, Server | `admin server` |
+
+Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, Armschwung in `vr`/`figur`. Einmal wiederholen, bevor man sucht.
+
+## Dateien
+
+| Datei | Inhalt |
+| --- | --- |
+| `index.html` | Das ganze Spiel, etwa 2600 sehr lange Zeilen. Abschnitte sind mit nummerierten Kommentaren markiert, Übersicht im README |
+| `sprachen.js` | Alle Texte: `deutsch\|englisch\|türkisch\|spanisch\|arabisch` |
+| `aufgaben.js` | Aufgaben der Hauptfiguren |
+| `online.js` | Einstellungen, Codes, Events, optional Supabase |
+| `config.json` | Einstellungen und Events für alle Spieler |
+| `admin.html` | Verwaltung, siebenmal schnell auf den Schriftzug tippen |
+
+`index.html` nie ganz lesen (rund 600 KB). Mit `grep -n` suchen und Zeilen gezielt und gekürzt ausgeben (`sed -n '100,110p' index.html | cut -c1-800`). Änderungen als genaue Textersetzung, vorher prüfen, dass die Stelle nur einmal vorkommt.
+
+## Regeln im Code
+
+- Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
+- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 9, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
+- Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht, und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
+- Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
+- Neuer Gegenstand: `def(...)`. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
+- Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
+- `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
+- Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
+- Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
+- Zeichenaufwand klein halten: zu Hause etwa 410 Zeichenaufrufe am PC, 240 auf der Quest
+
+## Testhilfen
+
+`window.KK` gibt Tests Zugriff auf das Spiel. `KKRUHE` hält Bewohner und Wetter an, `KKAUTO` lässt die Autofahrt auch im Test zu. `tests/browser.mjs` startet Server, Browser und auf Wunsch eine simulierte Quest 3 (IWER). `KK.loadWorld()` allein baut die Figuren nicht neu auf.
+
+## Feste Entscheidungen des Nutzers
+
+- Umräumen und Einrichten nur auf eigenen Grundstücken. Andere Orte sind fest, dort bewegt man nur Gebrauchsgegenstände, und Fremdes bleibt dort
+- Nur eigene Figuren steuern, höchstens drei. Bewohner spricht man an, man schlüpft nicht in sie hinein
+- Berufe immer nur als Aushilfe
+- Nur Sterne und Münzen, keine Erfahrungspunkte
+- Versteckt werden Bittys (Fantasiewesen), keine Puppen
+- Startsprache Englisch, Hauptfigur Liya
+- Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild
+- Neue Gebäude in Hometown dazwischenquetschen, dicht und bunt
+- Keine fremden Marken, Figuren oder Grafiken übernehmen

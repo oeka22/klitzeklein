@@ -1,0 +1,46 @@
+# Übergabe
+
+Stand: 27. Dezember 2026. Fasst zusammen, was im bisherigen Chat entstanden ist und entschieden wurde.
+
+## Idee
+
+Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Anime-Figuren, das in der Quest 3S, am Handy und am PC läuft. Man wechselt zwischen Puppenhausblick und lebensgroß aus der Sicht der eigenen Figur. Multiplayer soll später dazukommen.
+
+## Was fertig ist
+
+- **Welt:** drei Karten (Hometown, Sonnenbucht, Schneetal), Gebäude, Fahrstühle, Tageszeiten, Wetter, Musik
+- **Zuhause:** einrichten, malen, färben, Stockwerke und Fahrstuhl gegen Sterne, Garten und zweites Haus
+- **Figuren:** bis zu drei eigene, Outfits, Gefühle, fünf Altersstufen, Auswahl beim ersten Start
+- **Bewohner:** Berufe, Wünsche, 82 Aufgaben, Freundebuch
+- **Sammeln und Spielen:** Sterne, Münzen, Bittys, Kochbuch, Post, Elfmeter, Angeln, Tiere, Aushelfen, geheime Räume, Party
+- **Technik:** fünf Sprachen, Rückgängig, Admin mit Codes, Geschenken und Eventday, Supabase vorbereitet
+
+## Zuletzt gemacht (26. Dezember)
+
+| Änderung | Grund |
+| --- | --- |
+| Name „Itty Bitty World“, Liya, Englisch als Startsprache | soll international sein |
+| Friseur, Restaurant, Krankenhaus, Themenmöbel, zweites Grundstück, geheime Räume, Eventday | Auswahl des Nutzers nach dem Vergleich mit Toca Boca |
+| Eigenes Auto auf der Karte, Figurenwahl auf der Startseite | zwei mutige Verbesserungen auf Wunsch |
+| Querformat entzerrt, Auto langsamer | Rückmeldung nach dem Spielen |
+| In die Hand nehmen, von selbst übergeben, Wünsche bleiben gemerkt | Übergeben war unverständlich und Wünsche verschwanden |
+| Ablegen dort, wo man hinschaut | Dinge landeten bei der Figur außerhalb des Bildes |
+
+## Noch offen
+
+- [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
+- [ ] Am echten Handy prüfen: Drehen ins Querformat, Autofahrt, Ton
+- [ ] Rückmeldung des Nutzers zum Ablegen in der Sicht der Figur (Sprung zum Lagerfeuer ließ sich dort nicht nachstellen)
+- [ ] Beispiel-Event „Happy New Year“ (31.12.2026 bis 1.1.2027) steht in `config.json` und gilt für alle. Behalten oder löschen?
+- [ ] Repository und Adresse heißen noch `klitzeklein`. Umbenennen ändert die Spieladresse, und weil Spielstände an der Adresse hängen, vorher überlegen. Bisher nicht entschieden
+- [ ] Multiplayer: Server, Raumcode, Avatare. Alle Änderungen laufen schon als Nachrichten durch `dispatch(op)`
+- [ ] Supabase ist nicht eingerichtet (`server` in `config.json` ist leer). Konto und Schlüssel legt der Nutzer selbst an, Anleitung im README
+- [ ] Vor einem öffentlichen Angebot für Kinder: Datenschutzerklärung und Einwilligung der Eltern klären
+
+## Ideen, die abgelehnt oder gestrichen wurden
+
+Erfahrungspunkte, frei gebaute Zimmer an beliebigen Stellen, Sammelpuppen, in Bewohner schlüpfen, richtige Berufe statt Aushelfen, Tiere zum Finden (gibt es im Shop).
+
+## Umzug
+
+Der ganze Code liegt im Repository. Nicht mit umgezogen ist nur, was an einem Gerät hängt: der eigene Spielstand und die Admin-PIN im Browser.

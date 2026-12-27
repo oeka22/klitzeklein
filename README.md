@@ -79,7 +79,9 @@ Danach `http://localhost:8080` öffnen. In der Brille braucht WebXR eine HTTPS-A
 
 ```sh
 npx playwright install chromium
-npm test
+npm test                       # alle
+npm run test:eins hand karte   # einzelne
+npm run bild "home,h_home"     # Bilder nach bilder/
 ```
 
 `tests/spiel.mjs` prüft die Spielregeln am Bildschirm, `tests/fahrstuhl.mjs` den Fahrstuhl in der Brille, `tests/vr.mjs` die VR-Bedienung in einer simulierten Quest 3 (IWER), `tests/welt.mjs` Laufen, Malen, Haustiere und den Umzug alter Spielstände, `tests/leben.mjs` Bewohner und eigene Figuren, `tests/karte.mjs` Karten, Sterne, Shop und Spiegel, `tests/figur.mjs` das Spielen aus der Sicht einer Figur. `tests/anfang.mjs` prüft Figurenwahl und Auto, `tests/hand.mjs` prüft In-die-Hand-Nehmen und Übergeben, `tests/ablegen.mjs` das Ablegen dort, wo man hinschaut, `tests/start.mjs` prüft Titelbild und erste Minute, `tests/album.mjs` Freundebuch, Kamera und Tageszeiten, `tests/musik.mjs` die Musik, `tests/ebenen.mjs` zoomt durch alle Ebenen, Türen und Treppen, `tests/frontal.mjs` prüft Ansicht, Zoom und Steuern der Figuren, `tests/aufgaben.mjs` löst jede Aufgabe, `tests/laden.mjs` prüft Kasse, Münzen und Tierpflege, `tests/sprachen.mjs` alle Texte, `tests/brille.mjs` Sprechblasen in VR, `tests/haende.mjs` die Anime-Hände, `tests/admin.mjs` und `tests/server.mjs` Verwaltung und Datenbankrechte, `tests/dauer.mjs` spielt lange zufällig. Einen anderen Browser gibt man mit der Umgebungsvariable `CHROME` an.
