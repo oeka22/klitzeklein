@@ -45,7 +45,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Gondelbahn | `gondel karte admin` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
-| Knöpfe Haus und Musik, Vorlesen | `dauer` |
+| Knöpfe Haus, Musik, Töne, Vorlesen | `dauer` |
+| Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
 
@@ -60,6 +61,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `aufgaben.js` | Aufgaben der Hauptfiguren |
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
+| `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
 | `config.json` | Einstellungen und Events für alle Spieler |
 | `admin.html` | Verwaltung, siebenmal schnell auf den Schriftzug tippen |
@@ -109,7 +111,10 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Winterspiele im Schneetal (nicht „Olympia“, keine Ringe): Skispringen immer mindestens zehn Sekunden in der Luft, Schwung am Anlauf und ausgebreitete Arme bringen Weite. Eislauf im Takt, Curling mit Gefühl. Bestwerte je Figur in `W.wspiele`, auch Bob und Rodeln zählen, Tafel vor Ort
 - Gondelbahn im Schneetal, zwei Gondeln von Ecke zu Ecke (`gondeltal`, `gondelberg`). Die Fahrt geht über die echte Landkarte (`karten.schneetal` wird dafür umgehängt und vergrößert). Geheimnis: Farben an der Station merken (Schneemann, Laternen), zwei Hebel ziehen, Farbtafel lösen, Geschenk. Danach neue Farben, großes Geschenk nur einmal je Zeitraum
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
-- Knöpfe „Nach Hause“ und „Musik“ sind immer zu sehen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
+- Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)
+- Sterne auf Rutschen und Bobbahn hängen links und rechts, man greift danach (Hand, Maus, Finger). Ab und zu fliegt ein Vogel vorbei, Berühren gibt drei echte Sterne (`vogelAn`)
+- Knöpfe in laufenden Spielen nur über `werk()` setzen, sonst werden sie mitten im Klick neu gebaut
+- Knöpfe „Nach Hause“, „Musik“ und „Töne“ sind immer zu sehen, oben neben dem Ortsnamen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material

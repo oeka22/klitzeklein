@@ -1138,6 +1138,11 @@ Seilbahnwart|Cable car operator|Teleferik görevlisi|Encargado del teleférico|�
 Nach Hause|Go home|Eve dön|Ir a casa|إلى البيت
 Musik aus|Music off|Müziği kapat|Quitar música|إيقاف الموسيقى
 Musik an|Music on|Müziği aç|Poner música|تشغيل الموسيقى
+Greif nach den Sternen!|Grab the stars!|Yıldızları yakala!|¡Atrapa las estrellas!|أمسك النجوم!
+Vogel erwischt!|You caught the bird!|Kuşu yakaladın!|¡Atrapaste el pájaro!|أمسكت بالطائر!
+Töne aus|Sounds off|Sesleri kapat|Quitar sonidos|إيقاف الأصوات
+Töne an|Sounds on|Sesleri aç|Activar sonidos|تشغيل الأصوات
+Töne|Sounds|Sesler|Sonidos|الأصوات
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

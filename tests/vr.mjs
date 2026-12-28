@@ -32,7 +32,7 @@ await E(()=>put(KK.mouth(F('figur'))));await W(900);await trig(0);await W(900);
 T('gefuettert',await E(()=>Object.values(KK.W.items).filter(i=>i.type==='apfel'&&i.place==='home').length));
 // Strahl: Kuehlschrank kurz antippen
 await E(()=>{dev.controllers.right.position.set(-.1,1.02,.2);aimAt(KK.wp(KK.V[F('kuehlschrank').id]).add(new V3(0,1.6,.4)))});await W(900);
-await E(()=>{dev.controllers.right.updateButtonValue('trigger',1);setTimeout(()=>dev.controllers.right.updateButtonValue('trigger',0),150)});await W(1200);
+/* Loslassen, sobald der Druck angekommen ist, sonst wird auf langsamen Rechnern ein Festhalten daraus */await E(()=>new Promise(r=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),d=h.down;h.down=function(){d.call(h);h.down=d;dev.controllers.right.updateButtonValue('trigger',0);r()};dev.controllers.right.updateButtonValue('trigger',1)}));await W(1200);
 if(!await E(()=>F('kuehlschrank').s.on))console.log(JSON.stringify(await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.target();return[!!h.onPanel(),t?.it?.type,t?.near,t?.p,h.tip().toArray(),KK.W.items[Object.keys(KK.W.items)[0]]&&document.querySelector('#sel b')?.textContent]})));
 T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 // Tafel: als eigene Figur hinein
