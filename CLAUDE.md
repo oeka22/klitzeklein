@@ -48,6 +48,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Knöpfe Haus, Musik, Töne, Vorlesen | `dauer` |
 | Auswahl, Symbole am Gegenstand | `steuer hand greifen` |
 | Bittys, Bitty-Haus | `bitty welt` |
+| Tiere, Tricks, Futter, Kostüme im Shop | `tiere laden neu` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -64,6 +65,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
+| `tierlaute.js`, `tierlaute/` | Echte Tierstimmen (CC0), Herkunft in `tierlaute/LIES_MICH.md`. Nach Änderungen `node werkzeug/tierlaute.mjs` |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
 | `config.json` | Einstellungen und Events für alle Spieler |
 | `admin.html` | Verwaltung, siebenmal schnell auf den Schriftzug tippen |
@@ -73,7 +75,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 ## Regeln im Code
 
 - Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
-- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 10, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
+- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 11, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht (auch Bewohner: Namen aus `ALTPUPPEN` sind gesperrt), und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
@@ -116,6 +118,11 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
 - Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, mit Pfeilen links und rechts zum Schieben, kein Menü unten. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
 - Bitty-Haus neben dem Zuhause (`bittyhaus`): Regale für 100 Bittys, jeder hat seinen Platz. 13 feste Verstecke, die anderen verstecken sich täglich neu (`bittyTag`)
+- Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
+- Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
+- Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
+- Friseur ist ein Merkspiel wie Kellnern und Arzt
+- Nichts soll babyhaft wirken, auch wegen der Altersregeln von Meta (unter 10 nicht erlaubt)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)
 - Sterne auf Rutschen und Bobbahn hängen links und rechts, man greift danach (Hand, Maus, Finger). Ab und zu fliegt ein Vogel vorbei, Berühren gibt drei echte Sterne (`vogelAn`)
 - Knöpfe in laufenden Spielen nur über `werk()` setzen, sonst werden sie mitten im Klick neu gebaut

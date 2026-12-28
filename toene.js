@@ -1,4 +1,5 @@
-/* Töne: alles wird hier gerechnet, keine Klangdateien. Jeder Ton ist eine Funktion, die eine kurze Welle füllt.
+import{LAUTE}from'./tierlaute.js';
+/* Töne: alles wird hier gerechnet, nur die Tiere sind echte Aufnahmen (tierlaute.js). Jeder Ton ist eine Funktion, die eine kurze Welle füllt.
    Holz klingt wie Holz, weil dieselben Eigenschwingungen angeregt werden wie bei einem echten Brett.
    Regel: weich und warm. Grundtöne unter 1000 Hz, nichts Schrilles, Einschwingen nie hart (tests/toene.mjs prüft das) */
 export const RATE=32000;
@@ -73,9 +74,6 @@ export const TON={
   trinken:()=>{const b=leer(.95);rausch(b,0,.28,.3,1500,400,.06,k=>bogen(k)*(.7+.3*Math.sin(k*60)));[.34,.55,.76].forEach((t,i)=>{gleit(b,t,.09,k=>190+k*130,bogen,.5-.07*i);rausch(b,t,.07,.25,500)});return b},
   /* ---- Alberne Sachen ---- */
   pups1:()=>pups(.95,92,5),pups2:()=>pups(.55,128,17,.2),pups3:()=>pups(1.35,74,29,.42),
-  huhn:()=>{const b=leer(.8);stimme(b,0,.3,{f:[330,520,560],F:[[650,900,950],[1500,1900,1900]],B:[90,160],rau:.03,hauch:.12,v:.42});return stimme(b,.34,.42,{f:[560,470,300],F:[[950,820,560],[1900,1700,1300]],B:[90,160],rau:.05,hauch:.2,v:.36})},
-  ente:()=>{const b=leer(.55);for(const t of[0,.24])stimme(b,t,.17,{f:[330,300,250],F:[[820,760,640],[1500,1450,1300]],B:[110,180],rau:.04,hauch:.1,v:.5});return b},
-  quak:()=>{const b=leer(.95),zu=Z(81);for(const t of[0,.45])for(let i=0;i<13;i++)koerper(b,t+i*.024+zu()*.002,240+i*7,[1,2.6,4.1],[1,.6,.15],[.011,.008,.004],.42*bogen((i+1)/14));return b},
   boing:()=>{const b=leer(.6);gleit(b,0,.5,k=>120+90*Math.exp(-k*3)*Math.cos(k*34),k=>Math.min(1,k*14)*(1-k)**1.5,.55,.3);return rausch(b,0,.06,.4,420)},
   trampolin:()=>{const b=leer(1.5);[0,.42,.84].forEach((t,i)=>{gleit(b,t,.36,k=>95+80*Math.sin(Math.PI*k),k=>Math.min(1,k*14)*(1-k)**1.3,.6-i*.1,.3);rausch(b,t,.09,.4,380)});return b},
   kuckuck:()=>{const b=leer(1.75);for(const t of[0,.85])for(const[q,f]of[[0,587],[.3,466]]){gleit(b,t+q,.26,k=>f*(1-.02*k),k=>Math.min(1,k*9)*(1-k)**.7,.24,.08);rausch(b,t+q,.22,.05,1200,400,.03,bogen)}return b},
@@ -91,17 +89,6 @@ export const TON={
   /* ---- Musik zum Anfassen ---- */
   gitarre:()=>{const b=leer(1.9);[147,196,247,294,392].forEach((f,i)=>saite(b,i*.045,f,.42,1.7));return b},
   trommel:()=>{const b=leer(1);[[0,95],[.2,140],[.32,140],[.5,95]].forEach(([t,f],i)=>{gleit(b,t,.24,k=>f*(1+.7*Math.exp(-k*14)),k=>Math.min(1,k*40)*(1-k)**3,.85);rausch(b,t,.05,i%3?.4:.25,1500,150)});return b},
-  /* ---- Tiere ---- */
-  katze:()=>stimme(leer(.8),0,.72,{f:[430,560,540,400],F:[[520,880,760,480],[1500,1700,1500,1200],[2700,2800,2600]],B:[90,150,260],A:[1,.6,.16],hauch:.07,vib:.012,v:.5,e:k=>Math.min(1,k*6)*(1-k)**.6}),
-  hund:()=>{const b=leer(.62);[0,.29].forEach((t,i)=>stimme(b,t,.19,{f:[210,290,170],F:[[480,820,560],[1100,1450,1150]],B:[110,190],rau:.1,hauch:.3,v:.75-i*.12,saat:i+5,e:k=>Math.min(1,k*14)*(1-k)**1.1}));return b},
-  hase:()=>{const b=leer(.55);for(let i=0;i<4;i++)rausch(b,i*.11,.06,.34,1500,350,.02,.014);return gleit(b,.44,.08,k=>520+k*90,bogen,.12)},
-  igel:()=>{const b=leer(.7);for(let i=0;i<5;i++)rausch(b,i*.12,.08,.5-.05*i,900,180,.03,.018);return b},
-  fuchs:()=>{const b=leer(.7);[0,.24].forEach((t,i)=>stimme(b,t,.18,{f:[380,520,360],F:[[620,950,700],[1400,1750,1400]],B:[110,190],rau:.05,hauch:.22,v:.5-i*.08}));return b},
-  schildkroete:()=>{const b=leer(.8);rausch(b,0,.45,.3,650,120,.1,bogen);return stimme(b,.12,.5,{f:[120,140,105],F:[[320,400,320],[800,900]],B:[90,160],hauch:.1,v:.35})},
-  kueken:()=>{const b=leer(.6);[0,.16,.32].forEach(t=>gleit(b,t,.09,k=>900+bogen(k)*260,k=>bogen(k)**1.3,.17,.06));return b},
-  papagei:()=>{const b=leer(.85);[[0,[420,520,470]],[.24,[500,430,520]],[.48,[460,560,380]]].forEach(([t,f])=>stimme(b,t,.2,{f,F:[[760,980,820],[1600,1900,1700]],B:[120,200],rau:.12,hauch:.15,v:.42}));return b},
-  einhorn:()=>{const b=leer(1.2);stimme(b,0,.62,{f:[520,620,480,360],F:[[720,900,620],[1500,1700,1300]],B:[110,180],rau:.05,vib:.07,vf:12,hauch:.14,v:.4});[587,740,880].forEach((f,i)=>koerper(b,.5+i*.1,f,[1,2.01],[1,.08],[.18,.06],.13));return b},
-  drache:()=>{const b=leer(1.2);stimme(b,0,.6,{f:[95,140,110],F:[[420,640,480],[900,1200,950]],B:[120,200],rau:.18,hauch:.3,v:.5});return rausch(b,.5,.6,.5,1100,120,.1,bogen)},
   /* ---- Dauerklang ---- */
   /* Rieselregen: viele winzige weiche Tropfen auf Blättern, dazu nur ein Hauch von Rauschen. Läuft nahtlos im Kreis */
   regen:()=>{const d=7,b=leer(d),zu=Z(101),R=b.length;rausch(b,0,d,.045,1700,350,.1,()=>1,Z(103));for(let i=0;i<d*62;i++){const n0=Math.floor((zu()+1)/2*(R-1)),st=Math.abs(zu())**2.2,f=500+Math.abs(zu())*1100,v=.02+st*.1,l=Math.floor((.006+.012*Math.abs(zu()))*RATE*4);for(let j=0;j<l;j++){const t=j/RATE;b[(n0+j)%R]+=Math.sin(PI2*f*(1+t*9)*t)*huelle(t,.0015,.006+st*.008)*v}}const n=Math.floor(.25*RATE);for(let i=0;i<n;i++){const k=i/n;b[i]=b[i]*k+b[R-n+i]*(1-k)}return b.slice(0,R-n)}
@@ -111,9 +98,12 @@ const VOK=[[620,1150],[430,1700],[380,900],[540,1500],[340,1900]];
 for(const[n,f0]of[['kind',300],['frau',225],['mann',135]])for(let q=0;q<4;q++)TON[`reden_${n}${q}`]=()=>{const b=leer(.8),zu=Z(200+q*7+f0);let t=0;for(let i=0;i<4;i++){const a=VOK[(q+i*2)%5],c=VOK[(q*3+i+1)%5],d=.12+Math.abs(zu())*.05,f=f0*(1+zu()*.12);stimme(b,t,d,{f:[f,f*(1.06+zu()*.08),f*.95],F:[[a[0],c[0]],[a[1],c[1]],[2500,2600]],B:[80,120,200],A:[1,.4,.1],hauch:.05,v:.42,saat:i+q*5+2});t+=d+.02}return b};
 
 /* Fertigmachen: tiefe Töne bekommen Obertöne, damit man sie auch auf kleinen Handylautsprechern hört, danach sind alle ähnlich laut */
-const LEISE={tipp:.24,nehmen:.26,legen:.34,nein:.3,schwung:.3,tasche:.3,schalter:.34,papier:.3,pflanze:.3,glas:.3,metall:.34,kueken:.2,glitzer:.24,leuchten:.24,tuerling:.24,herzton:.28,kuss:.26,hahn:.34,spuelung:.42,foen:.3,kuckuck:.3,quietsch:.2},TIEF='legen holzgross metallgross gummi essen karton stein tuer deckel boing trampolin dino trommel kuehlschrank schildkroete'.split(' ');
+const LEISE={tipp:.24,nehmen:.26,legen:.34,nein:.3,schwung:.3,tasche:.3,schalter:.34,papier:.3,pflanze:.3,glas:.3,metall:.34,glitzer:.24,leuchten:.24,tuerling:.24,herzton:.28,kuss:.26,hahn:.34,spuelung:.42,foen:.3,kuckuck:.3,quietsch:.2},TIEF='legen holzgross metallgross gummi essen karton stein tuer deckel boing trampolin dino trommel kuehlschrank schildkroete'.split(' ');
 export function mach(n){const b=TON[n]();if(n==='regen')return b;let m=0;for(const x of b)m=Math.max(m,Math.abs(x));if(TIEF.includes(n)&&m){let h=0;for(let i=0;i<b.length;i++){const x=b[i]/m,y=Math.tanh(x*2.4+x*x*.8);h+=(y-h)*.012;b[i]=y-h}m=0;for(const x of b)m=Math.max(m,Math.abs(x))}const N=Math.floor(.08*RATE);let e=0,g=0;for(let i=0;i<b.length;i++){e+=b[i]*b[i]-(i>=N?b[i-N]**2:0);g=Math.max(g,e)}const z=LEISE[n]??.5,k=Math.min(z/(m||1),z*.42/(Math.sqrt(g/N)||1)),l=b.length;for(let i=0;i<l;i++)b[i]*=k*Math.min(1,i/24)*Math.min(1,(l-i)/200);return b}
 
+/* Tierstimmen: Name -> Varianten, die sich abwechseln. quak heißt der Frosch */
+export const TIERE={};for(const k in LAUTE)(TIERE[k.replace(/\d+$/,'')]??=[]).push(k);TIERE.quak=TIERE.frosch;
+export const gibt=n=>!!(TON[n]||TIERE[n]);
 /* Woraus etwas ist. Alles ohne Eintrag klingt nach seiner Gruppe */
 const L=(s,m)=>s.split(' ').map(t=>[t,m]),STOFFE=Object.fromEntries([
   ...L('tisch schultisch nachttisch lowboard regal bord theke esstisch empfang obststand warenregal klavier staffelei truhe eisstand gbaumhaus katzenbaum huette pizzaofen gzaun kkiste babybett','holzgross'),...L('stuhl hocker bank klotz gitarre ski snowboard besen2 schlitten stumpf stumpfhocker trommel kuckuck band','holz'),
@@ -131,13 +121,15 @@ export const BENUTZT={kuehlschrank:['kuehlschrank','legen'],kleiderschrank:['tue
 export const licht=t=>/lampe$|laterne|tannenbaum|ev_kuerbis|ev_disco/.test(t);
 
 /* Ausgabe: ein gemeinsamer Weg mit weicher Höhengrenze, wenig Raumklang und Schutz vor Übersteuern */
-let A=null,ein=null,hall=null;const fertig={};
+let A=null,ein=null,hall=null,dran=0;const fertig={},spaeter={};
+const roh=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 export function start(AC){if(A===AC)return;A=AC;const tp=AC.createBiquadFilter(),k=AC.createDynamicsCompressor();ein=AC.createGain();tp.type='lowpass';tp.frequency.value=6200;tp.Q.value=.4;k.threshold.value=-16;k.ratio.value=4;k.attack.value=.004;k.release.value=.18;ein.connect(tp).connect(k).connect(AC.destination);
   const n=Math.floor(.32*AC.sampleRate),ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c),zu=Z(7+c*31);let l=0;for(let i=0;i<n;i++){l+=(zu()-l)*.3;d[i]=l*Math.exp(-i/n*6)}}hall=AC.createConvolver();hall.buffer=ir;const hg=AC.createGain();hg.gain.value=.16;ein.connect(hall).connect(hg).connect(tp);
+  for(const k in LAUTE)spaeter[k]??=AC.decodeAudioData(roh(LAUTE[k])).then(b=>{fertig[k]=b}).catch(()=>{delete spaeter[k]});
   /* In ruhigen Momenten vorrechnen, damit beim ersten Antippen nichts stockt */const l=Object.keys(TON);let i=0;const vor=()=>{if(A!==AC||i>=l.length)return;try{welle(l[i++])}catch{}setTimeout(vor,60)};setTimeout(vor,700)}
 export const weg=()=>ein;
 export function welle(n){if(!fertig[n]&&TON[n]){const d=mach(n),b=A.createBuffer(1,d.length,RATE);b.getChannelData(0).set(d);fertig[n]=b}return fertig[n]}
-export function spiele(n,v=1,w=0,r=1){const b=welle(n);if(!b)return null;const q=A.createBufferSource(),g=A.createGain();q.buffer=b;q.playbackRate.value=r;g.gain.value=v;q.connect(g).connect(ein);q.start(A.currentTime+w);return q}
+export function spiele(n,v=1,w=0,r=1){const V=TIERE[n],b=welle(V?V[dran++%V.length]:n);if(!b)return null;const q=A.createBufferSource(),g=A.createGain();q.buffer=b;q.playbackRate.value=r;g.gain.value=v;q.connect(g).connect(ein);q.start(A.currentTime+w);return q}
 /* Weicher Einzelton für Melodien und kleine Zeichen: klingt wie ein Daumenklavier. Hohe Töne rutschen eine Oktave tiefer */
 export function ton(f,d,ty,v,w,to){while(Math.max(f,to)>1000){f/=2;to/=2}const t=A.currentTime+w,scharf=ty==='square'||ty==='sawtooth',zupf=!scharf&&Math.abs(to-f)<f*.03&&d>.06,g=A.createGain(),o=A.createOscillator(),dd=zupf?Math.max(.32,d*1.5):Math.max(.09,d);o.type=scharf?'triangle':'sine';o.frequency.setValueAtTime(f,t);if(!zupf)o.frequency.exponentialRampToValueAtTime(to,t+dd);const vv=v*(scharf?1.5:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vv,t+(zupf?.005:Math.min(.03,dd*.25)));g.gain.exponentialRampToValueAtTime(.0006,t+dd);o.connect(g).connect(ein);o.start(t);o.stop(t+dd+.03);if(zupf){const o2=A.createOscillator(),g2=A.createGain();o2.frequency.value=f*3.01;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vv*.13,t+.003);g2.gain.exponentialRampToValueAtTime(.0004,t+.09);o2.connect(g2).connect(ein);o2.start(t);o2.stop(t+.12)}}
 let nb=null;export function geraeusch(d,v,f,w){if(!nb){nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const a=nb.getChannelData(0),zu=Z(77);for(let i=0;i<a.length;i++)a[i]=zu()}const t=A.currentTime+w,s=A.createBufferSource(),q=A.createBiquadFilter(),l=A.createBiquadFilter(),g=A.createGain();f=Math.min(2800,f);s.buffer=nb;q.type='bandpass';q.frequency.value=f;q.Q.value=.6;l.type='lowpass';l.frequency.value=Math.min(4200,f*1.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.02,d*.2));g.gain.exponentialRampToValueAtTime(.0006,t+d);s.connect(q).connect(l).connect(g).connect(ein);s.start(t,Math.random()*1.2,d+.02)}

@@ -21,11 +21,12 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Aufgaben:** Hauptfiguren antippen oder berühren, sie bitten per Sprechblase um Hilfe (82 Aufgaben, zufällig). Dafür gibt es Münzen. Sprechblasen lassen sich vorlesen
 - **Supermarkt und Tierladen:** Ware in den Wagen, an der Kasse mit Münzen bezahlen. Sterne lassen sich in Münzen tauschen
 - **Tierpflege:** Tiere brauchen das passende Futter und eine Bürste. Vernachlässigte Tiere nimmt Rana in den Tierladen, dort kann man sie zurückholen. Gezählt wird nur Spielzeit
+- **Tiertricks:** Herzen gibt es fürs Füttern, Bürsten und Ballspielen. Futter, Bürsten und Bälle werden dabei verbraucht. Neue gibt es für Münzen im Tierladen und im Shop, manchmal findet man sie in Büschen und Kartons. Streicheln zählt nur ein paar Mal in zehn Minuten
 - **Sprachen:** Deutsch, Englisch, Türkisch, Spanisch, Arabisch
 - **Eigene Figuren:** eine zu Beginn, zwei weitere Plätze für 10 und 20 Sterne. Nur sie lassen sich gestalten
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
 - **Bittys:** dreizehn kleine Fantasiewesen verstecken sich in Büschen, Kartons und hohlen Bäumen. Gefundene kann man mitnehmen und zu Hause aufstellen
-- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen. Dafür braucht man erst die passende Berufskleidung aus dem Spind. Beim Kellnern verschwindet die Bestellung nach zehn Sekunden, dann serviert man aus dem Kopf.
+- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen. Dafür braucht man erst die passende Berufskleidung aus dem Spind. Beim Kellnern verschwindet die Bestellung nach zehn Sekunden, dann serviert man aus dem Kopf. Auch die Wunschfrisur im Friseursalon und der Behandlungsplan beim Arzt sind nur kurz zu sehen.
 - **Malen:** Tafeln und Staffeleien antippen, mit Kreide, Stiften, Pinsel, Sprühfarbe und Farbeimer malen, herauszoomen zeigt das Bild im Raum. Spielen geht immer, Münzen gibt es je Spiel höchstens sechs in zehn Minuten (im Admin-Menü einstellbar)
 - **Geheime Räume:** in fünf Gebäuden steckt ein seltsames Ding. Dreimal antippen öffnet ein verstecktes Zimmer, Hinweise stehen im Freundebuch
 - **Eventday:** im Admin-Menü mit Datum, Motto und Geschenk planen, mit Historie. An diesen Tagen ist die Welt geschmückt, und jeder bekommt einmal das Geschenk. Für alle Spieler: `config.json` herunterladen und im Repository ersetzen
@@ -80,7 +81,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 
 ## Kostüme, Statisten, Umzug
 
-- **Kostüme:** 21 Stück, versteckt in Kostümkisten, Spinden und Müllcontainern. Antippen öffnet, dann auf sich oder einen Bewohner ziehen. Bewohner sehen nach dem Ausziehen wieder aus wie vorher. Bei der eigenen Figur bleibt die alte Kleidung am Fundort liegen. Eigene Kostüme gibt es im Shop oder mit der Post
+- **Kostüme:** 21 Stück, versteckt in Kostümkisten, Spinden und Müllcontainern. Antippen öffnet, dann auf sich oder einen Bewohner ziehen. Bewohner sehen nach dem Ausziehen wieder aus wie vorher. Bei der eigenen Figur bleibt die alte Kleidung am Fundort liegen. Eigene Kostüme gibt es im Shop, sobald man sie einmal gefunden hat, oder mit der Post
 - **Umkleideraum:** schwebende Bühne mit Regal, Podest und Kleiderstange, am Handy, am PC und in der Brille
 - **Statisten:** bis zu zehn, unter „Figur“ → „Figuren“
 - **Spiel-ID:** steht unter „Mehr“ und in der Spielerliste der Verwaltung

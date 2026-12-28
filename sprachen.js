@@ -593,7 +593,6 @@ Gut geschossen!|Good shooting!|İyi vuruş!|¡Buenos tiros!|تسديد جيد!
 Das wird noch!|You'll get there!|Olacak, devam!|¡Ya saldrá!|ستنجح قريبًا!
 Petri Heil!|Great catch!|Harika av!|¡Gran pesca!|صيد رائع!
 Schön geangelt!|Nice fishing!|Güzel balık tuttun!|¡Bien pescado!|صيد جميل!
-{} von 5 Toren|{} of 5 goals|5 atışta {} gol|{} de 5 goles|{} من 5 أهداف
 {} gefangen|{} caught|{} yakalandı|{} capturados|تم صيد {}
 Elfmeter schießen|Take penalties|Penaltı at|Tirar penaltis|تسديد ركلات الجزاء
 Angeln|Fishing|Balık tut|Pescar|صيد السمك
@@ -616,7 +615,6 @@ Das Foto liegt im Freundebuch.|The photo is in your friends book.|Fotoğraf arka
 Malen|Paint|Boya|Pintar|تلوين
 Ich gehe ins Tor|I'll be goalkeeper|Kaleye ben geçiyorum|Yo me pongo de portero|سأقف في المرمى
 Ich schieße|I'll shoot|Ben şut atıyorum|Yo tiro|سأسدد
-{} von 5 gehalten|{} of 5 saved|5 atıştan {} kurtarış|{} de 5 parados|تصديت لـ {} من 5
 Schwing den Arm: Der Schuh trifft den Ball!|Swing your arm: the shoe hits the ball!|Kolunu salla: ayakkabı topa vurur!|Balancea el brazo: ¡la bota golpea el balón!|أرجح ذراعك: الحذاء يضرب الكرة!
 Halte den Ball mit deinen Händen!|Stop the ball with your hands!|Topu ellerinle tut!|¡Para el balón con las manos!|أوقف الكرة بيديك!
 Halte den Haken ins Wasser!|Dip the hook into the water!|Kancayı suya sok!|¡Mete el anzuelo en el agua!|ضع الخطاف في الماء!
@@ -728,7 +726,6 @@ Hihi, nein!|Hee hee, no!|Hi hi, hayır!|¡Ji ji, no!|هيهي، لا!
 Perfekt!|Perfect!|Mükemmel!|¡Perfecto!|رائع!
 Super Aushilfe!|Super helper!|Süper yardımcı!|¡Superayudante!|مساعد رائع!
 Danke für die Hilfe!|Thanks for helping!|Yardımın için teşekkürler!|¡Gracias por ayudar!|شكرًا على المساعدة!
-{} von 5 rundum zufrieden|{} of 5 completely happy|5 kişiden {} çok memnun|{} de 5 totalmente contentos|{} من 5 راضون تمامًا
 Zuhause, Schule, Läden, Friseur, Restaurant und Krankenhaus|Home, school, shops, hair salon, restaurant and hospital|Ev, okul, dükkânlar, kuaför, restoran ve hastane|Casa, escuela, tiendas, peluquería, restaurante y hospital|المنزل والمدرسة والمتاجر والحلاق والمطعم والمستشفى
 Lange Hose|Trousers|Uzun pantolon|Pantalón largo|بنطال طويل
 Kurze Hose|Shorts|Şort|Pantalón corto|بنطال قصير
@@ -757,7 +754,6 @@ Färben|Paint|Boya|Pintar|تلوين
 Wie fühlt sich {}?|How does {} feel?|{} nasıl hissediyor?|¿Cómo se siente {}?|كيف يشعر {}؟
 Neue Farbe für|New colour for|Yeni renk:|Color nuevo para|لون جديد لـ
 Wie vorher|As before|Eskisi gibi|Como antes|كما كان
-Meine Outfits: {} von 12|My outfits: {} of 12|Kıyafetlerim: {} / 12|Mis conjuntos: {} de 12|ملابسي: {} من 12
 Outfit {}|Outfit {}|Kıyafet {}|Conjunto {}|طقم {}
 Outfit merken|Save outfit|Kıyafeti kaydet|Guardar conjunto|حفظ الطقم
 Outfit löschen|Delete outfit|Kıyafeti sil|Borrar conjunto|حذف الطقم
@@ -919,7 +915,6 @@ Spind|Locker|Dolap|Taquilla|خزانة
 Gefunden: {}! Zieh es auf jemanden oder tippe es an.|Found: {}! Drag it onto someone or tap it.|Bulundu: {}! Birinin üstüne sürükle ya da dokun.|¡Encontrado: {}! Arrástralo sobre alguien o tócalo.|وجدت: {}! اسحبه على شخص أو المسه.
 Hier ist gerade nichts drin.|Nothing in here right now.|Şu an içi boş.|Ahora no hay nada dentro.|لا شيء هنا الآن.
 {} hängt jetzt in deinem Kleiderschrank.|In your wardrobe now: {}.|Artık dolabında: {}.|Ahora en tu armario: {}.|أصبح في خزانتك: {}.
-Mehr als zehn Statisten gehen nicht.|You can have up to ten extras.|En fazla on figüran olabilir.|Puedes tener hasta diez extras.|يمكنك الحصول على عشرة كومبارس كحد أقصى.
 Statist|Extra|Figüran|Extra|كومبارس
 Neuer Statist|New extra|Yeni figüran|Nuevo extra|كومبارس جديد
 Statisten: {} von {}. Stell sie auf, wo du willst.|Extras: {} of {}. Place them wherever you like.|Figüranlar: {} / {}. İstediğin yere koy.|Extras: {} de {}. Colócalos donde quieras.|الكومبارس: {} من {}. ضعهم حيث تشاء.
@@ -932,7 +927,6 @@ Steht mir das?|Does it suit me?|Bana yakıştı mı?|¿Me queda bien?|هل ين�
 So wollte ich schon immer aussehen!|I always wanted to look like this!|Hep böyle görünmek istemiştim!|¡Siempre quise verme así!|لطالما أردت أن أبدو هكذا!
 Super!|Great!|Harika!|¡Genial!|رائع!
 Kostüme im Kleiderschrank|Costumes in your wardrobe|Dolabındaki kostümler|Disfraces en tu armario|الأزياء في خزانتك
-Kostüme gibt es im Shop oder versteckt in Kisten, Spinden und Müllcontainern.|Find costumes in the shop or hidden in chests, lockers and dumpsters.|Kostümler mağazada ya da sandık, dolap ve çöp konteynerlerinde saklı.|Hay disfraces en la tienda o escondidos en baúles, taquillas y contenedores.|الأزياء في المتجر أو مخبأة في الصناديق والخزائن وحاويات القمامة.
 Kostüme für deinen Kleiderschrank|Costumes for your wardrobe|Dolabın için kostümler|Disfraces para tu armario|أزياء لخزانتك
 Kopfteil ab|Hat off|Başlığı çıkar|Quitar gorro|انزع غطاء الرأس
 Wieder ganz du!|Back to being you!|Yine kendin oldun!|¡Otra vez tú!|عدت كما أنت!
@@ -1163,6 +1157,29 @@ Bitty-Haus|Bitty House|Bitty Evi|Casa Bitty|بيت البيتي
 Zum Bitty-Haus|To the Bitty House|Bitty Evi'ne git|A la Casa Bitty|إلى بيت البيتي
 Dieser Bitty versteckt sich noch. Jeden Tag kommen neue dazu!|This Bitty is still hiding. New ones appear every day!|Bu Bitty hâlâ saklanıyor. Her gün yenileri gelir!|Este Bitty aún está escondido. ¡Cada día llegan nuevos!|هذا البيتي ما زال مختبئًا. يأتي الجديد كل يوم!
 Jeden Tag verstecken sich neue Bittys in Büschen, Kartons und Baumstümpfen.|Every day new Bittys hide in bushes, boxes and tree stumps.|Her gün yeni Bittyler çalılara, kutulara ve kütüklere saklanır.|Cada día nuevos Bittys se esconden en arbustos, cajas y tocones.|كل يوم يختبئ بيتي جديد في الشجيرات والصناديق وجذوع الأشجار.
+{} von {} Toren|{} of {} goals|{} / {} gol|{} de {} goles|{} من {} أهداف
+{} von {} gehalten|{} of {} saved|{} / {} kurtarış|{} de {} paradas|{} من {} تصديات
+{} von {} rundum zufrieden|{} of {} completely happy|{} / {} kişi çok memnun|{} de {} totalmente contentos|{} من {} راضون تمامًا
+Meine Outfits: {} von {}|My outfits: {} of {}|Kıyafetlerim: {} / {}|Mis conjuntos: {} de {}|ملابسي: {} من {}
+Mehr als {} Statisten gehen nicht.|You can have up to {} extras.|En fazla {} figüran olabilir.|Puedes tener hasta {} extras.|يمكنك الحصول على {} كومبارس كحد أقصى.
+Kostüme sind in Kisten, Spinden und Müllcontainern versteckt. Gefundene gibt es danach im Shop.|Costumes are hidden in crates, lockers and bins. Once found, you can buy them in the shop.|Kostümler sandıklarda, dolaplarda ve çöp konteynerlerinde saklı. Bulduklarını sonra mağazadan alabilirsin.|Los disfraces están escondidos en cajas, taquillas y contenedores. Los que encuentres estarán después en la tienda.|الأزياء مخبأة في الصناديق والخزائن وحاويات القمامة. ما تجده يصبح متاحًا في المتجر.
+Tierball|Pet ball|Hayvan topu|Pelota para mascotas|كرة الحيوانات
+Tierbürste|Pet brush|Hayvan fırçası|Cepillo para mascotas|فرشاة الحيوانات
+Für deine Tiere|For your pets|Hayvanların için|Para tus mascotas|لحيواناتك
+Kein Ball mehr da. Im Shop gibt es neue, oder du findest einen in Büschen und Kartons.|No ball left. Buy a new one in the shop or find one in bushes and boxes.|Top kalmadı. Mağazadan yenisini al ya da çalılarda ve kutularda bul.|No quedan pelotas. Compra una en la tienda o búscala en arbustos y cajas.|لم تبقَ كرة. اشترِ واحدة من المتجر أو ابحث عنها في الشجيرات والصناديق.
+Keine Bürste mehr da. Im Shop gibt es neue, oder du findest eine in Büschen und Kartons.|No brush left. Buy a new one in the shop or find one in bushes and boxes.|Fırça kalmadı. Mağazadan yenisini al ya da çalılarda ve kutularda bul.|No quedan cepillos. Compra uno en la tienda o búscalo en arbustos y cajas.|لم تبقَ فرشاة. اشترِ واحدة من المتجر أو ابحث عنها في الشجيرات والصناديق.
+{} liegt jetzt im Rucksack.|{} is now in your backpack.|{} artık sırt çantanda.|{} está ahora en tu mochila.|{} الآن في حقيبتك.
+Gefunden: {}! Liegt im Rucksack.|Found: {}! It is in your backpack.|Bulundu: {}! Sırt çantanda.|Encontrado: {}. Está en tu mochila.|وجدت: {}! إنها في حقيبتك.
+{} ist schon sauber.|{} is already clean.|{} zaten temiz.|{} ya está limpio.|{} نظيف بالفعل.
+Gerade hat kein Tier Hunger.|No pet is hungry right now.|Şu anda hiçbir hayvan aç değil.|Ahora ninguna mascota tiene hambre.|لا يوجد حيوان جائع الآن.
+Genug gestreichelt! Neue Herzen gibt es jetzt fürs Füttern, Bürsten und Ballspielen.|Enough petting! Earn new hearts by feeding, brushing and playing ball.|Bu kadar okşamak yeter! Yeni kalpler için besle, fırçala ve top oyna.|¡Basta de caricias! Gana más corazones dando de comer, cepillando y jugando a la pelota.|يكفي مداعبة! اكسب قلوبًا جديدة بالإطعام والتمشيط ولعب الكرة.
+Dieses Kostüm musst du zuerst im Spiel finden.|You have to find this costume in the game first.|Bu kostümü önce oyunda bulmalısın.|Primero tienes que encontrar este disfraz en el juego.|عليك أن تجد هذا الزي في اللعبة أولًا.
+Gefunden: {}! Ab jetzt gibt es das Kostüm auch im Shop.|Found: {}! You can now buy this costume in the shop too.|Bulundu: {}! Bu kostüm artık mağazada da var.|Encontrado: {}. Ahora este disfraz también está en la tienda.|وجدت: {}! أصبح هذا الزي متاحًا في المتجر أيضًا.
+Ein Kostüm ist noch versteckt. Such in Kisten, Spinden und Müllcontainern!|One costume is still hidden. Look in crates, lockers and bins!|Bir kostüm hâlâ saklı. Sandıklara, dolaplara ve çöp konteynerlerine bak!|Queda un disfraz escondido. ¡Busca en cajas, taquillas y contenedores!|لا يزال زي واحد مخبأ. ابحث في الصناديق والخزائن وحاويات القمامة!
+Noch {} Kostüme sind versteckt. Was du in Kisten, Spinden und Müllcontainern findest, gibt es danach hier.|{} costumes are still hidden. Whatever you find in crates, lockers and bins will then appear here.|{} kostüm hâlâ saklı. Sandıklarda, dolaplarda ve çöp konteynerlerinde bulduklarını sonra burada görürsün.|Quedan {} disfraces escondidos. Los que encuentres en cajas, taquillas y contenedores aparecerán aquí.|لا يزال {} زيًا مخبأً. ما تجده في الصناديق والخزائن وحاويات القمامة سيظهر هنا.
+Merk dir die Frisur!|Remember the hairstyle!|Saç modelini aklında tut!|¡Recuerda el peinado!|تذكر التسريحة!
+Weißt du es noch?|Do you still remember?|Hâlâ hatırlıyor musun?|¿Todavía te acuerdas?|هل ما زلت تتذكر؟
+Wie war die Frisur?|What was the hairstyle?|Saç modeli nasıldı?|¿Cómo era el peinado?|كيف كانت التسريحة؟
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
