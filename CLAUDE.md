@@ -39,6 +39,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
+| Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
@@ -64,6 +65,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `aufgaben.js` | Aufgaben der Hauptfiguren |
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
+| `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen` |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
 | `tierlaute.js`, `tierlaute/` | Echte Tierstimmen (CC0), Herkunft in `tierlaute/LIES_MICH.md`. Nach Änderungen `node werkzeug/tierlaute.mjs` |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
@@ -135,7 +137,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild
 - Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort
 - Dinge nicht zu leicht verschenken. Preise in Relation: aufwendige Kostüme, besondere Tiere und Grundstücke kosten deutlich mehr
-- Neue Gebäude in Hometown dazwischenquetschen, dicht und bunt
+- Hometown ist eine Hügelstadt: Häuserreihen auf Stufen, Straße als Schlange dazwischen, echte Bauformen in kräftigen Farben, wichtige Orte mit großem Wahrzeichen auf dem Dach, dazwischen schmale Altstadthäuser. Nichts Comichaftes. Neue Gebäude dicht dazwischen (`PLATZ`, `ALTSTADT` in haeuser.js)
+- Villa, Barockhaus und Schloss kosten Münzen (`GMUENZ`), Aussehen in `stilBau`, kein Ausbau
 - Figuren: puppenhaft wie Sammelfiguren, großer Kopf, kurze Glieder, glatt und ohne Umriss. Kinder mit kurzen Beinen, Erwachsene als Ankleidepuppe mit längeren. Rundliche Puppenhände auch in der Brille. Keine Figuren aus Animes nachbauen
 - Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
 - Keine fremden Marken, Figuren oder Grafiken übernehmen

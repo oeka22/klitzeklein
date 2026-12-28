@@ -41,7 +41,8 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
 - **In die Hand:** Kleine Dinge antippen und „In die Hand“ wählen, oder im Rucksack antippen. Die Figur trägt sie sichtbar und gibt sie von selbst ab, sobald sie bei jemandem steht, der sie haben möchte. Nimmt sie etwas Neues, wandert das Alte in den Rucksack
 - **Stoffe:** Alles Tragbare verhält sich wie in echt. Pudding wackelt, ein Squishy gibt nach, Wasser schwappt im Glas, das Handy leuchtet, die Schneekugel schneit, Metall glitzert, warmes Essen dampft, Kekse klappern
-- **Eigene Grundstücke:** Garten (20 Sterne) und zweites Haus (35 Sterne) auf der Karte kaufen. Beide richtet man wie das Zuhause frei ein
+- **Eigene Grundstücke:** auf der Karte kaufen und frei einrichten. Garten (30 Sterne), zweites Haus (60 Sterne), Villa (600 Münzen), Barockhaus (1200 Münzen) und Schloss (2500 Münzen). Alle Preise stehen in der Verwaltung
+- **Hometown als Hügelstadt:** Häuser in Stufen mit großen Wahrzeichen auf dem Dach, dazwischen eine Straße in Schlangenform bis zum Schloss
 - **Themenmöbel:** in der Kiste fünf Welten mit je sieben Möbeln für 8 Sterne: Regenbogen, Schloss, Weltraum, Dschungel, Süßigkeiten
 - **Färben:** eigene Möbel und Sachen antippen, dann „Färben“
 - **Outfits, Gefühle, Alter:** Oberteil, Hose, Schuhe und Schmuck mischen und als Outfit merken, acht Gefühle, fünf Altersstufen vom Baby bis zu den Großeltern

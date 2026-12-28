@@ -1180,6 +1180,31 @@ Noch {} Kostüme sind versteckt. Was du in Kisten, Spinden und Müllcontainern f
 Merk dir die Frisur!|Remember the hairstyle!|Saç modelini aklında tut!|¡Recuerda el peinado!|تذكر التسريحة!
 Weißt du es noch?|Do you still remember?|Hâlâ hatırlıyor musun?|¿Todavía te acuerdas?|هل ما زلت تتذكر؟
 Wie war die Frisur?|What was the hairstyle?|Saç modeli nasıldı?|¿Cómo era el peinado?|كيف كانت التسريحة؟
+Villa|Villa|Villa|Villa|فيلا
+Barockhaus|Baroque house|Barok ev|Casa barroca|بيت باروكي
+Wohnhalle|Living hall|Oturma salonu|Gran salón|قاعة المعيشة
+Gartenzimmer|Garden room|Bahçe odası|Sala del jardín|غرفة الحديقة
+Lichtzimmer|Bright room|Aydınlık oda|Sala luminosa|الغرفة المضيئة
+Terrassenzimmer|Terrace room|Teras odası|Sala de la terraza|غرفة الشرفة
+Blauer Salon|Blue salon|Mavi salon|Salón azul|الصالون الأزرق
+Goldener Saal|Golden hall|Altın salon|Salón dorado|القاعة الذهبية
+Rosa Salon|Pink salon|Pembe salon|Salón rosa|الصالون الوردي
+Grüner Salon|Green salon|Yeşil salon|Salón verde|الصالون الأخضر
+Schlossküche|Castle kitchen|Şato mutfağı|Cocina del castillo|مطبخ القصر
+Rittersaal|Knights' hall|Şövalye salonu|Sala de los caballeros|قاعة الفرسان
+Thronsaal|Throne room|Taht odası|Sala del trono|قاعة العرش
+Bibliothek|Library|Kütüphane|Biblioteca|المكتبة
+Gästezimmer|Guest room|Misafir odası|Habitación de invitados|غرفة الضيوف
+Festsaal|Ballroom|Balo salonu|Salón de fiestas|قاعة الاحتفالات
+Turmzimmer|Tower room|Kule odası|Habitación de la torre|غرفة البرج
+Sternenzimmer|Star room|Yıldız odası|Habitación de las estrellas|غرفة النجوم
+Königszimmer|Royal room|Kraliyet odası|Habitación real|الغرفة الملكية
+Eine moderne Villa mit Pool, Dachterrasse und vier hellen Räumen zum Einrichten|A modern villa with a pool, a roof terrace and four bright rooms to furnish|Havuzlu, çatı teraslı ve döşeyebileceğin dört aydınlık odalı modern bir villa|Una villa moderna con piscina, azotea y cuatro salas luminosas para decorar|فيلا حديثة مع مسبح وشرفة على السطح وأربع غرف مضيئة لتأثيثها
+Ein Barockhaus mit Kuppel, goldenem Saal und drei Salons zum Einrichten|A baroque house with a dome, a golden hall and three salons to furnish|Kubbeli, altın salonlu ve döşeyebileceğin üç salonlu bir barok ev|Una casa barroca con cúpula, salón dorado y tres salones para decorar|بيت باروكي بقبة وقاعة ذهبية وثلاثة صالونات لتأثيثها
+Ein Schloss mit Türmen, Thronsaal, Festsaal und neun Räumen zum Einrichten|A castle with towers, a throne room, a ballroom and nine rooms to furnish|Kuleleri, taht odası, balo salonu ve döşeyebileceğin dokuz odası olan bir şato|Un castillo con torres, sala del trono, salón de fiestas y nueve salas para decorar|قصر بأبراج وقاعة عرش وقاعة احتفالات وتسع غرف لتأثيثها
+Die Villa gehört jetzt dir!|The villa is yours now!|Villa artık senin!|¡La villa ya es tuya!|الفيلا أصبحت لك!
+Das Barockhaus gehört jetzt dir!|The baroque house is yours now!|Barok ev artık senin!|¡La casa barroca ya es tuya!|البيت الباروكي أصبح لك!
+Das Schloss gehört jetzt dir!|The castle is yours now!|Şato artık senin!|¡El castillo ya es tuyo!|القصر أصبح لك!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

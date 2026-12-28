@@ -29,7 +29,11 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Sammelpuppen, das in der Que
 
 Danach (27. und 28. Dezember): Kellnern und Arzt als Merkspiele, Berufskleidung, Nachfrage bei Käufen, Malen, Menüs seitlich, Brille mit Zeigefinger-Knopf (ziehen, greifen, werfen), Wasserpark, Bobbahn und Rodelbahn, tragen in beiden Händen und schieben, Winterspiele mit Rekordtafel, Gondelbahn mit Farbgeheimnis, neue gerechnete Töne, Symbole am Gegenstand, eigene Winterorte, Bitty-Haus, echte Tierstimmen statt gerechneter, Tierbälle und Bürsten als Verbrauchsgut, Kostüme erst nach dem Finden im Shop, Friseur als Merkspiel, viele weitere Zahlen im Admin-Menü. Auf der echten Quest 3S noch zu prüfen: Zugstärke, Fahrtempo in der Brille und ob die Kurven angenehm sind (alles im Admin-Menü einstellbar).
 
+Am 28. Dezember: Hometown als Hügelstadt (`haeuser.js`). Der Nutzer wählte Stufen mit Schlangenstraße, echte Bauformen, kräftige Farben und Wahrzeichen als Dachfiguren. Dazu Villa, Barockhaus und Schloss als eigene Häuser für Münzen. Mehrere Tiere folgen seitdem nebeneinander und hintereinander.
+
 ## Noch offen
+
+- [ ] Auf echter Quest 3S prüfen: Hügelstadt, Lesbarkeit der Schilder und Bildrate
 
 - [ ] Rückmeldung zu den neuen Tierstimmen: ausgesucht nach Messwerten, gehört hat sie bisher niemand
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
