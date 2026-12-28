@@ -111,8 +111,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Kostüme zum Behalten kosten mindestens 150 Münzen
 - Alle Preise und Regeln gehören ins Admin-Menü: Eintrag in `FELDER` (online.js), übernommen in `anwenden()`
 - Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
-- Kellnern ist ein Merkspiel: Bestellung zehn Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
-- Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan acht Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
+- Kellnern ist ein Merkspiel: Bestellung fünf Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
+- Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan fünf Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
 - Das Menü unten ist eingeklappt (`#menue`, `menuAuf()`, Admin: `menuZu`, `menuSek`) und erscheint nur bei Bedarf. Tests öffnen es vorher mit `#menue`
 - Beim Gestalten einer Figur zählt das eigene Gesicht, nie das eingestellte Gefühl (`ohneGefuehl`), sonst sehen alle Gesichter und Münder gleich aus
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
@@ -127,7 +127,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
-- Friseur ist ein Merkspiel wie Kellnern und Arzt
+- Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)
 - Nichts soll babyhaft wirken, auch wegen der Altersregeln von Meta (unter 10 nicht erlaubt)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)
 - Sterne auf Rutschen und Bobbahn hängen links und rechts, man greift danach (Hand, Maus, Finger). Ab und zu fliegt ein Vogel vorbei, Berühren gibt drei echte Sterne (`vogelAn`)
