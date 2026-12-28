@@ -42,6 +42,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
+| Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
 
@@ -75,7 +76,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
 - Menüs liegen seitlich: `SB` ist ihre Breite, `BW()` die freie Bildbreite links davon. Kamerarechnungen mit `BW()` statt `W2`, Klickpunkte weiter mit `W2`. Der Rest des Bildes wird mit `setViewOffset` rechts angehängt (`projektion`)
-- Bahnen: Verlauf in `BAHN` (bahnen.js), gebaut von `bahnBau`, gefahren in `bahnSpiel` mitten im echten Ort (`s.S===S`, deshalb räumt `spAus` dort nichts weg). Zwischen zwei Lagen mindestens 0,8 Abstand lassen
+- Bahnen: Verlauf in `BAHN` (bahnen.js), gebaut von `bahnBau`, gefahren in `bahnSpiel` mitten im echten Ort (`s.S===S`, deshalb räumt `spAus` dort nichts weg). Fahrstühle in `LIFT`. Zwischen zwei Lagen mindestens 0,8 Abstand lassen, nichts darf in eine Fahrbahn ragen (der Test prüft das)
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
 - Zeichenaufwand klein halten: zu Hause etwa 410 Zeichenaufrufe am PC, 240 auf der Quest
 
@@ -98,7 +99,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan acht Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
 - Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
-- Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten in der Hand. In der Brille fährt man wirklich selbst
+- Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten in der Hand. In der Brille fährt man wirklich selbst. Nach oben geht es mit gläsernen Fahrstühlen
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material

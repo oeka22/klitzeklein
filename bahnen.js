@@ -11,6 +11,10 @@ export const BAHN={
  steil:{ort:'schwimmbad',art:'nass',n:'Steilrutsche',c:'#f2553f',r:.46,p:()=>[[5,9.35,-15.2],[5,9.3,-14.5],[5,8.9,-13.9],[5,7.2,-13.2],[5,4.6,-12.3],[5,2.2,-11.3],[5,.8,-10.1],[5,.42,-8.9],[5,.55,-7.9],[5,.3,-6.8],[5,.18,-5.9],[5,.17,-5]]},
  bob:{ort:'bobbahn',art:'eis',n:'Bobbahn',c:'#dff1fb',r:.62,p:()=>[[-9.6,11.4,-15],[-8.6,11.35,-15],[-7.4,11,-15],[-5.4,9.4,-15],[-3.6,7.9,-14.8],[-1.4,7.5,-14.1],[.8,7.3,-13.5],[2.9,7.15,-13.65],...kreis(5,-10.9,2.8,7,4.4,-Q,Q+P2,2.8),[3,4.15,-8.2],[1.2,3.9,-8.7],[-.6,3.2,-8.9],[-2.4,2.95,-8.4],[-4.4,2.85,-7.9],...kreis(-6.2,-9.9,2,2.8,1.35,Q,Q+P2),[-7.9,1.15,-7.75],[-9.2,.95,-7.1],[-9.5,.8,-6.1],[-8.4,.65,-5.25],[-6.2,.5,-5.05],[-3,.36,-5.3],[0,.3,-5.35],[3,.26,-5.1],[6,.24,-5.1],[8.8,.24,-5.1]]},
  rodel:{ort:'winter',art:'schnee',n:'Rodelbahn',c:'#f4f9ff',r:.95,p:()=>[[-8.8,6.7,-14.6],[-7.9,6.6,-14.6],[-5.8,6,-14.6],[-2.6,5.2,-14.2],[1.2,4.6,-14.5],[4.8,4,-14],[7.1,3.5,-12.6],[6.6,3,-11],[4,2.55,-10.5],[.6,2.15,-10.9],[-2.8,1.75,-10.6],[-5.8,1.45,-9.6],[-6.9,1.1,-8],[-5.4,.8,-6.7],[-2.4,.55,-6.5],[.6,.4,-6.1],[3.4,.22,-5.4],[6.2,.12,-5.3],[8.6,.1,-5.3]]}};
+/* Fahrstühle: Schacht (x, z), Weg der Figur unten (von), Höhe je Bahn (oben) und Weg oben bis zum Start (steg) */
+export const LIFT={haupt:{ort:'schwimmbad',x:TX,z:TZ,von:[TX-3.9,TZ+.5],h:11.15},steil:{ort:'schwimmbad',x:6.4,z:-15.3,von:[6.4,-12.4],h:9.2},bob:{ort:'bobbahn',x:-11.15,z:-15.2,von:[-11.15,-12.2],h:11.2},rodel:{ort:'winter',x:-11.1,z:-11.7,von:[-11.1,-8.8],h:6.65}};
+for(const[k,l,oben,steg]of[['blau','haupt',9.75,[]],['pink','haupt',9.75,[]],['gelb','haupt',11.15,[]],['steil','steil',9.2,[]],['bob','bob',11.2,[]],['rodel','rodel',6.65,[[-9.5,-13.95]]]])Object.assign(BAHN[k],{lift:l,oben,steg});
+export const liftsIn=k=>Object.keys(LIFT).filter(l=>LIFT[l].ort===k);
 export const bahnenIn=k=>Object.keys(BAHN).filter(b=>BAHN[b].ort===k);
 const FERTIG={};
 /* Fahrweg: alle 12 cm ein Punkt mit Richtung, Seite und Krümmung */

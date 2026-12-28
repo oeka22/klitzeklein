@@ -1056,6 +1056,7 @@ Platsch!|Splash!|Şap!|¡Chof!|طرطشة!
 Such dir eine Rutsche aus!|Pick a slide!|Bir kaydırak seç!|¡Elige un tobogán!|اختر منزلقًا!
 fährt gern Bob|loves bobsleigh|bob kaymayı sever|le encanta el bobsleigh|يحب ركوب البوب
 Bahnwart|Track keeper|Pist görevlisi|Encargado de la pista|حارس المسار
+Gleich oben|Skip to the top|Hemen yukarı|Directo arriba|إلى الأعلى مباشرة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
