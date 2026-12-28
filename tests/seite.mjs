@@ -11,4 +11,8 @@ for(const[w,h]of[[390,780],[844,390],[1200,760]]){
   pruefe(n+' Kochen: Herd im freien Teil',x[0]>0&&x[0]<k.sheet[0]&&x[1]>60&&x[1]<h-60,x);pruefe(n+' Kochen: nichts überdeckt sich',!ueber(k.sheet,k.mode)&&!ueber(k.sheet,k.tabs)&&!ueber(k.topf,k.tabs),k);
   for(const t of['bauen','kiste']){await p.evaluate(t=>KK.openSheet(t),t);const z=await stand();pruefe(`${n} ${t}: seitlich, Bild bleibt`,frei(z)&&Math.abs(z.y-a.y)<.25&&!ueber(z.sheet,z.mode)&&!ueber(z.reiter,z.tabs),z)}
   await p.evaluate(()=>KK.openSheet(null));const e=await stand();pruefe(n+' geschlossen: Bild wieder ganz',e.sb===0&&!e.sheet&&Math.abs(e.d-a.d)<.1&&!await p.evaluate(()=>KK.cam.view?.enabled),[a,e]);
+  /* Menü unten: eingeklappt, auf Knopfdruck da, nach dem Antippen der Welt wieder weg */
+  const zu=()=>p.evaluate(async()=>{await new Promise(f=>setTimeout(f,80));const s=q=>document.querySelector(q).getBoundingClientRect().width>0;return[s('#tabs'),s('#menue')].join()}),m=[await zu()];await p.click('#menue');m.push(await zu());await p.mouse.click(w/2,h*.45);m.push(await zu());await p.click('#menue');await p.click('#tabs button:has-text("Kiste")');m.push(await zu());await p.evaluate(()=>KK.openSheet(null));m.push(await zu());
+  await p.evaluate(()=>KK.C2.menuSek=.3);await p.click('#menue');await p.waitForTimeout(500);m.push(await zu());await p.evaluate(()=>{KK.C2.menuZu=false;KK.openSheet(null)});await p.evaluate(()=>KK.openSheet('kiste'));await p.evaluate(()=>KK.openSheet(null));m.push(await zu());
+  pruefe(n+' Menü klappt auf und zu',m.join(' ')==='false,true true,false false,true true,false false,true false,true true,false',m);
   await(w>1000?ende(b):b.close())}

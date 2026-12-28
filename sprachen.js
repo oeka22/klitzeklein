@@ -1258,6 +1258,7 @@ Kapitän|Captain|Kaptan|Capitán|قبطان
 angelt gern|loves fishing|balık tutmayı sever|le gusta pescar|تحب الصيد
 DJ Malik|DJ Malik|DJ Malik|DJ Malik|دي جي مالك
 Kapitän Hein|Captain Hein|Kaptan Hein|Capitán Hein|القبطان هاين
+Menü öffnen|Open menu|Menüyü aç|Abrir menú|فتح القائمة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
