@@ -1143,6 +1143,26 @@ Vogel erwischt!|You caught the bird!|Kuşu yakaladın!|¡Atrapaste el pájaro!|�
 Töne aus|Sounds off|Sesleri kapat|Quitar sonidos|إيقاف الأصوات
 Töne an|Sounds on|Sesleri aç|Activar sonidos|تشغيل الأصوات
 Töne|Sounds|Sesler|Sonidos|الأصوات
+Nach links|To the left|Sola|A la izquierda|إلى اليسار
+Nach rechts|To the right|Sağa|A la derecha|إلى اليمين
+Skisprungschanze|Ski jump|Kayakla atlama kulesi|Trampolín de esquí|منصة القفز بالزلاجات
+Eisstadion|Ice stadium|Buz stadyumu|Estadio de hielo|ملعب الجليد
+Curlinghalle|Curling hall|Körling salonu|Sala de curling|صالة الكيرلنغ
+Auslauf|Landing area|İniş alanı|Zona de llegada|منطقة الهبوط
+Skischule|Ski school|Kayak okulu|Escuela de esquí|مدرسة التزلج
+Eislauffläche|Skating rink|Paten pisti|Pista de patinaje|حلبة التزلج
+Kufenstube|Skate hut|Paten kulübesi|Caseta de patines|كوخ المزالج
+Teestube|Tea house|Çay evi|Casa de té|بيت الشاي
+Winterspiele, Gondelbahn, Bobbahn und Skihütte|Winter games, cable car, bobsled and ski lodge|Kış oyunları, teleferik, kızak pisti ve kayak evi|Juegos de invierno, teleférico, bobsleigh y cabaña|ألعاب الشتاء والتلفريك والزلاجة وكوخ التزلج
+Sprungtrainer|Jump coach|Atlama antrenörü|Entrenador de saltos|مدرب القفز
+läuft gern Schlittschuh|loves ice skating|buz pateni yapmayı sever|le encanta patinar|تحب التزلج على الجليد
+Eismeister|Ice master|Buz ustası|Maestro del hielo|خبير الجليد
+Bittys 1–50|Bittys 1–50|Bittyler 1–50|Bittys 1–50|البيتي 1–50
+Bittys 51–100|Bittys 51–100|Bittyler 51–100|Bittys 51–100|البيتي 51–100
+Bitty-Haus|Bitty House|Bitty Evi|Casa Bitty|بيت البيتي
+Zum Bitty-Haus|To the Bitty House|Bitty Evi'ne git|A la Casa Bitty|إلى بيت البيتي
+Dieser Bitty versteckt sich noch. Jeden Tag kommen neue dazu!|This Bitty is still hiding. New ones appear every day!|Bu Bitty hâlâ saklanıyor. Her gün yenileri gelir!|Este Bitty aún está escondido. ¡Cada día llegan nuevos!|هذا البيتي ما زال مختبئًا. يأتي الجديد كل يوم!
+Jeden Tag verstecken sich neue Bittys in Büschen, Kartons und Baumstümpfen.|Every day new Bittys hide in bushes, boxes and tree stumps.|Her gün yeni Bittyler çalılara, kutulara ve kütüklere saklanır.|Cada día nuevos Bittys se esconden en arbustos, cajas y tocones.|كل يوم يختبئ بيتي جديد في الشجيرات والصناديق وجذوع الأشجار.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

@@ -46,6 +46,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
 | Knöpfe Haus, Musik, Töne, Vorlesen | `dauer` |
+| Auswahl, Symbole am Gegenstand | `steuer hand greifen` |
+| Bittys, Bitty-Haus | `bitty welt` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -108,9 +110,12 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
 - Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
 - Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten am Band. In der Brille fährt man wirklich selbst. Nach oben geht es mit gläsernen Fahrstühlen. Im Ort schmal, im Spiel breit: Blau dreifach, Rosa und Bob doppelt, Gelb und Steil schmal mit Sprüngen. Rodeln ist ein offener Hang mit Slalom, Hütchen und Schanzen. Jede Fahrt mindestens zehn Sekunden, Sterne einsammeln
+- Schneetal soll voll und winterlich sein (`winterKarte`: See, Iglus, Skihang, Loipe). Winterspiele haben eigene Orte: `skisprung`, `eisstadion`, `curlinghalle`, die Tafel steht am Siegerplatz `spiele` mit Eisschloss. Bauten in `WINTERBAU`
 - Winterspiele im Schneetal (nicht „Olympia“, keine Ringe): Skispringen immer mindestens zehn Sekunden in der Luft, Schwung am Anlauf und ausgebreitete Arme bringen Weite. Eislauf im Takt, Curling mit Gefühl. Bestwerte je Figur in `W.wspiele`, auch Bob und Rodeln zählen, Tafel vor Ort
 - Gondelbahn im Schneetal, zwei Gondeln von Ecke zu Ecke (`gondeltal`, `gondelberg`). Die Fahrt geht über die echte Landkarte (`karten.schneetal` wird dafür umgehängt und vergrößert). Geheimnis: Farben an der Station merken (Schneemann, Laternen), zwei Hebel ziehen, Farbtafel lösen, Geschenk. Danach neue Farben, großes Geschenk nur einmal je Zeitraum
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
+- Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, mit Pfeilen links und rechts zum Schieben, kein Menü unten. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
+- Bitty-Haus neben dem Zuhause (`bittyhaus`): Regale für 100 Bittys, jeder hat seinen Platz. 13 feste Verstecke, die anderen verstecken sich täglich neu (`bittyTag`)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)
 - Sterne auf Rutschen und Bobbahn hängen links und rechts, man greift danach (Hand, Maus, Finger). Ab und zu fliegt ein Vogel vorbei, Berühren gibt drei echte Sterne (`vogelAn`)
 - Knöpfe in laufenden Spielen nur über `werk()` setzen, sonst werden sie mitten im Klick neu gebaut
