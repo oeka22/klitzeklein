@@ -27,6 +27,8 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Sammelpuppen, das in der Que
 | In die Hand nehmen, von selbst übergeben, Wünsche bleiben gemerkt | Übergeben war unverständlich und Wünsche verschwanden |
 | Ablegen dort, wo man hinschaut | Dinge landeten bei der Figur außerhalb des Bildes |
 
+Danach (27. und 28. Dezember): Kellnern und Arzt als Merkspiele, Berufskleidung, Nachfrage bei Käufen, Malen, Menüs seitlich, Brille mit Zeigefinger-Knopf (ziehen, greifen, werfen), Wasserpark, Bobbahn und Rodelbahn. Auf der echten Quest 3S noch zu prüfen: Zugstärke, Fahrtempo in der Brille und ob die Kurven angenehm sind (alles im Admin-Menü einstellbar).
+
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate

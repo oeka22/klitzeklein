@@ -1029,6 +1029,33 @@ Neues Blatt|New sheet|Yeni sayfa|Hoja nueva|ورقة جديدة
 Laufen: Greif nach vorn, halte den Zeigefinger-Knopf und zieh dich heran. Dinge nimmst du genauso: Knopf halten zum Greifen, loslassen zum Ablegen, mit Schwung zum Werfen. Auch Armschwung und linker Stick gehen.|Walking: Reach forward, hold the trigger and pull yourself along. Pick things up the same way: hold to grab, let go to put down, swing to throw. Swinging your arms and the left stick work too.|Yürümek: Öne uzan, işaret parmağı düğmesini basılı tut ve kendini çek. Eşyaları da böyle alırsın: tutmak için basılı tut, bırakmak için bırak, atmak için salla. Kol sallamak ve sol çubuk da olur.|Caminar: estira la mano, mantén el gatillo y tira de ti hacia delante. Las cosas se cogen igual: mantén para agarrar, suelta para dejar, con impulso para lanzar. También sirven balancear los brazos y el stick izquierdo.|المشي: مُدّ يدك إلى الأمام، اضغط زر السبابة مع الاستمرار واسحب نفسك. وهكذا تمسك الأشياء: اضغط للإمساك، اترك للوضع، ولوّح للرمي. يمكنك أيضًا تحريك ذراعيك أو العصا اليسرى.
 Merk dir die Reihenfolge!|Remember the order!|Sırayı aklında tut!|¡Recuerda el orden!|تذكّر الترتيب!
 Was kommt zuerst?|What comes first?|Önce ne gelir?|¿Qué va primero?|ما الذي يأتي أولًا؟
+Skihütte, Rodelbahn, Eisbahn und Bobbahn|Ski lodge, sled run, ice rink and bobsleigh|Kayak evi, kızak pisti, buz pateni ve bob pisti|Refugio, pista de trineos, de hielo y de bobsleigh|كوخ التزلج ومنحدر المزلجات وحلبة الجليد ومسار البوب
+Wasserpark, Strand und Hotel|Water park, beach and hotel|Su parkı, plaj ve otel|Parque acuático, playa y hotel|حديقة مائية وشاطئ وفندق
+Bobbahn|Bobsleigh run|Bob pisti|Pista de bobsleigh|مسار البوب
+Bobstart|Bobsleigh start|Bob başlangıcı|Salida del bobsleigh|انطلاق البوب
+Zielwiese|Finish area|Varış alanı|Zona de meta|ساحة الوصول
+Blaue Rutsche|Blue slide|Mavi kaydırak|Tobogán azul|المنزلق الأزرق
+Rosa Rutsche|Pink slide|Pembe kaydırak|Tobogán rosa|المنزلق الوردي
+Gelbe Rutsche|Yellow slide|Sarı kaydırak|Tobogán amarillo|المنزلق الأصفر
+Steilrutsche|Steep slide|Dik kaydırak|Tobogán empinado|المنزلق الحاد
+Rutschen|Slide|Kay|Deslizarse|انزلاق
+Bob fahren|Ride the bobsleigh|Bob kay|Montar en bobsleigh|اركب البوب
+Rodeln|Go sledding|Kızak kay|Bajar en trineo|تزلج بالمزلجة
+Nimm zuerst einen Schlitten in die Hand!|Pick up a sled first!|Önce eline bir kızak al!|¡Primero coge un trineo!|خذ مزلجة بيدك أولًا!
+Was für eine Fahrt!|What a ride!|Ne yolculuktu ama!|¡Menudo viaje!|يا لها من رحلة!
+Juhu, gut gefahren!|Yay, great ride!|Yaşasın, iyi sürdün!|¡Yuju, buen viaje!|مرحى، قيادة رائعة!
+Das hat gekribbelt!|That tickled!|İçim gıdıklandı!|¡Qué cosquilleo!|كان ذلك مثيرًا!
+{} von 5 Perlen|{} of 5 pearls|5 incinin {} tanesi|{} de 5 perlas|{} من 5 لآلئ
+Neig den Kopf oder nimm den Stick zum Lenken.|Lean your head or use the stick to steer.|Yön vermek için başını eğ ya da çubuğu kullan.|Inclina la cabeza o usa el stick para girar.|أمِل رأسك أو استخدم العصا للتوجيه.
+Eigene Sicht|My view|Benim gözümden|Mi vista|منظوري
+Los!|Go!|Haydi!|¡Vamos!|هيا!
+Hui!|Whee!|Vuhu!|¡Yuju!|ووو!
+Neue Bestzeit!|New best time!|Yeni en iyi süre!|¡Nuevo récord!|أفضل وقت جديد!
+Im Ziel!|Finish!|Varış!|¡Meta!|وصلت!
+Platsch!|Splash!|Şap!|¡Chof!|طرطشة!
+Such dir eine Rutsche aus!|Pick a slide!|Bir kaydırak seç!|¡Elige un tobogán!|اختر منزلقًا!
+fährt gern Bob|loves bobsleigh|bob kaymayı sever|le encanta el bobsleigh|يحب ركوب البوب
+Bahnwart|Track keeper|Pist görevlisi|Encargado de la pista|حارس المسار
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
