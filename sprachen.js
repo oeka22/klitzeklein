@@ -1059,6 +1059,12 @@ Bahnwart|Track keeper|Pist görevlisi|Encargado de la pista|حارس المسا�
 Gleich oben|Skip to the top|Hemen yukarı|Directo arriba|إلى الأعلى مباشرة
 {} von {} Sternen|{} of {} stars|{} / {} yıldız|{} de {} estrellas|{} من {} نجوم
 {} von {} Sternen, {} Tore|{} of {} stars, {} gates|{} / {} yıldız, {} kapı|{} de {} estrellas, {} puertas|{} من {} نجوم، {} بوابات
+Du schiebst jetzt. Geh einfach los!|You are pushing now. Just walk!|Şimdi itiyorsun. Yürümen yeter!|Ahora empujas. ¡Echa a andar!|أنت تدفع الآن. امشِ فقط!
+Du ziehst jetzt am Band. Geh einfach los!|You are pulling the rope now. Just walk!|Şimdi ipten çekiyorsun. Yürümen yeter!|Ahora tiras de la cuerda. ¡Echa a andar!|أنت تسحب الحبل الآن. امشِ فقط!
+Loslassen|Let go|Bırak|Soltar|اترك
+Schieben|Push|İt|Empujar|ادفع
+Am Band ziehen|Pull by the rope|İple çek|Tirar de la cuerda|اسحب بالحبل
+Nimm zuerst einen Schlitten ans Band!|Take a sled by the rope first!|Önce bir kızağı ipinden tut!|¡Primero coge un trineo por la cuerda!|أمسك أولًا مزلجة من حبلها!
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

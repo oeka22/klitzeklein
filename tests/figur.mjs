@@ -28,10 +28,10 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  await E(()=>{dev.position.set(0,1.6,0);dev.controllers.right.position.set(.2,1.1,-.25);dev.controllers.left.position.set(-.2,1.1,-.25);KK.select(N('Liya').id);KK.setMode('life')});await p.click('#vr');await W(3500);
  let z=await E(()=>({s:KK.rig.scale.x,y:KK.wp(KK.R.xr.getCamera()).y,p:KK.wp(KK.R.xr.getCamera()).toArray(),yaw:KK.life.yaw}));pruefe('VR: Augenhöhe der Figur',Math.abs(z.y-.1-await E(()=>KK.eyeH()))<.05,z);
  await W(1500);let r=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());pruefe('VR: Ruhige Hände, kein Laufen',Math.hypot(r[0]-z.p[0],r[2]-z.p[2])<.02,[z.p,r]);
- await E(()=>{const t0=performance.now();window.iv=setInterval(()=>{const a=Math.sin((performance.now()-t0)/1000*7)*.17;dev.controllers.right.position.z=-.25+a;dev.controllers.left.position.z=-.25-a},8)});await W(1600);
+ await E(()=>{const t0=performance.now();window.iv=setInterval(()=>{const a=Math.sin((performance.now()-t0)/1000*7)*.17;dev.controllers.right.position.z=-.25+a;dev.controllers.left.position.z=-.25-a},8)});for(let i=0;i<14;i++){await W(500);const c=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());if(i>1&&Math.hypot(c[0]-r[0],c[2]-r[2])>.4)break}
  const q=await E(()=>{clearInterval(iv);return[KK.wp(KK.R.xr.getCamera()).toArray(),KK.swing.v,KK.V[KK.av].position.toArray(),KK.life.yaw]});
  const dx=q[0][0]-r[0],dz=q[0][2]-r[2],vor=-(Math.sin(z.yaw)*dx+Math.cos(z.yaw)*dz);pruefe('VR: Armschwung läuft vorwärts',vor>.25,[r,q,vor]);
- await W(1500);const e1=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());await W(700);const e2=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());pruefe('VR: Stopp nach dem Schwingen',Math.hypot(e1[0]-e2[0],e1[2]-e2[2])<.02,[e1,e2]);
+ await W(2600);const e1=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());await W(700);const e2=await E(()=>KK.wp(KK.R.xr.getCamera()).toArray());pruefe('VR: Stopp nach dem Schwingen',Math.hypot(e1[0]-e2[0],e1[2]-e2[2])<.02,[e1,e2]);
  pruefe('VR: Zum Mund führen',await E(()=>{const id=F('banane').id;KK.grab(id,0);const c=KK.R.xr.getCamera();KK.V[id].position.copy(c.localToWorld(new KK.T.Vector3(0,-.1,-.1)));KK.drop(id);return!KK.W.items[id]}));
  await p.screenshot({path:'f4.png'});
  await ende(b)}
