@@ -135,7 +135,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Knöpfe „Nach Hause“, „Musik“ und „Töne“ sind immer zu sehen, oben neben dem Ortsnamen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
-- Jedes tragbare Ding verhält sich wie sein Material
+- Jedes tragbare Ding verhält sich wie sein Material. Mützen, Hüte, Speisen und alles Feste sind starr (`STOFF` mit `[0,0,0,0]`), nachgeben dürfen nur weiche Dinge, Papier, Ballons und Flüssigkeit im Glas. Sterne funkeln nur an Pokal und Krone
 - Versteckt werden Bittys (Fantasiewesen), keine Puppen
 - Startsprache Englisch, Hauptfigur Liya
 - Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild
