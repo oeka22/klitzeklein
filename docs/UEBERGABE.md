@@ -31,9 +31,11 @@ Danach (27. und 28. Dezember): Kellnern und Arzt als Merkspiele, Berufskleidung,
 
 Am 28. Dezember: Hometown als Hügelstadt (`haeuser.js`). Der Nutzer wählte Stufen mit Schlangenstraße, echte Bauformen, kräftige Farben und Wahrzeichen als Dachfiguren. Dazu Villa, Barockhaus und Schloss als eigene Häuser für Münzen. Mehrere Tiere folgen seitdem nebeneinander und hintereinander.
 
+Am 28. Dezember, danach: Sonnenbucht im selben Stil (`KARTEN.bucht` in haeuser.js, Orte und Gegenstände in `bucht.js`). Neu sind Strandclub, Café, Kletterpark und Hafen, der Strand hat fünf Buchten statt zwei. Alte Spielstände bekommen sie über `auf12()`
+
 ## Noch offen
 
-- [ ] Auf echter Quest 3S prüfen: Hügelstadt, Lesbarkeit der Schilder und Bildrate
+- [ ] Auf echter Quest 3S prüfen: Hügelstadt und Sonnenbucht (rund 375.000 Dreiecke auf der Karte), Lesbarkeit der Schilder und Bildrate
 
 - [ ] Rückmeldung zu den neuen Tierstimmen: ausgesucht nach Messwerten, gehört hat sie bisher niemand
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate

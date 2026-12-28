@@ -1205,6 +1205,59 @@ Ein Schloss mit Türmen, Thronsaal, Festsaal und neun Räumen zum Einrichten|A c
 Die Villa gehört jetzt dir!|The villa is yours now!|Villa artık senin!|¡La villa ya es tuya!|الفيلا أصبحت لك!
 Das Barockhaus gehört jetzt dir!|The baroque house is yours now!|Barok ev artık senin!|¡La casa barroca ya es tuya!|البيت الباروكي أصبح لك!
 Das Schloss gehört jetzt dir!|The castle is yours now!|Şato artık senin!|¡El castillo ya es tuyo!|القصر أصبح لك!
+Volleyballnetz|Volleyball net|Voleybol filesi|Red de voleibol|شبكة كرة طائرة
+Volleyball|Volleyball|Voleybol topu|Balón de voleibol|كرة طائرة
+Surfbrett|Surfboard|Sörf tahtası|Tabla de surf|لوح ركوب الأمواج
+Surfbrett-Ständer|Surfboard rack|Sörf tahtası standı|Soporte de tablas de surf|حامل ألواح الأمواج
+Rettungsturm|Lifeguard tower|Cankurtaran kulesi|Torre de socorrista|برج المنقذ
+Tretboot|Pedal boat|Deniz bisikleti|Barco de pedales|قارب بدواسات
+Strandkorb|Beach chair with roof|Hasır plaj koltuğu|Sillón de playa|كرسي شاطئ مسقوف
+Hängematte|Hammock|Hamak|Hamaca|أرجوحة شبكية
+Sandeimer|Sand bucket|Kum kovası|Cubo de playa|دلو رمل
+Seestern|Starfish|Deniz yıldızı|Estrella de mar|نجم البحر
+Strandbar|Beach bar|Plaj barı|Bar de playa|بار الشاطئ
+Barhocker|Bar stool|Bar taburesi|Taburete alto|كرسي مرتفع
+Loungesofa|Lounge sofa|Hasır kanepe|Sofá de terraza|أريكة الاسترخاء
+DJ-Pult|DJ desk|DJ masası|Mesa de DJ|طاولة الدي جي
+Lichterkette|String lights|Işık zinciri|Guirnalda de luces|سلسلة أضواء
+Fruchtcocktail|Fruit cocktail|Meyve kokteyli|Cóctel de frutas|كوكتيل فواكه
+Kaffeemaschine|Coffee machine|Kahve makinesi|Cafetera|آلة قهوة
+Kuchenvitrine|Cake display|Pasta vitrini|Vitrina de pasteles|واجهة عرض الكعك
+Bistrotisch|Bistro table|Bistro masası|Mesa de bistró|طاولة مقهى
+Kletterwand|Climbing wall|Tırmanma duvarı|Muro de escalada|جدار تسلق
+Seilrutsche|Zip line|Zipline|Tirolina|حبل انزلاقي
+Hängebrücke|Rope bridge|Asma köprü|Puente colgante|جسر معلق
+Kletternetz|Climbing net|Tırmanma ağı|Red de escalada|شبكة تسلق
+Steg|Jetty|İskele|Embarcadero|رصيف خشبي
+Fischerboot|Fishing boat|Balıkçı teknesi|Barco pesquero|قارب صيد
+Leuchtturm|Lighthouse|Deniz feneri|Faro|منارة
+Hafenkisten|Harbour crates|Liman kasaları|Cajas del puerto|صناديق الميناء
+Fischernetz|Fishing net|Balık ağı|Red de pesca|شبكة صيد
+Wellenbucht|Surf cove|Dalga koyu|Cala de las olas|خليج الأمواج
+Strandsport|Beach sports|Plaj sporları|Deportes de playa|رياضة الشاطئ
+Felsenbucht|Rocky cove|Kayalık koy|Cala de rocas|خليج الصخور
+Tanzfläche|Dance floor|Dans pisti|Pista de baile|ساحة الرقص
+Lounge am Pool|Poolside lounge|Havuz başı|Terraza de la piscina|استراحة المسبح
+Café am Meer|Café by the sea|Deniz kenarı kafe|Cafetería junto al mar|مقهى على البحر
+Theke und Backstube|Counter and bakery|Tezgâh ve fırın|Barra y obrador|الركن والمخبز
+Seilgarten|Rope garden|İp parkuru|Circuito de cuerdas|حديقة الحبال
+Bootshafen|Boat harbour|Tekne limanı|Puerto de barcos|مرسى القوارب
+Strandclub|Beach club|Plaj kulübü|Club de playa|نادي الشاطئ
+Kletterpark|Climbing park|Tırmanma parkı|Parque de escalada|حديقة التسلق
+Hafen|Harbour|Liman|Puerto|الميناء
+Strand, Strandclub, Café, Kletterpark und Hafen|Beach, beach club, café, climbing park and harbour|Plaj, plaj kulübü, kafe, tırmanma parkı ve liman|Playa, club de playa, cafetería, parque de escalada y puerto|شاطئ ونادي شاطئ ومقهى وحديقة تسلق وميناء
+Rettungsschwimmerin|Lifeguard|Cankurtaran|Socorrista|منقذة
+Surfer|Surfer|Sörfçü|Surfista|راكب أمواج
+baut gern Sandburgen|loves building sandcastles|kumdan kale yapmayı sever|le gusta hacer castillos de arena|تحب بناء قلاع الرمل
+Barista|Barista|Barista|Barista|باريستا
+DJ|DJ|DJ|DJ|دي جي
+Urlauber|Holidaymaker|Tatilci|Turista|سائح
+Klettertrainer|Climbing coach|Tırmanma antrenörü|Monitor de escalada|مدرب تسلق
+klettert gern|loves climbing|tırmanmayı sever|le gusta escalar|يحب التسلق
+Kapitän|Captain|Kaptan|Capitán|قبطان
+angelt gern|loves fishing|balık tutmayı sever|le gusta pescar|تحب الصيد
+DJ Malik|DJ Malik|DJ Malik|DJ Malik|دي جي مالك
+Kapitän Hein|Captain Hein|Kaptan Hein|Capitán Hein|القبطان هاين
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

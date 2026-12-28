@@ -1,0 +1,26 @@
+// Sonnenbucht: Küstenstadt mit Strandclub, Café, Kletterpark, Hafen und großem Strand
+import{open,pruefe,ende}from'./browser.mjs';
+const{b,p}=await open(1280,760,false,{karte:1});const E=(f,a)=>p.evaluate(f,a);let z;
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};try{for(let i=0;i<n;i++)KK.step(.05)}finally{KK.R.render=r}KK.rig.parent.updateMatrixWorld(true);KK.cam.updateMatrixWorld()};KK.ruhe(true);KK.W.neu=0;KK.wahl(false);KK.zurKarte('bucht');run(80)});
+z=await E(()=>{const G=KK.wegJetzt(),K=KK.karten.bucht,eng=[],f=[];for(const l of K.lots){for(let s=0;s<G.L;s+=.25){const[x,y]=G.at(s);if(Math.abs(x-l.X)<l.b/2&&Math.abs(y-l.Z)<1.4){eng.push(l.k);break}}
+  const v=new KK.T.Vector3(l.X,l.M,l.Z).project(KK.cam);KK.ray.setFromCamera(new KK.T.Vector2(v.x,v.y),KK.cam);const h=KK.ray.intersectObjects(K.lots.map(q=>q.box),false)[0]?.object.userData.lot;if(h!==l.k||Math.abs(v.x)>1||Math.abs(v.y)>1)f.push([l.k,h])}
+ return{eng,f,orte:K.lots.map(l=>l.k).sort().join(),oben:G.at(G.L)[3]}});
+pruefe('Alle Orte der Sonnenbucht stehen frei, sind im Bild und einzeln antippbar',!z.eng.length&&!z.f.length&&z.orte==='cafe,hafen,hotel,kletterpark,schwimmbad,strand,strandclub'&&z.oben>1.9,z);
+z=await E(()=>{window.KKAUTO=1;const o=[];for(const k of['hotel','hafen','strandclub','kletterpark','cafe']){KK.zurKarte('bucht');run(20);KK.betreten(k);let n=0;while(KK.mode==='karte'&&n++<200)run(1);o.push([KK.place===k,n])}window.KKAUTO=0;return o});
+pruefe('Das Auto fährt zu jedem neuen Ort',z.every(q=>q[0]&&q[1]<200),z);
+z=await E(()=>{const n=k=>Object.values(KK.W.items).filter(i=>i.place===k).length;return{r:KK.raeume('strand').length,strand:n('strand'),leute:Object.values(KK.W.items).filter(i=>i.place==='strand'&&i.type==='figur').length,rest:['cafe','strandclub','kletterpark','hafen'].map(k=>[KK.raeume(k).length,n(k)])}});
+pruefe('Der Strand hat fünf volle Buchten, die neuen Orte sind eingerichtet',z.r===5&&z.strand>50&&z.leute>=6&&z.rest.every(q=>q[0]>=2&&q[1]>=15),z);
+/* Klettern */
+z=await E(()=>{KK.hinein('kletterpark');run(40);const f=Object.values(KK.W.items).find(i=>i.type==='kletterwand'),me=KK.ich(),n=KK.V[f.id].userData.vis.getObjectByName('k0'),y0=n.position.y,m0=KK.W.muenzen||0;KK.setzen(me.id,f,0);run(60);const y1=n.position.y;run(80);const y2=n.position.y,m1=KK.W.muenzen;const kopf=KK.wp(KK.V[me.id]).y;run(20*60);const m2=KK.W.muenzen;KK.dispatch({t:'put',id:me.id,place:'kletterpark',parent:null,slot:null,p:[-5,0,1.5],r:0},'still');run(5);return{y0,y1,y2,kopf,m:[m1-m0,m2-m0],zu:n.position.y,kl:KK.V[me.id].userData.kl??null,max:KK.C2.kletterLohn}});
+pruefe('Kletterwand: Figur klettert bis zur Glocke, bekommt eine Münze, aber nur begrenzt oft',z.y1>z.y0+.5&&z.y2>2.2&&z.kopf>2&&z.m[0]===1&&z.m[1]<=z.max&&z.m[1]>1&&z.zu<.2&&z.kl===null,z);
+z=await E(async()=>{const f=Object.values(KK.W.items).find(i=>i.type==='seilbahn'),me=KK.ich();KK.setzen(me.id,f,0);run(12);const a=KK.wp(KK.V[me.id]);await new Promise(r=>setTimeout(r,800));run(10);const m=KK.wp(KK.V[me.id]);run(60);const e=KK.wp(KK.V[me.id]);return{a:[a.x,a.y],m:[m.x,m.y],e:[e.x,e.y]}});
+pruefe('Seilrutsche: von oben nach unten ans andere Ende',z.a[1]>1.7&&z.m[0]>z.a[0]+.3&&z.m[1]<z.a[1]&&z.m[1]>.3&&z.e[1]<.2&&z.e[0]>z.a[0]+4,z);
+z=await E(()=>{KK.hinein('strand');run(30);const f=Object.values(KK.W.items).find(i=>i.type==='surfbrett'&&i.place==='strand'),me=KK.ich();KK.setzen(me.id,f,0);run(30);const v=KK.V[me.id].userData;return[KK.wp(KK.V[me.id]).y,Math.abs(v.vis.rotation.x),v.vis.userData.rig.L.rotation.x]});
+pruefe('Auf dem Surfbrett steht man',z[0]>.05&&z[0]<.4&&z[1]<.05&&Math.abs(z[2])<.2,z);
+/* Alte Spielstände */
+z=await E(()=>{const w=structuredClone(KK.W);w.m=11;const neu=['strandsport','felsen','wellen'];for(const id in w.rooms)if(w.rooms[id].place==='strand'&&neu.includes(w.rooms[id].type)||['cafe','hafen','kletterpark','strandclub'].includes(w.rooms[id].place))delete w.rooms[id];
+ const alt=new Set(['strandkorb','haengematte','eimer','seestern','surfbrett','volleynetz','tretboot','steg','rettungsturm']);for(const id in w.items){const i=w.items[id];if(i.place==='strand'&&(Math.abs(i.p[0]-3.5)>7||alt.has(i.type)||['Jule','Luis','Elif','Tarik','Frau Rossi'].includes(i.name))||['cafe','hafen','kletterpark','strandclub'].includes(i.place))delete w.items[id]}
+ const ball={id:'meinball',type:'teddy',place:'strand',parent:null,slot:null,p:[1,0,.5],r:0,s:{mein:1}};w.items.meinball=ball;const vor=Object.values(w.items).filter(i=>i.place==='strand').length;KK.loadWorld(w);const l=Object.values(KK.W.items).filter(i=>i.place==='strand'),t=q=>l.filter(i=>i.type===q).length;
+ const eins=[KK.W.m,KK.raeume('strand').length,vor<l.length,KK.W.items.meinball?.p.join(),t('volleynetz'),t('haengematte'),t('sandburg'),t('kkiste'),l.filter(i=>i.name==='Jule').length,KK.raeume('hafen').length],n=l.length;KK.loadWorld(structuredClone(KK.W));return[...eins,Object.values(KK.W.items).filter(i=>i.place==='strand').length===n]});
+pruefe('Alte Spielstände bekommen die neuen Buchten einmal dazu, Eigenes bleibt liegen',z[0]===12&&z[1]===5&&z[2]&&z[3]==='1,0,0.5'&&z[4]===1&&z[5]===2&&z[6]===1&&z[7]===2&&z[8]===1&&z[9]===2&&z[10],z);
+await ende(b);

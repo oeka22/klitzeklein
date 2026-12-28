@@ -43,6 +43,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Stoffe:** Alles Tragbare verhält sich wie in echt. Pudding wackelt, ein Squishy gibt nach, Wasser schwappt im Glas, das Handy leuchtet, die Schneekugel schneit, Metall glitzert, warmes Essen dampft, Kekse klappern
 - **Eigene Grundstücke:** auf der Karte kaufen und frei einrichten. Garten (30 Sterne), zweites Haus (60 Sterne), Villa (600 Münzen), Barockhaus (1200 Münzen) und Schloss (2500 Münzen). Alle Preise stehen in der Verwaltung
 - **Hometown als Hügelstadt:** Häuser in Stufen mit großen Wahrzeichen auf dem Dach, dazwischen eine Straße in Schlangenform bis zum Schloss
+- **Sonnenbucht am Meer:** im selben Stil mit Balkonhäusern, Hotel auf dem Hügel und Palmen. Strand mit fünf Buchten (Wellen, Sport mit Volleyballnetz und Rettungsturm, Sandstrand, Palmen, Felsen mit Tretbooten), Strandclub mit Strandbar und Tanzfläche, Café, Kletterpark mit Kletterwand, Hängebrücke und Seilrutsche, Hafen mit Leuchtturm. Im Café und im Strandclub kann man kellnern
 - **Themenmöbel:** in der Kiste fünf Welten mit je sieben Möbeln für 8 Sterne: Regenbogen, Schloss, Weltraum, Dschungel, Süßigkeiten
 - **Färben:** eigene Möbel und Sachen antippen, dann „Färben“
 - **Outfits, Gefühle, Alter:** Oberteil, Hose, Schuhe und Schmuck mischen und als Outfit merken, acht Gefühle, fünf Altersstufen vom Baby bis zu den Großeltern

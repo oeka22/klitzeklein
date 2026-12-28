@@ -40,6 +40,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
+| Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
@@ -65,7 +66,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `aufgaben.js` | Aufgaben der Hauptfiguren |
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
-| `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen` |
+| `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
+| `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
 | `tierlaute.js`, `tierlaute/` | Echte Tierstimmen (CC0), Herkunft in `tierlaute/LIES_MICH.md`. Nach Änderungen `node werkzeug/tierlaute.mjs` |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
@@ -77,7 +79,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 ## Regeln im Code
 
 - Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
-- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 11, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
+- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 12, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht (auch Bewohner: Namen aus `ALTPUPPEN` sind gesperrt), und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
@@ -138,6 +140,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort
 - Dinge nicht zu leicht verschenken. Preise in Relation: aufwendige Kostüme, besondere Tiere und Grundstücke kosten deutlich mehr
 - Hometown ist eine Hügelstadt: Häuserreihen auf Stufen, Straße als Schlange dazwischen, echte Bauformen in kräftigen Farben, wichtige Orte mit großem Wahrzeichen auf dem Dach, dazwischen schmale Altstadthäuser. Nichts Comichaftes. Neue Gebäude dicht dazwischen (`PLATZ`, `ALTSTADT` in haeuser.js)
+- Sonnenbucht ist im selben Stil eine Küstenstadt: Straße am Meer, Balkonhäuser, Hotel oben, vorn großer, voller Strand. Strandclub, Café, Kletterpark und Hafen. Wahrzeichen für Plätze im Freien in `ZEICHEN`. An der Kletterwand klettert man von selbst zur Glocke (`klettern`), Dauer und Münzen im Admin-Menü. Im Strandclub gibt es Fruchtcocktails, keinen Alkohol
+- Bewohner hinter einer überdachten Theke brauchen einen Weg heraus: am Gegenstand `flaeche` setzen, sonst sperrt das Dach den Platz
 - Villa, Barockhaus und Schloss kosten Münzen (`GMUENZ`), Aussehen in `stilBau`, kein Ausbau
 - Figuren: puppenhaft wie Sammelfiguren, großer Kopf, kurze Glieder, glatt und ohne Umriss. Kinder mit kurzen Beinen, Erwachsene als Ankleidepuppe mit längeren. Rundliche Puppenhände auch in der Brille. Keine Figuren aus Animes nachbauen
 - Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
