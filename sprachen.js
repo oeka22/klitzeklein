@@ -1065,6 +1065,79 @@ Loslassen|Let go|Bırak|Soltar|اترك
 Schieben|Push|İt|Empujar|ادفع
 Am Band ziehen|Pull by the rope|İple çek|Tirar de la cuerda|اسحب بالحبل
 Nimm zuerst einen Schlitten ans Band!|Take a sled by the rope first!|Önce bir kızağı ipinden tut!|¡Primero coge un trineo por la cuerda!|أمسك أولًا مزلجة من حبلها!
+Skihütte, Rodelbahn, Bobbahn und Winterspiele|Ski lodge, sled run, bobsleigh and winter games|Kayak evi, kızak pisti, bob pisti ve kış oyunları|Refugio, trineos, bobsleigh y juegos de invierno|كوخ التزلج ومسار المزلجات والبوب وألعاب الشتاء
+Winterspiele|Winter games|Kış oyunları|Juegos de invierno|ألعاب الشتاء
+Siegerplatz|Winners' square|Kazananlar alanı|Plaza de campeones|ساحة الفائزين
+Skiverleih|Ski rental|Kayak kiralama|Alquiler de esquís|تأجير الزلاجات
+Eisfeld|Ice field|Buz alanı|Campo de hielo|ساحة الجليد
+Skier|Skis|Kayaklar|Esquís|زلاجات
+Snowboard|Snowboard|Snowboard|Snowboard|لوح تزلج
+Skistöcke|Ski poles|Kayak sopaları|Bastones de esquí|عصي التزلج
+Schlittschuhe|Ice skates|Buz pateni|Patines de hielo|أحذية التزلج على الجليد
+Curlingstein|Curling stone|Curling taşı|Piedra de curling|حجر الكيرلنغ
+Curlingbesen|Curling broom|Curling süpürgesi|Escoba de curling|مكنسة الكيرلنغ
+Trainerin|Coach|Antrenör|Entrenadora|مدربة
+übt Curling|practises curling|curling çalışıyor|practica curling|يتدرب على الكيرلنغ
+Skispringen|Ski jumping|Kayakla atlama|Salto de esquí|القفز بالزلاجات
+Eislauf|Ice skating|Buz pateni|Patinaje sobre hielo|التزلج على الجليد
+Curling|Curling|Curling|Curling|الكيرلنغ
+Bob|Bobsleigh|Bob|Bobsleigh|البوب
+Am längsten in der Luft|Longest in the air|En uzun havada kalan|Más tiempo en el aire|الأطول في الهواء
+Gesamt|Total|Toplam|Total|المجموع
+Schwung|Swing|Hız|Impulso|الزخم
+Arme schwingen!|Swing your arms!|Kollarını salla!|¡Balancea los brazos!|لوّح بذراعيك!
+Schnell tippen für Schwung!|Tap fast to build speed!|Hız için hızlı hızlı dokun!|¡Toca rápido para coger impulso!|انقر بسرعة لاكتساب الزخم!
+Super Absprung!|Super take-off!|Harika kalkış!|¡Superdespegue!|انطلاق رائع!
+Guter Absprung!|Good take-off!|İyi kalkış!|¡Buen despegue!|انطلاق جيد!
+Abgehoben!|Lift-off!|Havalandın!|¡Despegue!|أقلعت!
+Arme ausbreiten!|Spread your arms!|Kollarını aç!|¡Abre los brazos!|افرد ذراعيك!
+Halten und zu den Ringen lenken!|Hold and steer to the rings!|Basılı tut ve halkalara yönel!|¡Mantén y ve hacia los aros!|اضغط مع الاستمرار ووجّه نحو الحلقات!
+Neuer Rekord!|New record!|Yeni rekor!|¡Nuevo récord!|رقم قياسي جديد!
+Persönliche Bestweite!|Personal best distance!|Kişisel en iyi mesafe!|¡Tu mejor distancia!|أفضل مسافة لك!
+Was für ein Sprung!|What a jump!|Ne atlayış ama!|¡Menudo salto!|يا لها من قفزة!
+Schön gelandet!|Nice landing!|Güzel iniş!|¡Buen aterrizaje!|هبوط جميل!
+Links, rechts, links, rechts!|Left, right, left, right!|Sol, sağ, sol, sağ!|¡Izquierda, derecha!|يسار، يمين، يسار، يمين!
+Persönliche Bestzeit!|Personal best time!|Kişisel en iyi süre!|¡Tu mejor tiempo!|أفضل وقت لك!
+Erster!|First!|Birinci!|¡Primero!|الأول!
+Gut gelaufen!|Well skated!|İyi kaydın!|¡Bien patinado!|تزلج جيد!
+Platz {}|Place {}|{}. sıra|Puesto {}|المركز {}
+Bogen nach links|Curve left|Sola kavis|Curva a la izquierda|انحناء لليسار
+Gerade|Straight|Düz|Recto|مستقيم
+Bogen nach rechts|Curve right|Sağa kavis|Curva a la derecha|انحناء لليمين
+Wisch vor dem Stein, dann gleitet er weiter!|Sweep in front of the stone to make it glide on!|Taşın önünü süpür, daha uzağa kayar!|¡Barre delante de la piedra y llegará más lejos!|اكنس أمام الحجر لينزلق أبعد!
+Schnell hin und her wischen hilft dem Stein!|Swipe back and forth quickly to help the stone!|Hızlıca sağa sola kaydırmak taşa yardım eder!|¡Desliza rápido de lado a lado para ayudar a la piedra!|حرّك إصبعك بسرعة يمينًا ويسارًا لمساعدة الحجر!
+Knapp daneben!|Just missed!|Kıl payı!|¡Casi!|كدت تصيب!
+Persönlicher Rekord!|Personal record!|Kişisel rekor!|¡Récord personal!|رقمك القياسي!
+Ruhige Hand!|Steady hand!|Sakin eller!|¡Buen pulso!|يد ثابتة!
+Gut gezielt!|Well aimed!|İyi nişan!|¡Buena puntería!|تصويب جيد!
+{} Punkte|{} points|{} puan|{} puntos|{} نقاط
+Zieh nach unten und lass los!|Pull down and let go!|Aşağı çek ve bırak!|¡Tira hacia abajo y suelta!|اسحب للأسفل ثم اترك!
+Fass den Stein und schieb ihn an!|Grab the stone and push it!|Taşı tut ve it!|¡Coge la piedra y empújala!|أمسك الحجر وادفعه!
+Schwing die Arme beim Anlauf. In der Luft: Arme ausbreiten und mit dem Kopf lenken.|Swing your arms on the run-up. In the air: spread your arms and steer with your head.|Hız alırken kollarını salla. Havada kollarını aç ve başınla yön ver.|Balancea los brazos en la rampa. En el aire: abre los brazos y dirige con la cabeza.|لوّح بذراعيك أثناء الانطلاق. في الهواء: افرد ذراعيك ووجّه برأسك.
+Schwing die Arme abwechselnd, wie beim Eislaufen.|Swing your arms in turn, like a skater.|Kollarını patenci gibi sırayla salla.|Balancea los brazos por turnos, como un patinador.|لوّح بذراعيك بالتناوب كالمتزلجين.
+Fass den Stein, schieb ihn an und lass los.|Grab the stone, push it and let go.|Taşı tut, it ve bırak.|Coge la piedra, empújala y suelta.|أمسك الحجر وادفعه ثم اتركه.
+Talstation|Valley station|Alt istasyon|Estación del valle|محطة الوادي
+Bergstation|Mountain station|Üst istasyon|Estación de montaña|محطة الجبل
+Einstieg|Boarding area|Biniş yeri|Embarque|منطقة الصعود
+Ausblick|Lookout|Manzara|Mirador|إطلالة
+Gondelbahn|Cable car|Teleferik|Teleférico|التلفريك
+Schneller|Faster|Daha hızlı|Más rápido|أسرع
+Skihütte, Gondelbahn, Bobbahn und Winterspiele|Ski lodge, cable car, bobsled and winter games|Kayak evi, teleferik, kızak pisti ve kış oyunları|Cabaña, teleférico, bobsleigh y juegos de invierno|كوخ التزلج والتلفريك والزلاجة وألعاب الشتاء
+Zwei Hebel … wofür sind die wohl?|Two levers … what could they do?|İki kol … ne işe yarar acaba?|Dos palancas… ¿para qué servirán?|مقبضان … لماذا يا ترى؟
+Klick! Und der andere?|Click! And the other one?|Klik! Peki ya diğeri?|¡Clic! ¿Y la otra?|طق! والآخر؟
+{} Farben in der richtigen Reihenfolge!|{} colors in the right order!|Doğru sırayla {} renk!|¡{} colores en el orden correcto!|{} ألوان بالترتيب الصحيح!
+Das war noch nicht richtig!|Not quite right yet!|Henüz doğru değil!|¡Todavía no es correcto!|ليس صحيحًا بعد!
+Ein Geschenk! Pack es aus!|A present! Open it!|Bir hediye! Aç onu!|¡Un regalo! ¡Ábrelo!|هدية! افتحها!
+Gut gemerkt!|Well remembered!|İyi hatırladın!|¡Buena memoria!|ذاكرة رائعة!
+Du hast bekommen:|You got:|Kazandın:|Has recibido:|حصلت على:
+Tipp: Schau dir vor der Fahrt den Schneemann genau an.|Tip: take a close look at the snowman before you ride.|İpucu: Binmeden önce kardan adama iyi bak.|Pista: mira bien el muñeco de nieve antes de subir.|تلميح: انظر جيدًا إلى رجل الثلج قبل الرحلة.
+Tipp: Schau dir vor der Fahrt die bunten Laternen genau an.|Tip: take a close look at the colorful lanterns before you ride.|İpucu: Binmeden önce renkli fenerlere iyi bak.|Pista: mira bien los farolillos de colores antes de subir.|تلميح: انظر جيدًا إلى الفوانيس الملونة قبل الرحلة.
+Fass die Hebel und zieh sie nach unten.|Grab the levers and pull them down.|Kolları tut ve aşağı çek.|Agarra las palancas y tira hacia abajo.|أمسك المقبضين واسحبهما إلى الأسفل.
+fährt gern Gondel|loves the cable car|teleferiğe binmeyi sever|le encanta el teleférico|تحب التلفريك
+Seilbahnwart|Cable car operator|Teleferik görevlisi|Encargado del teleférico|مسؤول التلفريك
+Nach Hause|Go home|Eve dön|Ir a casa|إلى البيت
+Musik aus|Music off|Müziği kapat|Quitar música|إيقاف الموسيقى
+Musik an|Music on|Müziği aç|Poner música|تشغيل الموسيقى
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

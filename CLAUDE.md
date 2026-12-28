@@ -41,8 +41,11 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Käufe, Preise | `kaufen admin` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
+| Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
+| Gondelbahn | `gondel karte admin` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
+| Knöpfe Haus und Musik, Vorlesen | `dauer` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
 
@@ -56,6 +59,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `sprachen.js` | Alle Texte: `deutsch\|englisch\|türkisch\|spanisch\|arabisch` |
 | `aufgaben.js` | Aufgaben der Hauptfiguren |
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
+| `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
 | `config.json` | Einstellungen und Events für alle Spieler |
 | `admin.html` | Verwaltung, siebenmal schnell auf den Schriftzug tippen |
@@ -66,7 +70,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 
 - Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
 - Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 10, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
-- Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht, und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
+- Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht (auch Bewohner: Namen aus `ALTPUPPEN` sind gesperrt), und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
@@ -77,6 +81,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Bildgröße kommt von `size()` aus dem Bild selbst, nicht aus `innerWidth`. Blickwinkel im Querformat über `blickW()`. Minispiele passen sich über `spiel.blick()` an
 - Menüs liegen seitlich: `SB` ist ihre Breite, `BW()` die freie Bildbreite links davon. Kamerarechnungen mit `BW()` statt `W2`, Klickpunkte weiter mit `W2`. Der Rest des Bildes wird mit `setViewOffset` rechts angehängt (`projektion`)
 - Bahnen: Verlauf in `BAHN` (bahnen.js), gebaut von `bahnBau`, Aussuchen und Fahrstuhl in `bahnSpiel` im echten Ort (`s.S===S`, deshalb räumt `spAus` dort nichts weg). Gefahren wird auf der langen, breiten Strecke `KURS` in eigener Landschaft (`bahnWelt`). Fahrstühle in `LIFT`. Zwischen zwei Lagen mindestens 0,8 Abstand lassen, nichts darf in eine Fahrbahn ragen (der Test prüft das)
+- Weite Landschaften (`spWelt`, `weltRand`): In der Brille gilt die Sichtweite (`cam.far`) in echten Metern, mal `rig.scale`. Sie muss bis zum Himmel reichen, sonst klafft ein Loch
 - Tragen: Plätze `hand` (rechts) und `hand2` (links), Haltung nach Größe in `griff()` (Puppe) und `handZeig()` (Figurensicht, Brille). `ROLLT` nennt, was man schiebt oder am Band zieht (`schubAn`, `schubTick`)
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
 - Zeichenaufwand klein halten: zu Hause etwa 410 Zeichenaufrufe am PC, 240 auf der Quest
@@ -101,7 +106,10 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
 - Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
 - Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten am Band. In der Brille fährt man wirklich selbst. Nach oben geht es mit gläsernen Fahrstühlen. Im Ort schmal, im Spiel breit: Blau dreifach, Rosa und Bob doppelt, Gelb und Steil schmal mit Sprüngen. Rodeln ist ein offener Hang mit Slalom, Hütchen und Schanzen. Jede Fahrt mindestens zehn Sekunden, Sterne einsammeln
+- Winterspiele im Schneetal (nicht „Olympia“, keine Ringe): Skispringen immer mindestens zehn Sekunden in der Luft, Schwung am Anlauf und ausgebreitete Arme bringen Weite. Eislauf im Takt, Curling mit Gefühl. Bestwerte je Figur in `W.wspiele`, auch Bob und Rodeln zählen, Tafel vor Ort
+- Gondelbahn im Schneetal, zwei Gondeln von Ecke zu Ecke (`gondeltal`, `gondelberg`). Die Fahrt geht über die echte Landkarte (`karten.schneetal` wird dafür umgehängt und vergrößert). Geheimnis: Farben an der Station merken (Schneemann, Laternen), zwei Hebel ziehen, Farbtafel lösen, Geschenk. Danach neue Farben, großes Geschenk nur einmal je Zeitraum
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
+- Knöpfe „Nach Hause“ und „Musik“ sind immer zu sehen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material
