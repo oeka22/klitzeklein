@@ -1390,6 +1390,8 @@ Blumentopf|Flower pot|Saksı|Maceta|أصيص زهور
 Offene Küche|Open kitchen|Açık mutfak|Cocina abierta|مطبخ مفتوح
 Empore|Gallery|Galeri katı|Altillo|الشرفة الداخلية
 Luftraum|Open space above|Üst boşluk|Espacio abierto|فراغ علوي
+Fabeltiere|Magical animals|Masal hayvanları|Animales mágicos|حيوانات خيالية
+Kleinigkeiten|Little things|Ufak tefek|Cositas|أشياء صغيرة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

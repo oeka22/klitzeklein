@@ -1,0 +1,6 @@
+// Hängt an jede Programmdatei einen Stempel aus ihrem Inhalt (?v=…). So mischt der Browser nie eine alte Datei aus seinem Speicher mit neuen.
+// Läuft bei jedem "npm run syntax" mit. Mit --pruefe wird nur verglichen, nichts geschrieben
+import fs from'fs';import{createHash}from'crypto';
+const JS=fs.readdirSync('.').filter(f=>f.endsWith('.js')).sort(),st=f=>createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0,8);
+export function stempeln(nur=false){let alt=0;for(const h of['index.html','admin.html']){const s=fs.readFileSync(h,'utf8'),re=/<script type="importmap">(.*?)<\/script>/s,m=s.match(re);if(!m)throw Error(h+': importmap fehlt');const j=JSON.parse(m[1]);for(const k in j.imports)if(k.startsWith('./'))delete j.imports[k];for(const f of JS)if(h==='index.html'||s.includes(`'./${f}'`))j.imports['./'+f]=`./${f}?v=${st(f)}`;const n=s.replace(re,()=>`<script type="importmap">${JSON.stringify(j)}</script>`);if(n!==s){alt++;if(!nur)fs.writeFileSync(h,n)}}return alt}
+if(process.argv[1]?.endsWith('version.mjs')){const n=stempeln(process.argv.includes('--pruefe'));console.log(n?'Stempel '+(process.argv.includes('--pruefe')?'veraltet: npm run syntax ausführen':'erneuert'):'Stempel aktuell');process.exit(process.argv.includes('--pruefe')&&n?1:0)}
