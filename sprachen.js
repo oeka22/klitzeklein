@@ -1368,6 +1368,15 @@ Zauber|Magic|Sihirli|Magia|سحر
 Zurückholen|Bring back|Geri al|Recuperar|استعادة
 Gehört dir|Yours|Senin|Es tuyo|لك
 Bild|Picture|Resim|Cuadro|صورة
+Kratzbäume und Vogelkäfige|Cat trees and bird cages|Kedi ağaçları ve kuş kafesleri|Rascadores y jaulas|أشجار خدش وأقفاص طيور
+Kratzbäume und Vögel|Cat trees and birds|Kedi ağaçları ve kuşlar|Rascadores y pájaros|أشجار خدش وطيور
+Kleiner Kratzbaum|Small cat tree|Küçük kedi ağacı|Rascador pequeño|شجرة خدش صغيرة
+Kratzbaum mit Höhle|Cat tree with den|Yuvalı kedi ağacı|Rascador con cueva|شجرة خدش مع كهف
+Großer Kratzbaum|Large cat tree|Büyük kedi ağacı|Rascador grande|شجرة خدش كبيرة
+Vogelkäfig mit Vogel|Bird cage with bird|Kuşlu kuş kafesi|Jaula con pájaro|قفص مع طائر
+Vogelkäfig auf Ständer|Bird cage on a stand|Ayaklı kuş kafesi|Jaula con pie|قفص طائر على حامل
+Ladentisch|Shop table|Mağaza masası|Mesa de tienda|طاولة المتجر
+Gekauft! Es liegt jetzt im Rucksack.|Bought! It is in your backpack now.|Satın alındı! Şimdi sırt çantanda.|¡Comprado! Ya está en tu mochila.|تم الشراء! إنه الآن في حقيبتك.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
