@@ -56,6 +56,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Auswahl, Symbole am Gegenstand, Rucksack | `steuer hand greifen rucksack` |
 | Bittys, Bitty-Haus | `bitty welt` |
 | Tiere, Tricks, Futter, Kostüme im Shop | `tiere tierform laden neu` |
+| Kleine Bilder in Menüs, Packungen | `bilder markt sprachen` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -95,6 +96,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht (auch Bewohner: Namen aus `ALTPUPPEN` sind gesperrt), und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
+- Kleine Bilder in Menüs (`portraet`) entstehen immer aus dem echten Gegenstand, `passBild` füllt die Kachel. Tiere auf Packungen, Zeitschriften und Wandbildern kommen aus `tierKoepfe`. Nie eigene Zeichnungen von Dingen anlegen, die es im Spiel gibt
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
 - Figuren baut `PUPPE(it)` (Körper, Kleidung) mit Kopf, Gesicht und Haar aus `figuren.js`: eigene Maße je Alter in `PFORM` (Beine H, Rumpf B, Kopf R), `formVon(look)` gibt Hüfte, Schulter, Augenhöhe und Sitzhöhe in Spielgröße. Zwei harte Farbtöne, Umriss als zweite Hülle im selben Netz (`G.mesh()`), ein Zeichenaufruf je Teil. Neue Frisur in `FRISUR` und `HAIR`, neues Oberteil in `bau` und `TOP`, Schuhe in `SCHUH` und `SCHUHE`, Socken in `SOCKH` und `SOCKEN`. Verzierungen in alter Machart (`KOST.d`) biegt `biege()` auf den Körper. Kopf immer in Radius .3 gebaut, damit Hüte passen, Feinabstimmung in `KOPFG`, bedeckende Hüte auch in `HUTDICHT` (drückt das Haar flach). Handy und Brille bekommen weniger Punkte (`klein`)
 - Kostüme: `KOST` (Aussehen), `Kz` (Kopfteile), `KOSTORT` (Verstecke). Ein Kostüm liegt als `look.an` über der eigenen Kleidung, nie `look` selbst überschreiben. Neues Kopfteil auch in `STOFF`

@@ -29,12 +29,12 @@ vec3 richt(){
  return normalize(vec3(-.3,.6,.8));
 #endif
 }`;
-const FIGMAT=new T.ShaderMaterial({lights:true,fog:true,side:T.DoubleSide,toneMapped:false,uniforms:T.UniformsUtils.merge([T.UniformsLib.lights,T.UniformsLib.fog]),vertexShader:`
-attribute vec3 color;attribute vec4 h;varying vec3 vC;varying vec4 vH;varying vec3 vN,vP;
+const FIGMAT=new T.ShaderMaterial({lights:true,fog:true,side:T.DoubleSide,toneMapped:false,uniforms:T.UniformsUtils.merge([T.UniformsLib.lights,T.UniformsLib.fog,{rk:{value:1}}]),vertexShader:`
+attribute vec3 color;attribute vec4 h;uniform float rk;varying vec3 vC;varying vec4 vH;varying vec3 vN,vP;
 #include <common>
 #include <fog_pars_vertex>
 void main(){vC=color;vH=h;vN=normalize(normalMatrix*normal);vec4 mvPosition=modelViewMatrix*vec4(position,1.);
- if(h.w>5.){float k=h.w<9.5?mix(1.15,.5,smoothstep(.55,1.,h.x)):1.;mvPosition.xyz+=vN*min(-mvPosition.z*${quest?'.0021':'.0033'}/projectionMatrix[1][1],.0062*length(modelViewMatrix[0].xyz))*k;}
+ if(h.w>5.){float k=h.w<9.5?mix(1.15,.5,smoothstep(.55,1.,h.x)):1.;mvPosition.xyz+=vN*min(-mvPosition.z*rk*${quest?'.0021':'.0033'}/projectionMatrix[1][1],.0062*length(modelViewMatrix[0].xyz))*k;}
  vP=mvPosition.xyz;gl_Position=projectionMatrix*mvPosition;if(h.w>5.)gl_Position.z+=.00015*gl_Position.w;
 #include <fog_vertex>
 }`,fragmentShader:`
