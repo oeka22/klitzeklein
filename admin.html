@@ -43,7 +43,7 @@ import {events,setzeEvents,eventStand,pruefEvent,heuteISO,MOTTO,EGABE,FELDER,STA
 const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith('on'))e[n]=v;else if(n==='class')e.className=v;else if(v===true)e.setAttribute(n,'');else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
 let mt;const sag=t=>{$('meldung').textContent=t;$('meldung').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('meldung').hidden=true,4200)};
 const zeit=t=>{if(!t)return'–';const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})},tag=t=>t?new Date(t+(t.length===10?'T12:00':'')).toLocaleDateString('de-DE'):'nie';
-const TIER={katze:'Katze',hase:'Hase',igel:'Igel',kueken:'Küken',schildkroete:'Schildkröte',hund:'Hund',papagei:'Papagei',fuchs:'Fuchs',einhorn:'Mini-Einhorn',drache:'Baby-Drache'},ORT={schneetal:'Schneetal'};
+const TIER={corgi:'Corgi',husky:'Husky',schwarzkatze:'Schwarze Katze',meerschwein:'Meerschweinchen',wellensittich:'Wellensittich',katze:'Katze',hase:'Hase',igel:'Igel',kueken:'Küken',schildkroete:'Schildkröte',hund:'Hund',papagei:'Papagei',fuchs:'Fuchs',einhorn:'Mini-Einhorn',drache:'Baby-Drache'},ORT={schneetal:'Schneetal'};
 const wofuer=c=>c.art==='rabatt'?c.wert+' % Rabatt auf den nächsten Kauf':c.art==='tier'?'Tier: '+(TIER[c.wert]??c.wert):c.art==='ort'?'Ort: '+(ORT[c.wert]??c.wert):c.art==='platz'?'Ein Figurenplatz':`${c.wert} ${ARTEN[c.art]??c.art}`;
 let token=sessionStorage.getItem('kk-token')||'',seite='start',D={spieler:[],codes:[],einl:[],geschenke:[],fehler:''};
 const mitServer=()=>!!server()&&!!token;

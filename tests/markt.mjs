@@ -8,7 +8,7 @@ const{b,p}=await open(1200,800,false,{kauf:1});const E=(f,a)=>p.evaluate(f,a),W=
 await E(vor);await E(()=>{KK.goPlace('supermarkt');KK.setPlaceNow();run(3)});
 z=await E(()=>Object.values(KK.W.rooms).filter(r=>r.place==='supermarkt').map(r=>r.type).join());pruefe('Vier Abteilungen',z==='obst,waren,kuehl,kassen',z);
 z=await E(()=>{const f=moebel().flatMap(m=>KK.D[m.type].fach);return[f.length,new Set(f.map(x=>x[0])).size,[...new Set(f.map(x=>x[0]))].filter(t=>!KK.D[t]||!(KK.C2['ware_'+t]>=1))]});pruefe('Volle Regale, viele Sorten, jede mit Preis',z[0]>80&&z[1]>=30&&!z[2].length,z);
-z=await E(()=>KK.NEUWARE.filter(t=>!finde(t)));pruefe('Jede neue Ware steht irgendwo',!z.length,z);
+z=await E(()=>KK.NEUWARE.filter(t=>!KK.D[t].futter&&!finde(t)));pruefe('Jede neue Ware steht irgendwo',!z.length,z);
 z=await E(()=>{const r=[];for(const m of moebel())for(const f of KK.D[m.type].fach){const[a]=[KK.fachBei(m.type,{x:f[1],y:mitte(m,f),z:f[3]})];if(a?.[0]!==f[0])r.push([m.type,f[0],a?.[0]])}return r});pruefe('Jedes Fach gibt seine Ware',!z.length,z);
 z=await E(()=>{const a=nimm('muesli'),b=KK.W.items[a]?.type,n=ware().length,c=nimm('reis');return[b,n,ware().length,!!KK.W.items[a],KK.W.items[c].type]});pruefe('Antippen zieht genau eine Ware heraus',z.join()==='muesli,1,1,false,reis',z);
 await W(60);z=await E(()=>[document.querySelector('#sel b').textContent,[...document.querySelectorAll('#sel button')].map(x=>x.textContent).join()]);pruefe('Preis und Auswahl erscheinen',/2 Münzen/.test(z[0])&&/In den Wagen/.test(z[1])&&/Zurücklegen/.test(z[1])&&!/Einpacken/.test(z[1]),z);

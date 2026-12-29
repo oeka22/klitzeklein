@@ -40,6 +40,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
 | Supermarkt, Waren, Regale | `markt laden kaufen brille welt aufgaben` |
+| Tierladen, Gehege | `tierladen tiere laden welt aufgaben karte` |
+| Sitzen, Löschen, Einpacken | `absteigen steuer rucksack` |
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
@@ -69,6 +71,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
 | `figuren.js` | Zeichenstil der Figuren: Material (`FIGMAT`), Kopfform, Gesichter (`gesicht`, `GES`), alle Frisuren (`FRISUR`) |
 | `markt.js` | Supermarkt: Waren mit Packungen (`PACK`), Regale, Kisten, Kühlwand, Kasse, Schilder, Räume (`RAUM`) |
+| `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
@@ -131,6 +134,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
 - Supermarkt (29.12. gewählt): vier Abteilungen nebeneinander, volle Regale mit Preisschildern. Die Auslage ist nur Bild (wenige Netze je Regal), ein echtes Ding entsteht erst beim Antippen oder Greifen (`D[t].fach`, `ausFach`) und geht ungekauft von selbst zurück. Neue Ware: `PACK` in markt.js, Fach im Regal, Preis in `FELDER`, Name in `sprachen.js`. Seitenwände, Ständer (Süßes, Postkarten, Zeitschriften, Blumen, Brot, Angebote) und fünf Kunden (`MARKTKUNDEN`, `s.kunde`: stehen fast still wie Statisten, zählen aber nicht zu den eigenen) auf Wunsch vom 29.12. Neues Möbel auch in `MOEBEL` und `RAUM`, bei großer Mitte in `MITTIG`. Rechts neben der Kasse frei lassen, sonst kommt Frau Aydin nicht heraus (`welt`), und eine Pflanze muss im Laden stehen (`aufgaben`). Keine echten Marken
+- Tierladen (29.12. gewünscht): vier Abteilungen, so voll wie der Supermarkt. Jede Tierart hat ein Gehege mit Preisschild und wird dort mit Sternen gekauft (`kaufen`), jedes Tier nur einmal. Das Tier im Gehege ist nur Bild, das gekaufte folgt gleich. Bei Rana gelandete Tiere holt man am selben Gehege zurück. Alle Packungen mit gleichem `futter` zählen als Vorrat, `alle` passt für jedes Tier. Rechts neben der Kasse frei lassen
+- Kein Markierungskreis an Dingen, die man nicht bewegen kann (`fest`)
+- Wer auf einem Gegenstand sitzt, verschwindet nie mit ihm (`absteigen`)
 - Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)
 - Nichts soll babyhaft wirken, auch wegen der Altersregeln von Meta (unter 10 nicht erlaubt)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)

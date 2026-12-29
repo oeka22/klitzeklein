@@ -1333,6 +1333,41 @@ Vorrat|Pantry|Kiler|Despensa|مؤن
 Milch und Käse|Milk and cheese|Süt ve peynir|Leche y queso|حليب وجبن
 Reise|Travel|Seyahat|Viajes|سفر
 Sport|Sports|Spor|Deporte|رياضة
+Corgi|Corgi|Corgi|Corgi|كورجي
+Husky|Husky|Husky|Husky|هاسكي
+Schwarze Katze|Black cat|Siyah kedi|Gato negro|قطة سوداء
+Meerschweinchen|Guinea pig|Ginepig|Cobaya|خنزير غينيا
+Wellensittich|Budgie|Muhabbet kuşu|Periquito|ببغاء صغير
+wohnt im Tierladen|lives at the pet shop|evcil hayvan dükkânında yaşıyor|vive en la tienda de mascotas|يعيش في متجر الحيوانات
+Hunde und Katzen|Dogs and cats|Köpekler ve kediler|Perros y gatos|كلاب وقطط
+Kleintiere und Fische|Small pets and fish|Küçük hayvanlar ve balıklar|Mascotas pequeñas y peces|حيوانات صغيرة وأسماك
+Futter und Spielzeug|Food and toys|Mama ve oyuncak|Comida y juguetes|طعام وألعاب
+Für Hunde|For dogs|Köpekler için|Para perros|للكلاب
+Für Katzen|For cats|Kediler için|Para gatos|للقطط
+Kuscheln und Pflegen|Cuddle and care|Rahatlık ve bakım|Mimos y cuidado|راحة وعناية
+Kleintiere und Vögel|Small pets and birds|Küçük hayvanlar ve kuşlar|Mascotas pequeñas y aves|حيوانات صغيرة وطيور
+Aquarien|Aquariums|Akvaryumlar|Acuarios|أحواض أسماك
+Kleines Aquarium|Small aquarium|Küçük akvaryum|Acuario pequeño|حوض أسماك صغير
+Gehege|Pen|Hayvan bölmesi|Corral|حظيرة
+Käfig|Cage|Kafes|Jaula|قفص
+Vogelkäfig|Bird cage|Kuş kafesi|Jaula de pájaros|قفص طيور
+Tierregal|Pet shelf|Evcil hayvan rafı|Estante de mascotas|رف مستلزمات الحيوانات
+Ballkorb|Ball basket|Top sepeti|Cesta de pelotas|سلة كرات
+Hundefutter|Dog food|Köpek maması|Comida para perros|طعام كلاب
+Katzenfutter|Cat food|Kedi maması|Comida para gatos|طعام قطط
+Nassfutter|Wet food|Yaş mama|Comida húmeda|طعام رطب
+Heu|Hay|Saman|Heno|تبن
+Leckerli|Treats|Ödül maması|Premios|مكافآت
+Kauknochen|Chew bone|Çiğneme kemiği|Hueso masticable|عظمة مضغ
+Spielmaus|Toy mouse|Oyuncak fare|Ratón de juguete|فأر لعبة
+Tierkissen|Pet cushion|Hayvan minderi|Cojín para mascotas|وسادة حيوانات
+Fleisch|Meat|Etli|Carne|لحم
+Grünes|Greens|Yeşillik|Verdes|خضار
+Körner|Seeds|Tohum|Semillas|حبوب
+Zauber|Magic|Sihirli|Magia|سحر
+Zurückholen|Bring back|Geri al|Recuperar|استعادة
+Gehört dir|Yours|Senin|Es tuyo|لك
+Bild|Picture|Resim|Cuadro|صورة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
