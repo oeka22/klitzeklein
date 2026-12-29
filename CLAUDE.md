@@ -43,6 +43,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Tierladen, Gehege | `tierladen tiere laden welt aufgaben karte` |
 | Sitzen, Löschen, Einpacken | `absteigen steuer rucksack` |
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
+| Restaurant, Strandcafé, Säle (`offen`, `hoch`) | `gastro rollen aufgaben welt bucht karte laden` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
@@ -72,6 +73,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `figuren.js` | Zeichenstil der Figuren: Material (`FIGMAT`), Kopfform, Gesichter (`gesicht`, `GES`), alle Frisuren (`FRISUR`) |
 | `markt.js` | Supermarkt: Waren mit Packungen (`PACK`), Regale, Kisten, Kühlwand, Kasse, Schilder, Räume (`RAUM`) |
 | `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
+| `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
@@ -135,6 +137,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
 - Supermarkt (29.12. gewählt): vier Abteilungen nebeneinander, volle Regale mit Preisschildern. Die Auslage ist nur Bild (wenige Netze je Regal), ein echtes Ding entsteht erst beim Antippen oder Greifen (`D[t].fach`, `ausFach`) und geht ungekauft von selbst zurück. Neue Ware: `PACK` in markt.js, Fach im Regal, Preis in `FELDER`, Name in `sprachen.js`. Seitenwände, Ständer (Süßes, Postkarten, Zeitschriften, Blumen, Brot, Angebote) und fünf Kunden (`MARKTKUNDEN`, `s.kunde`: stehen fast still wie Statisten, zählen aber nicht zu den eigenen) auf Wunsch vom 29.12. Neues Möbel auch in `MOEBEL` und `RAUM`, bei großer Mitte in `MITTIG`. Rechts neben der Kasse frei lassen, sonst kommt Frau Aydin nicht heraus (`welt`), und eine Pflanze muss im Laden stehen (`aufgaben`). Keine echten Marken
 - Tierladen (29.12. gewünscht): fünf Abteilungen, so voll wie der Supermarkt. Jede Tierart hat ein Gehege mit Preisschild und wird dort mit Sternen gekauft (`kaufen`), jedes Tier nur einmal. Das Tier im Gehege ist nur Bild, das gekaufte folgt gleich. Bei Rana gelandete Tiere holt man am selben Gehege zurück. Kratzbäume und Vogelkäfige stehen als Musterstücke da (`s.verkauf`), gekauft (`musterKaufen`) kommt ein eigenes Stück in den Rucksack. Der Vogel im Käfig ist kein Tier und kann nie heraus. Alle Packungen mit gleichem `futter` zählen als Vorrat, `alle` passt für jedes Tier. Rechts neben der Kasse frei lassen
+- Restaurant (29.12. gewählt): gemütliche Pizzeria, Ziegel, Bogenfenster, offene Küche mit langer Theke, Decke 4,3 hoch. Strandcafé: Pflanzencafé mit Glasdach, Glaswand zum Meer, Treppe und Empore über der Theke. Beide sind je ein Saal ohne Zwischenwand (`saal()`, `imSaal()`), die Kamera zeigt ihn ganz. Höhe eines Hauses immer über `hausH(k)`, nie `(maxF+1)*FH`. Vor der Treppe und hinter der Theke Platz lassen (`gastro` prüft die Wege)
 - Kein Markierungskreis an Dingen, die man nicht bewegen kann (`fest`)
 - Wer auf einem Gegenstand sitzt, verschwindet nie mit ihm (`absteigen`)
 - Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)

@@ -1377,6 +1377,19 @@ Vogelkäfig mit Vogel|Bird cage with bird|Kuşlu kuş kafesi|Jaula con pájaro|�
 Vogelkäfig auf Ständer|Bird cage on a stand|Ayaklı kuş kafesi|Jaula con pie|قفص طائر على حامل
 Ladentisch|Shop table|Mağaza masası|Mesa de tienda|طاولة المتجر
 Gekauft! Es liegt jetzt im Rucksack.|Bought! It is in your backpack now.|Satın alındı! Şimdi sırt çantanda.|¡Comprado! Ya está en tu mochila.|تم الشراء! إنه الآن في حقيبتك.
+Gasttisch|Dining table|Yemek masası|Mesa del restaurante|طاولة المطعم
+Holzstuhl|Wooden chair|Ahşap sandalye|Silla de madera|كرسي خشبي
+Bistrostuhl|Bistro chair|Bistro sandalyesi|Silla de bistró|كرسي مقهى
+Thekenhocker|Counter stool|Tezgâh taburesi|Taburete de barra|مقعد المنضدة
+Theke|Counter|Tezgâh|Mostrador|المنضدة
+Großer Herd|Big cooker|Büyük ocak|Cocina grande|موقد كبير
+Hängelampe|Hanging lamp|Sarkıt lamba|Lámpara colgante|مصباح معلق
+Zimmerpalme|Indoor palm|Salon palmiyesi|Palmera de interior|نخلة منزلية
+Hängepflanze|Hanging plant|Asma bitki|Planta colgante|نبتة معلقة
+Blumentopf|Flower pot|Saksı|Maceta|أصيص زهور
+Offene Küche|Open kitchen|Açık mutfak|Cocina abierta|مطبخ مفتوح
+Empore|Gallery|Galeri katı|Altillo|الشرفة الداخلية
+Luftraum|Open space above|Üst boşluk|Espacio abierto|فراغ علوي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
