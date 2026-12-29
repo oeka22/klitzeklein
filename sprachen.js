@@ -1411,6 +1411,22 @@ Das war ein Spaß!|That was fun!|Çok eğlenceliydi!|¡Qué divertido!|كان ذ
 Knopf halten, ausholen, loslassen!|Hold the button, swing, let go!|Düğmeyi basılı tut, savur, bırak!|¡Mantén el botón, toma impulso y suelta!|اضغط الزر ولوّح ثم اترك!
 Tippe auf die Kinder und wirf Schneebälle!|Tap the kids to throw snowballs!|Çocuklara dokun ve kar topu at!|¡Toca a los niños y lanza bolas de nieve!|اضغط على الأطفال وارمِ كرات الثلج!
 Bestwert {}|Best {}|En iyi {}|Récord {}|الأفضل {}
+Du hast noch kein Tier. Tiere gibt es im Shop und im Tierladen.|You have no pet yet. You can get pets in the shop and at the pet store.|Henüz hayvanın yok. Hayvanları mağazada ve evcil hayvan dükkanında bulabilirsin.|Todavía no tienes mascota. Hay mascotas en la tienda y en la tienda de animales.|ليس لديك حيوان بعد. تجد الحيوانات في المتجر وفي متجر الحيوانات.
+Deine Tiere: antippen wählt eins aus|Your pets: tap to choose one|Hayvanların: seçmek için dokun|Tus mascotas: toca para elegir una|حيواناتك: المس لاختيار واحد
+Folgt {}|Following {}|{} takip ediliyor|Sigue a {}|يتبع {}
+Im Rucksack|In the backpack|Sırt çantasında|En la mochila|في حقيبة الظهر
+Ist hier|Is here|Burada|Está aquí|هنا
+Ist gerade hier: {}|Is now at: {}|Şu an burada: {}|Ahora está en: {}|موجود الآن في: {}
+{} ist da. Zieh das Tier dorthin, wo es stehen soll.|{} is here. Drag the pet to where it should stand.|{} geldi. Hayvanı durmasını istediğin yere sürükle.|{} ya está aquí. Arrastra la mascota a donde quieras.|{} هنا. اسحب الحيوان إلى المكان الذي تريده.
+Dorthin gehen|Go there|Oraya git|Ir allí|اذهب إلى هناك
+Zu mir holen|Bring to me|Yanıma getir|Traer aquí|أحضره إليّ
+Soll mir folgen|Follow me|Beni takip etsin|Que me siga|ليتبعني
+Alle zusammen|All together|Hepsi birlikte|Todas juntas|الجميع معًا
+Alle sollen mir folgen|All follow me|Hepsi beni takip etsin|Que me sigan todas|ليتبعني الجميع
+Keins soll folgen|None should follow|Hiçbiri takip etmesin|Que no me siga ninguna|لا يتبعني أحد
+Futter, Bälle und neue Tiere gibt es im Shop.|Food, balls and new pets are in the shop.|Mama, toplar ve yeni hayvanlar mağazada.|Comida, pelotas y mascotas nuevas en la tienda.|الطعام والكرات والحيوانات الجديدة في المتجر.
+Zum Shop|To the shop|Mağazaya git|Ir a la tienda|إلى المتجر
+Pflege|Care|Bakım|Cuidado|العناية
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

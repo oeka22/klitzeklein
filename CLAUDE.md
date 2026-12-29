@@ -56,6 +56,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Knöpfe Haus, Ortsgeräusche, Töne, Vorlesen | `dauer umgebung` |
 | Auswahl, Symbole am Gegenstand, Rucksack | `steuer hand greifen rucksack` |
 | Bittys, Bitty-Haus | `bitty welt` |
+| Menü „Tiere“ | `tiermenue tiere sprachen` |
 | Tiere, Tricks, Futter, Kostüme im Shop | `tiere tierform laden neu` |
 | Kleine Bilder in Menüs, Packungen | `bilder markt sprachen` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
@@ -142,6 +143,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, kein Menü unten. Ein flacher, leicht durchsichtiger Bogen in der Farbe des Kreises mit Pfeilspitzen an beiden Enden (29.12. gewählt) dreht den Gegenstand: linke oder rechte Hälfte tippen, halten oder ziehen (`drehAn`, `drehZug`, `drehAus`). Verschoben wird nur durch Ziehen am Gegenstand selbst. Einpacken gibt es nur für Gegenstände, nie für Figuren. „Weg“ gibt es nur für Dinge und Statisten, eigene Figuren löscht man unter Figur, Figuren, mit Nachfrage. Eigene Figuren haben dafür „Rucksack“ (`rucksackAuf`), der Nutzer sucht ihn dort. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
 - Bitty-Haus neben dem Zuhause (`bittyhaus`): Regale für 100 Bittys, jeder hat seinen Platz. 13 feste Verstecke, die anderen verstecken sich täglich neu (`bittyTag`)
 - Tiere (29.12. gewählt, Stil D): gezeichnet mit Umriss, passend zu den Figuren, natürliche Körperformen. Kopf dreht sich um die Kopfmitte (`kopf`), das Material ist `FIGMAT`
+- Eigenes Menü „Tiere“ (29.12. gewünscht, vorher suchte er sie vergeblich im Shop): holen, folgen, pflegen, umbenennen, einpacken, von jedem Ort und von der Karte aus (`meineTiere`, `tierHolen`, `tierFolgt`)
 - Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
