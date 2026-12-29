@@ -33,13 +33,15 @@ Am 28. Dezember: Hometown als Hügelstadt (`haeuser.js`). Der Nutzer wählte Stu
 
 Am 28. Dezember, danach: Sonnenbucht im selben Stil (`KARTEN.bucht` in haeuser.js, Orte und Gegenstände in `bucht.js`). Neu sind Strandclub, Café, Kletterpark und Hafen, der Strand hat fünf Buchten statt zwei. Alte Spielstände bekommen sie über `auf12()`
 
+Am 29. Dezember: Figuren im gezeichneten Stil (`figuren.js`). Der Nutzer zeigte drei Anime-Bilder, wählte nach mehreren Probebildern Kopf, Augen, kürzere Körper (A) und 16 Frisuren. Das alte Aussehen liegt im Zweig `archiv/altes-figurendesign`. Neu dabei: Frisuren Hohe Zöpfe und Puschel, fünf Haarfarben, Trainingsjacke mit Kragen, Haare liegen unter Hüten flach
+
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hügelstadt und Sonnenbucht (rund 375.000 Dreiecke auf der Karte), Lesbarkeit der Schilder und Bildrate
 
 - [ ] Rückmeldung zu den neuen Tierstimmen: ausgesucht nach Messwerten, gehört hat sie bisher niemand
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
-- [ ] Auf echter Quest 3S prüfen: neue Puppenhände und Augenhöhe der Figuren
+- [ ] Auf echter Quest 3S prüfen: gezeichnete Figuren (Flüssigkeit, Dicke der Umrisse), Augenhöhe der Figuren
 - [ ] Auf echter Quest 3S prüfen: neues Aussehen, ob es flüssig läuft. Sonst dort Comic als Vorgabe
 - [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
 - [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei

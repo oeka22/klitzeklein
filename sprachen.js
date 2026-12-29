@@ -1259,6 +1259,8 @@ angelt gern|loves fishing|balık tutmayı sever|le gusta pescar|تحب الصي�
 DJ Malik|DJ Malik|DJ Malik|DJ Malik|دي جي مالك
 Kapitän Hein|Captain Hein|Kaptan Hein|Capitán Hein|القبطان هاين
 Menü öffnen|Open menu|Menüyü aç|Abrir menú|فتح القائمة
+Hohe Zöpfe|High pigtails|Yüksek kuyruklar|Coletas altas|ضفيرتان عاليتان
+Puschel|Puffs|Ponponlar|Pompones|كرتا شعر
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

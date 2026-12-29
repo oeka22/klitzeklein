@@ -66,6 +66,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `aufgaben.js` | Aufgaben der Hauptfiguren |
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
+| `figuren.js` | Zeichenstil der Figuren: Material (`FIGMAT`), Kopfform, Gesichter (`gesicht`, `GES`), alle Frisuren (`FRISUR`) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
@@ -84,7 +85,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
 - Zwischenspeicher für Bilder und Formen (`musterKey`, `pKey`) müssen alles enthalten, was das Aussehen ändert
-- Figuren baut `PUPPE(it)`: eigene Maße je Alter in `PFORM` (Beine H, Rumpf B, Kopf R), `formVon(look)` gibt Hüfte, Schulter, Augenhöhe und Sitzhöhe in Spielgröße. Neue Frisur in `haare`, neues Oberteil in `bau` und `TOP`, Schuhe in `SCHUH` und `SCHUHE`, Socken in `SOCKH` und `SOCKEN`. Verzierungen in alter Machart (`KOST.d`) biegt `biege()` auf den neuen Körper. Kopf immer in Radius .3 gebaut, damit Hüte passen, Feinabstimmung in `KOPFG`. Handy und Brille bekommen weniger Punkte (`klein`)
+- Figuren baut `PUPPE(it)` (Körper, Kleidung) mit Kopf, Gesicht und Haar aus `figuren.js`: eigene Maße je Alter in `PFORM` (Beine H, Rumpf B, Kopf R), `formVon(look)` gibt Hüfte, Schulter, Augenhöhe und Sitzhöhe in Spielgröße. Zwei harte Farbtöne, Umriss als zweite Hülle im selben Netz (`G.mesh()`), ein Zeichenaufruf je Teil. Neue Frisur in `FRISUR` und `HAIR`, neues Oberteil in `bau` und `TOP`, Schuhe in `SCHUH` und `SCHUHE`, Socken in `SOCKH` und `SOCKEN`. Verzierungen in alter Machart (`KOST.d`) biegt `biege()` auf den Körper. Kopf immer in Radius .3 gebaut, damit Hüte passen, Feinabstimmung in `KOPFG`, bedeckende Hüte auch in `HUTDICHT` (drückt das Haar flach). Handy und Brille bekommen weniger Punkte (`klein`)
 - Kostüme: `KOST` (Aussehen), `Kz` (Kopfteile), `KOSTORT` (Verstecke). Ein Kostüm liegt als `look.an` über der eigenen Kleidung, nie `look` selbst überschreiben. Neues Kopfteil auch in `STOFF`
 - Zwei Aussehen: `ECHT` (Vorgabe) mit Fotos aus `texturen/` und Comic (`localStorage klitzeklein-aussehen`, `?echt`, `?comic`). Jedes Teil bekommt beim Bauen eine Oberfläche: `ART` gibt den Zusammenhang vor, die Farbe entscheidet (`artVon`), Ausnahme mit `{art:0}`. Neue Gegenstände im Echt-Modus ansehen. `ABEND` und `skyM.uniforms.n` steuern Sonnenuntergang und Nacht. Tests laufen im Comic-Aussehen, mit `ECHT=1` im echten
 - `ray` ist gemeinsam benutzt: `near` nicht verändern, sonst fallen Figuren durch Böden
@@ -145,6 +146,6 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Sonnenbucht ist im selben Stil eine Küstenstadt: Straße am Meer, Balkonhäuser, Hotel oben, vorn großer, voller Strand. Strandclub, Café, Kletterpark und Hafen. Wahrzeichen für Plätze im Freien in `ZEICHEN`. An der Kletterwand klettert man von selbst zur Glocke (`klettern`), Dauer und Münzen im Admin-Menü. Im Strandclub gibt es Fruchtcocktails, keinen Alkohol
 - Bewohner hinter einer überdachten Theke brauchen einen Weg heraus: am Gegenstand `flaeche` setzen, sonst sperrt das Dach den Platz
 - Villa, Barockhaus und Schloss kosten Münzen (`GMUENZ`), Aussehen in `stilBau`, kein Ausbau
-- Figuren: puppenhaft wie Sammelfiguren, großer Kopf, kurze Glieder, glatt und ohne Umriss. Kinder mit kurzen Beinen, Erwachsene als Ankleidepuppe mit längeren. Rundliche Puppenhände auch in der Brille. Keine Figuren aus Animes nachbauen
+- Figuren (28.12. gewählt): gezeichneter Anime-Stil nach drei Bildern des Nutzers, mit Umriss, zwei harten Farbtönen, großen glänzenden Augen, spitzen Haarsträhnen. Kopf mit breitem, weichem Kiefer, nie spitzes Kinn. Augen und Kopfform so lassen. Körper kurz (Fassung A), 16 Frisuren. Immer eigene Figuren, keine aus Animes nachbauen. Das alte Aussehen liegt im Zweig `archiv/altes-figurendesign`
 - Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
 - Keine fremden Marken, Figuren oder Grafiken übernehmen

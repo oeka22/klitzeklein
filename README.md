@@ -79,7 +79,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 
 ## Figuren
 
-- Puppen mit großem Kopf, fünf Altersstufen vom Baby bis zu den Großeltern, 14 Frisuren
+- Figuren im gezeichneten Anime-Stil mit großem Kopf, fünf Altersstufen vom Baby bis zu den Großeltern, 15 Frisuren (Kurz und Locken sehen bei Mädchen und Jungen verschieden aus)
 - Im Kleiderschrank lassen sich Oberteil, Hose oder Rock, Schuhe, Socken, Schmuck und alle Farben einzeln wählen
 
 ## Kostüme, Statisten, Umzug
