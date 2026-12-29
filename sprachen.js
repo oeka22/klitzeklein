@@ -1297,6 +1297,9 @@ Schild|Sign|Tabela|Cartel|لافتة
 Lebensmittel|Groceries|Gıda|Alimentos|مواد غذائية
 Kühlung|Chilled food|Soğuk ürünler|Refrigerados|المبردات
 Kühl und gefroren|Chilled and frozen|Soğuk ve donmuş|Frío y congelados|مبرد ومجمد
+Figur löschen|Delete character|Karakteri sil|Eliminar personaje|حذف الشخصية
+Diese Figur wirklich löschen?|Really delete this character?|Bu karakter gerçekten silinsin mi?|¿Eliminar de verdad este personaje?|هل تريد حقًا حذف هذه الشخصية؟
+Ja, löschen|Yes, delete|Evet, sil|Sí, eliminar|نعم، احذف
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
