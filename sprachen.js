@@ -1396,6 +1396,21 @@ Tipp|Hint|İpucu|Pista|تلميح
 Ortsgeräusche|Place sounds|Ortam sesleri|Sonidos del lugar|أصوات المكان
 Ortsgeräusche aus|Place sounds off|Ortam seslerini kapat|Quitar sonidos del lugar|إيقاف أصوات المكان
 Ortsgeräusche an|Place sounds on|Ortam seslerini aç|Activar sonidos del lugar|تشغيل أصوات المكان
+Schneefestung|Snow fortress|Kar kalesi|Fortaleza de nieve|قلعة الثلج
+Schneefestung, Gondelbahn, Bobbahn und Skihütte|Snow fortress, cable car, bobsled and ski lodge|Kar kalesi, teleferik, kızak pisti ve kayak evi|Fortaleza de nieve, teleférico, bobsleigh y cabaña|قلعة الثلج والتلفريك ومسار الزلاجات وكوخ التزلج
+Burghof|Castle courtyard|Kale avlusu|Patio del castillo|فناء القلعة
+Eisgang|Ice passage|Buz geçidi|Pasadizo de hielo|ممر الجليد
+Eisrutsche|Ice slide|Buz kaydırağı|Tobogán de hielo|زحليقة الجليد
+Schneeballschlacht|Snowball fight|Kar topu savaşı|Guerra de bolas de nieve|معركة كرات الثلج
+Abgewehrt!|Blocked!|Engellendi!|¡Bloqueada!|تم الصد!
+Fünf in Folge!|Five in a row!|Üst üste beş!|¡Cinco seguidas!|خمسة على التوالي!
+Stern getroffen!|Star hit!|Yıldızı vurdun!|¡Le diste a la estrella!|أصبت النجمة!
+Erwischt!|Got you!|Yakalandın!|¡Te dieron!|أصابوك!
+Die Burg ist erobert!|The fortress is yours!|Kale fethedildi!|¡La fortaleza es tuya!|القلعة لك!
+Das war ein Spaß!|That was fun!|Çok eğlenceliydi!|¡Qué divertido!|كان ذلك ممتعًا!
+Knopf halten, ausholen, loslassen!|Hold the button, swing, let go!|Düğmeyi basılı tut, savur, bırak!|¡Mantén el botón, toma impulso y suelta!|اضغط الزر ولوّح ثم اترك!
+Tippe auf die Kinder und wirf Schneebälle!|Tap the kids to throw snowballs!|Çocuklara dokun ve kar topu at!|¡Toca a los niños y lanza bolas de nieve!|اضغط على الأطفال وارمِ كرات الثلج!
+Bestwert {}|Best {}|En iyi {}|Récord {}|الأفضل {}
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

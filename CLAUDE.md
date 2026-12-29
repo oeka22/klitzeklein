@@ -47,6 +47,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
+| Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
 | Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
 | Gondelbahn | `gondel karte admin` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
@@ -76,6 +77,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
 | `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
+| `festung.js` | Schneefestung: Burg (`bau`), Eisgang, Burghof, Eisrutsche und die Rechnung der Schneeballschlacht (`schlachtSchritt`) |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
 | `umgebung.js`, `umgebung/` | Ortsgeräusche: Mischung je Ort (`ORTSKLANG`), einzelne Geräusche dazwischen (`EINWURF`), Aufnahmen (CC0) mit Herkunft in `umgebung/LIES_MICH.md` |
@@ -128,7 +130,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
 - Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
 - Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten am Band. In der Brille fährt man wirklich selbst. Nach oben geht es mit gläsernen Fahrstühlen. Im Ort schmal, im Spiel breit: Blau dreifach, Rosa und Bob doppelt, Gelb und Steil schmal mit Sprüngen. Rodeln ist ein offener Hang mit Slalom, Hütchen und Schanzen. Jede Fahrt mindestens zehn Sekunden, Sterne einsammeln
-- Schneetal soll voll und winterlich sein (`winterKarte`: See, Iglus, Skihang, Loipe). Winterspiele haben eigene Orte: `skisprung`, `eisstadion`, `curlinghalle`, die Tafel steht am Siegerplatz `spiele` mit Eisschloss. Bauten in `WINTERBAU`
+- Schneetal soll voll und winterlich sein (`winterKarte`: See, Iglus, Skihang, Loipe). Winterspiele haben eigene Orte: `skisprung`, `eisstadion`, `curlinghalle`, die Tafel steht im Burghof der Schneefestung (Ort heißt im Code weiter `spiele`). Bauten in `WINTERBAU`
+- Schneefestung (29.12. gewählt, ersetzt den Bereich „Winterspiele“): große Burg aus Schnee und Eis mit Gängen, Turm, Rutsche. Der Knopf vor Ort startet die Schneeballschlacht (`schneeSpiel`, Bestwert je Figur in `W.schnee`), die Tafel die Winterspiele. Skiverleih, Bestenliste und alle Spiele bleiben
 - Winterspiele im Schneetal (nicht „Olympia“, keine Ringe): Skispringen immer mindestens zehn Sekunden in der Luft, Schwung am Anlauf und ausgebreitete Arme bringen Weite. Eislauf im Takt, Curling mit Gefühl. Bestwerte je Figur in `W.wspiele`, auch Bob und Rodeln zählen, Tafel vor Ort
 - Gondelbahn im Schneetal, zwei Gondeln von Ecke zu Ecke (`gondeltal`, `gondelberg`). Die Fahrt geht über die echte Landkarte (`karten.schneetal` wird dafür umgehängt und vergrößert). Geheimnis: Farben an der Station merken (Schneemann, Laternen), zwei Hebel ziehen, Farbtafel lösen, Geschenk. Danach neue Farben, großes Geschenk nur einmal je Zeitraum
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band

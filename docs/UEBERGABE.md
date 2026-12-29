@@ -46,6 +46,7 @@ Am 29. Dezember: Supermarkt neu (`markt.js`). Der Nutzer fand ihn „nicht ganz 
 - [ ] Auf echter Quest 3S prüfen: gezeichnete Figuren (Flüssigkeit, Dicke der Umrisse), Augenhöhe der Figuren
 - [ ] Auf echter Quest 3S prüfen: neues Aussehen, ob es flüssig läuft. Sonst dort Comic als Vorgabe
 - [ ] Auf echter Quest 3S prüfen: Supermarkt (Greifen aus dem Regal, Lesbarkeit der Preise, Flüssigkeit)
+- [ ] Auf echter Quest 3S prüfen: Schneeballschlacht (Wurfkraft, Zielhilfe, Flüssigkeit an der Schneefestung)
 - [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
 - [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei
 - [ ] Am echten Handy prüfen: Umzug als Datei, Drehen ins Querformat, Autofahrt, Ton
