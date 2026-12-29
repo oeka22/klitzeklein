@@ -60,13 +60,13 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Wasserpark, Bobbahn, Rodelbahn:** runden Knopf im Ort oder die Bahn selbst antippen, mit dem gläsernen Fahrstuhl hochfahren (oder „Gleich oben“) und losfahren. Lenken mit Finger, Pfeiltasten, Kopfneigen oder Stick, Sterne einsammeln, beim Rodeln dazu durch Tore, um Hütchen und über Schanzen. „Eigene Sicht“ wechselt am Bildschirm zur Fahrersicht. Fürs Rodeln zuerst einen Schlitten ans Band nehmen
 - **Winterspiele im Schneetal:** Medaillenknopf oder Tafel antippen, dann Skispringen (am Anlauf schnell tippen, in der Luft halten und zu den Ringen lenken), Eislauf (abwechselnd links und rechts) oder Curling (nach unten ziehen, loslassen, vor dem Stein wischen). In der Brille mit den Armen schwingen, ausbreiten und den Stein wirklich anschieben. Die Tafel zeigt Bestwerte und Gesamtwertung, die Hütte ist voller Ausrüstung.
 - **Gondelbahn:** An der Talstation oder Bergstation einsteigen und über das ganze Schneetal fahren, umschauen durch Ziehen. Wer sich vorher die versteckten Farben merkt und unterwegs beide Hebel zieht, bekommt ein Geschenk.
-- **Gegenstände:** antippen, dann erscheinen die Symbole direkt daran: in die Hand, drehen, färben, einpacken. Die gelben Pfeile schieben, daran ziehen geht auch. In der Brille schweben dieselben Symbole am Gegenstand.
+- **Gegenstände:** antippen, dann erscheinen die Symbole direkt daran: in die Hand, färben, einpacken. Die gelben gebogenen Pfeile am Kreis drehen (tippen, halten oder ziehen), Ziehen am Gegenstand selbst verschiebt. In der Brille schweben dieselben Symbole am Gegenstand.
 - **Bitty-Haus:** das rosa Haus neben dem Zuhause. Dort stehen alle gefundenen Bittys im Regal, antippen holt sie heraus. Jeden Tag verstecken sich neue.
 - **Spiele in der Brille:** Elfmeter mit Armschwung (die Hand führt den Schuh), selbst im Tor halten, Angeln mit der Angel in der Hand, Tiere mit der Hand streicheln
 - **Party:** im Freundebuch, für fünf Münzen kommen Freunde zum Tanzen
 - **Haustiere:** zehn Tiere aus dem Shop, jedes gibt es einmal. Sie lassen sich rufen, benennen, füttern und folgen einer Figur
 - **In eine eigene Figur schlüpfen (nicht in Bewohner):** Figur antippen, dann „Als Liya rein“. Man sieht aus ihren Augen und nur die eigenen Hände. Laufen: Handy mit dem Laufkreis, PC mit `WASD`, Quest mit Armschwung, Griffknopf (Festhalten und Ziehen), Stick oder Sprung auf den Boden
-- **Rucksack:** nimmt Figuren und eigene kleine Sachen an andere Orte mit, keine Möbel
+- **Rucksack:** nimmt eigene kleine Sachen an andere Orte mit, keine Möbel und keine Figuren
 - **Rückgängig:** Pfeilknopf oben (bis zu 60 Schritte, solange das Spiel offen ist), am PC auch `Strg+Z`, in der Brille über das Menü
 - **PC:** Mausrad zoomt, `R` dreht das ausgewählte Ding, `WASD` läuft in der lebensgroßen Ansicht
 - **Quest:** Trigger oder Pinch greift. Der Griffknopf im Leeren verschiebt das Haus, heranziehen vergrößert. A, B, X, Y oder der rote Knopf am linken Handgelenk öffnen das Menü.

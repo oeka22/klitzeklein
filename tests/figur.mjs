@@ -20,7 +20,7 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  await p.screenshot({path:'f3.png'});
  await p.click('#mode');await E(()=>run(40));pruefe('Zurück im Puppenhaus',await E(()=>!KK.av&&KK.V[N('Liya').id].userData.vis.visible&&KK.mode==='doll'));
  const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='schule').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
- pruefe('Möbel nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&!(await knopf('teddy')).includes('Einpacken')&&(await knopf('figur')).includes('Einpacken'));
+ pruefe('Möbel und Figuren nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&!(await knopf('teddy')).includes('Einpacken')&&!(await knopf('figur')).includes('Einpacken'));
  for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<11},n));
  pruefe('Nur eine Ansicht für Figuren',await E(()=>{KK.dispatch({t:'world',k:'style',v:'puppe'},'still');run(2);return!!KK.V[N('Liya').id].userData.vis.userData.rig.anime&&(KK.openSheet('mehr'),1)})&&!/Puppe/.test(await(async()=>{await W(60);const x=await p.textContent('#sheet');await E(()=>KK.openSheet(null));return x})()));
  await b.close()}
