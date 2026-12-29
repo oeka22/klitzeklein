@@ -51,6 +51,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
 | Gondelbahn | `gondel karte admin` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
+| Speicher, Ortswechsel, neue Orte | `speicher` |
 | Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
 | Knöpfe Haus, Ortsgeräusche, Töne, Vorlesen | `dauer umgebung` |
 | Auswahl, Symbole am Gegenstand, Rucksack | `steuer hand greifen rucksack` |
@@ -108,6 +109,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Weite Landschaften (`spWelt`, `weltRand`): In der Brille gilt die Sichtweite (`cam.far`) in echten Metern, mal `rig.scale`. Sie muss bis zum Himmel reichen, sonst klafft ein Loch
 - Tragen: Plätze `hand` (rechts) und `hand2` (links), Haltung nach Größe in `griff()` (Puppe) und `handZeig()` (Figurensicht, Brille). `ROLLT` nennt, was man schiebt oder am Band zieht (`schubAn`, `schubTick`)
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
+- Speicher: Nur der aktuelle Ort behält seine Formen (am PC auch der letzte), sonst schließt der Browser auf dem iPhone die Seite. `aufraeumen()` in `goPlace` lässt alles andere schlafen (`schlafen`, `wecken`, `LEER`) und gibt Wände, Umland und Landkarten frei. Was man je Ort baut, muss dort auch wieder freigegeben werden. Wer die Netze eines Dings aus einem anderen Ort braucht, weckt es vorher
 - Zeichenaufwand klein halten: zu Hause etwa 410 Zeichenaufrufe am PC, 240 auf der Quest
 
 ## Testhilfen

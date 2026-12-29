@@ -76,7 +76,7 @@ class G{constructor(){this.p=[];this.n=[];this.c=[];this.h=[];this.i=[]}
   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const q=f?f(v.x,v.y,v.z,i):k??{r:Q.getX(i),g:Q.getY(i),b:Q.getZ(i)};if(m)v.applyMatrix4(m);this.p.push(v.x,v.y,v.z);this.c.push(q.r,q.g,q.b);v.fromBufferAttribute(N,i);if(nm)v.applyMatrix3(nm).normalize();this.n.push(v.x,v.y,v.z);if(H)this.h.push(H.getX(i),H.getY(i),H.getZ(i),H.getW(i));else this.h.push(0,0,0,art)}
   if(g.index)for(const i of g.index.array)this.i.push(i+o);else for(let i=0;i<P.count;i++)this.i.push(i+o);return this}
  geo(k=1,dy=0,dx=0,rand=false){const n=this.p.length/3,z=rand?2:1,g=new T.BufferGeometry,F=(a,q,b)=>{const A=new Float32Array(q.length*z);A.set(q);if(rand)A.set(q,q.length);g.setAttribute(a,new T.BufferAttribute(A,b));return A},p=F('position',this.p,3);F('normal',this.n,3);F('color',this.c,3);const h=F('h',this.h,4);
-  for(let i=0;i<p.length;i+=3){p[i]=(p[i]-dx)*k;p[i+1]=(p[i+1]-dy)*k;p[i+2]*=k}const l=this.i.length,I=new Uint32Array(l*z);I.set(this.i);if(rand){for(let i=n*4+3;i<n*8;i+=4)h[i]+=10;for(let i=0;i<l;i++)I[l+i]=this.i[i]+n}
+  for(let i=0;i<p.length;i+=3){p[i]=(p[i]-dx)*k;p[i+1]=(p[i+1]-dy)*k;p[i+2]*=k}const l=this.i.length,I=new(n*z<65536?Uint16Array:Uint32Array)(l*z);I.set(this.i);if(rand){for(let i=n*4+3;i<n*8;i+=4)h[i]+=10;for(let i=0;i<l;i++)I[l+i]=this.i[i]+n}
   g.setIndex(new T.BufferAttribute(I,1));return g}
  mesh(k=1,dy=0,dx=0){const m=new T.Mesh(this.geo(k,dy,dx,true),FIGMAT);m.castShadow=true;/* Schatten ohne Umriss-Hülle */m.onBeforeShadow=ohneRand;m.onAfterShadow=mitRand;return m}}
 const M4=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),V(sx,sy,sz));

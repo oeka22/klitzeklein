@@ -20,5 +20,5 @@ function runde(s,ab){const q=A.createBufferSource(),g=A.createGain(),t=Math.max(
 export function umgebungTick(AC,ort,nacht,laut){if(A!==AC){A=AC;aus=AC.createGain();aus.gain.value=0;aus.connect(AC.destination);for(const k in an)delete an[k];for(const k in daten)delete daten[k]}
   const t=A.currentTime,m=laut>0?mischung(ort,nacht):{};aus.gain.setTargetAtTime(laut,t,.4);
   for(const n in m)if(!an[n]){const s=an[n]={g:A.createGain(),b:null,nach:0,v:-1,leer:0};s.g.gain.value=0;s.g.connect(aus);laden(n).then(b=>{if(!b){if(an[n]===s)delete an[n]}else s.b=b})}
-  for(const n in an){const s=an[n],v=m[n]??0;if(!s.b)continue;if(s.v!==v){s.v=v;s.g.gain.setTargetAtTime(v,t,.7);s.leer=v?0:t}if(!v&&t-s.leer>5){for(const q of s.q??[])try{q.stop()}catch{}s.g.disconnect();delete an[n];continue}
+  for(const n in an){const s=an[n],v=m[n]??0;if(!s.b)continue;if(s.v!==v){s.v=v;s.g.gain.setTargetAtTime(v,t,.7);s.leer=v?0:t}if(!v&&t-s.leer>5){for(const q of s.q??[])try{q.stop()}catch{}s.g.disconnect();delete an[n];/* entpackt braucht jede Aufnahme rund 5 MB, deshalb nicht alle behalten */delete daten[n];continue}
     if(t>s.nach-.6)runde(s,s.q?0:Math.random()*s.b.duration*.5)}}
