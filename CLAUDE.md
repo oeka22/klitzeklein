@@ -51,7 +51,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Gondelbahn | `gondel karte admin` |
 | Aussehen, Licht, Oberflächen, Himmel | `aussehen vr` |
 | Größere Umbauten, Fehlersuche | `zufall zufallbrille` (Zufallsspieler, `SAAT=7 SCHRITTE=700` für andere Läufe) |
-| Knöpfe Haus, Musik, Töne, Vorlesen | `dauer` |
+| Knöpfe Haus, Ortsgeräusche, Töne, Vorlesen | `dauer umgebung` |
 | Auswahl, Symbole am Gegenstand, Rucksack | `steuer hand greifen rucksack` |
 | Bittys, Bitty-Haus | `bitty welt` |
 | Tiere, Tricks, Futter, Kostüme im Shop | `tiere laden neu` |
@@ -77,6 +77,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
+| `umgebung.js`, `umgebung/` | Ortsgeräusche: Mischung je Ort (`ORTSKLANG`), einzelne Geräusche dazwischen (`EINWURF`), Aufnahmen (CC0) mit Herkunft in `umgebung/LIES_MICH.md` |
 | `tierlaute.js`, `tierlaute/` | Echte Tierstimmen (CC0), Herkunft in `tierlaute/LIES_MICH.md`. Nach Änderungen `node werkzeug/tierlaute.mjs` |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
 | `config.json` | Einstellungen und Events für alle Spieler |
@@ -150,7 +151,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)
 - Sterne auf Rutschen und Bobbahn hängen links und rechts, man greift danach (Hand, Maus, Finger). Ab und zu fliegt ein Vogel vorbei, Berühren gibt drei echte Sterne (`vogelAn`)
 - Knöpfe in laufenden Spielen nur über `werk()` setzen, sonst werden sie mitten im Klick neu gebaut
-- Knöpfe „Nach Hause“, „Musik“ und „Töne“ sind immer zu sehen, oben neben dem Ortsnamen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
+- Keine Hintergrundmusik (29.12.): Jeder Ort hat leise, echte, typische Geräusche, Lautstärke im Admin-Menü (`umLaut`). Neuer Ort: Eintrag in `ORTSKLANG`
+- Knöpfe „Nach Hause“, „Ortsgeräusche“ und „Töne“ sind immer zu sehen, oben neben dem Ortsnamen, auch in Spielen (`#dauer`, `nachHause()`), in der Brille oben auf der Menütafel. Automatisches Vorlesen ist aus, bis man es selbst einschaltet
 - Nur Sterne und Münzen, keine Erfahrungspunkte. Kleine Spiele zahlen je Zeitraum nur begrenzt (`lohnZahlen`), spielen geht immer
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material. Mützen, Hüte, Speisen und alles Feste sind starr (`STOFF` mit `[0,0,0,0]`), nachgeben dürfen nur weiche Dinge, Papier, Ballons und Flüssigkeit im Glas. Sterne funkeln nur an Pokal und Krone

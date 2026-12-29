@@ -1393,6 +1393,9 @@ Luftraum|Open space above|Üst boşluk|Espacio abierto|فراغ علوي
 Fabeltiere|Magical animals|Masal hayvanları|Animales mágicos|حيوانات خيالية
 Kleinigkeiten|Little things|Ufak tefek|Cositas|أشياء صغيرة
 Tipp|Hint|İpucu|Pista|تلميح
+Ortsgeräusche|Place sounds|Ortam sesleri|Sonidos del lugar|أصوات المكان
+Ortsgeräusche aus|Place sounds off|Ortam seslerini kapat|Quitar sonidos del lugar|إيقاف أصوات المكان
+Ortsgeräusche an|Place sounds on|Ortam seslerini aç|Activar sonidos del lugar|تشغيل أصوات المكان
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
