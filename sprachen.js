@@ -1392,6 +1392,7 @@ Empore|Gallery|Galeri katı|Altillo|الشرفة الداخلية
 Luftraum|Open space above|Üst boşluk|Espacio abierto|فراغ علوي
 Fabeltiere|Magical animals|Masal hayvanları|Animales mágicos|حيوانات خيالية
 Kleinigkeiten|Little things|Ufak tefek|Cositas|أشياء صغيرة
+Tipp|Hint|İpucu|Pista|تلميح
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
