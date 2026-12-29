@@ -39,7 +39,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
-| Supermarkt, Waren, Regale | `markt laden kaufen brille` |
+| Supermarkt, Waren, Regale | `markt laden kaufen brille welt aufgaben` |
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
@@ -130,7 +130,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
-- Supermarkt (29.12. gewählt): vier Abteilungen nebeneinander, volle Regale mit Preisschildern. Die Auslage ist nur Bild (wenige Netze je Regal), ein echtes Ding entsteht erst beim Antippen oder Greifen (`D[t].fach`, `ausFach`) und geht ungekauft von selbst zurück. Neue Ware: `PACK` in markt.js, Fach im Regal, Preis in `FELDER`, Name in `sprachen.js`. Keine echten Marken
+- Supermarkt (29.12. gewählt): vier Abteilungen nebeneinander, volle Regale mit Preisschildern. Die Auslage ist nur Bild (wenige Netze je Regal), ein echtes Ding entsteht erst beim Antippen oder Greifen (`D[t].fach`, `ausFach`) und geht ungekauft von selbst zurück. Neue Ware: `PACK` in markt.js, Fach im Regal, Preis in `FELDER`, Name in `sprachen.js`. Seitenwände, Ständer (Süßes, Postkarten, Zeitschriften, Blumen, Brot, Angebote) und fünf Kunden (`MARKTKUNDEN`, `s.kunde`: stehen fast still wie Statisten, zählen aber nicht zu den eigenen) auf Wunsch vom 29.12. Neues Möbel auch in `MOEBEL` und `RAUM`, bei großer Mitte in `MITTIG`. Rechts neben der Kasse frei lassen, sonst kommt Frau Aydin nicht heraus (`welt`), und eine Pflanze muss im Laden stehen (`aufgaben`). Keine echten Marken
 - Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)
 - Nichts soll babyhaft wirken, auch wegen der Altersregeln von Meta (unter 10 nicht erlaubt)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)

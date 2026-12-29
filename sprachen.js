@@ -1300,6 +1300,39 @@ Kühl und gefroren|Chilled and frozen|Soğuk ve donmuş|Frío y congelados|مب�
 Figur löschen|Delete character|Karakteri sil|Eliminar personaje|حذف الشخصية
 Diese Figur wirklich löschen?|Really delete this character?|Bu karakter gerçekten silinsin mi?|¿Eliminar de verdad este personaje?|هل تريد حقًا حذف هذه الشخصية؟
 Ja, löschen|Yes, delete|Evet, sil|Sí, eliminar|نعم، احذف
+Bonbons|Hard candy|Bonbon şekeri|Caramelos|حلوى صلبة
+Fruchtgummi|Fruit gummies|Meyveli jelibon|Gominolas de fruta|حلوى جيلاتينية بالفواكه
+Kaugummi|Chewing gum|Sakız|Chicle|علكة
+Popcorn|Popcorn|Patlamış mısır|Palomitas|فشار
+Nüsse|Nuts|Kuruyemiş|Frutos secos|مكسرات
+Müsliriegel|Muesli bar|Müsli bar|Barrita de muesli|لوح موسلي
+Riegel|Bar|Bar|Barrita|لوح
+Honig|Honey|Bal|Miel|عسل
+Brötchen|Bread roll|Küçük ekmek|Panecillo|خبز صغير
+Croissant|Croissant|Kruvasan|Cruasán|كرواسون
+Brezel|Pretzel|Simit kraker|Pretzel|بريتزل
+Lolli|Lollipop|Lolipop|Piruleta|مصاصة
+Postkarte|Postcard|Kartpostal|Postal|بطاقة بريدية
+Zeitschrift|Magazine|Dergi|Revista|مجلة
+Zeitschriften|Magazines|Dergiler|Revistas|مجلات
+Blumenstrauß|Bouquet|Çiçek buketi|Ramo de flores|باقة زهور
+Brotregal|Bread shelf|Ekmek rafı|Estante de pan|رف الخبز
+Getränkekisten|Drink crates|İçecek kasaları|Cajas de bebidas|صناديق المشروبات
+Getränke|Drinks|İçecekler|Bebidas|مشروبات
+Blumenstand|Flower stand|Çiçek standı|Puesto de flores|حامل الزهور
+Süßigkeitenständer|Candy stand|Şeker standı|Expositor de dulces|حامل الحلوى
+Postkartenständer|Postcard rack|Kartpostal standı|Expositor de postales|حامل البطاقات البريدية
+Zeitschriftenregal|Magazine rack|Dergi rafı|Revistero|رف المجلات
+Aktionspalette|Special offer pallet|İndirim paleti|Palé de ofertas|منصة العروض
+Wühlkorb|Bargain bin|Fırsat sepeti|Cesta de ofertas|سلة العروض
+Angebot|Special offer|Fırsat|Oferta|عرض خاص
+Frisch gebacken|Freshly baked|Taze pişmiş|Recién horneado|مخبوز طازج
+Frühstück|Breakfast|Kahvaltı|Desayuno|فطور
+Süßes und Knabbereien|Sweets and snacks|Tatlı ve atıştırmalık|Dulces y aperitivos|حلويات ومقرمشات
+Vorrat|Pantry|Kiler|Despensa|مؤن
+Milch und Käse|Milk and cheese|Süt ve peynir|Leche y queso|حليب وجبن
+Reise|Travel|Seyahat|Viajes|سفر
+Sport|Sports|Spor|Deporte|رياضة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
