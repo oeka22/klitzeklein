@@ -54,7 +54,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Knöpfe Haus, Ortsgeräusche, Töne, Vorlesen | `dauer umgebung` |
 | Auswahl, Symbole am Gegenstand, Rucksack | `steuer hand greifen rucksack` |
 | Bittys, Bitty-Haus | `bitty welt` |
-| Tiere, Tricks, Futter, Kostüme im Shop | `tiere laden neu` |
+| Tiere, Tricks, Futter, Kostüme im Shop | `tiere tierform laden neu` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
@@ -71,6 +71,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
 | `figuren.js` | Zeichenstil der Figuren: Material (`FIGMAT`), Kopfform, Gesichter (`gesicht`, `GES`), alle Frisuren (`FRISUR`) |
+| `tiere.js`, `tiere-fein.js`, `tiere-klein.js` | Tiere im gezeichneten Stil: Rumpf und Kopf aus fertigen Netzen (PC fein, Handy und Quest klein). Formen in `werkzeug/tiere/` (`arten.js`, Größen in `groesse.json`), danach `node werkzeug/tiere/backen.mjs [Art]`. Die gebackenen Dateien nie lesen oder von Hand ändern |
 | `markt.js` | Supermarkt: Waren mit Packungen (`PACK`), Regale, Kisten, Kühlwand, Kasse, Schilder, Räume (`RAUM`) |
 | `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
 | `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
@@ -133,6 +134,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
 - Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, kein Menü unten. Ein flacher, leicht durchsichtiger Bogen in der Farbe des Kreises mit Pfeilspitzen an beiden Enden (29.12. gewählt) dreht den Gegenstand: linke oder rechte Hälfte tippen, halten oder ziehen (`drehAn`, `drehZug`, `drehAus`). Verschoben wird nur durch Ziehen am Gegenstand selbst. Einpacken gibt es nur für Gegenstände, nie für Figuren. „Weg“ gibt es nur für Dinge und Statisten, eigene Figuren löscht man unter Figur, Figuren, mit Nachfrage. Eigene Figuren haben dafür „Rucksack“ (`rucksackAuf`), der Nutzer sucht ihn dort. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
 - Bitty-Haus neben dem Zuhause (`bittyhaus`): Regale für 100 Bittys, jeder hat seinen Platz. 13 feste Verstecke, die anderen verstecken sich täglich neu (`bittyTag`)
+- Tiere (29.12. gewählt, Stil D): gezeichnet mit Umriss, passend zu den Figuren, natürliche Körperformen. Kopf dreht sich um die Kopfmitte (`kopf`), das Material ist `FIGMAT`
 - Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)

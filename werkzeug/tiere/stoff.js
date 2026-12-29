@@ -1,0 +1,21 @@
+/* Oberflächen: kurzes Fell, langes Fell (Schalen), Schuppen, gezeichnet mit Umriss */
+import * as T from 'three';
+const G=`varying vec3 vO,vF,vNo;float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+const VS=['#include <common>','#include <common>\nattribute vec3 fd;attribute float fl;varying vec3 vO,vF,vNo;varying float vL;'],VB=['#include <begin_vertex>','#include <begin_vertex>\nvO=position;vF=fd;vNo=normal;vL=fl;'];
+/* Kurzhaar: feine Striche in Wuchsrichtung, art 1 Schuppen, 2 Haut mit Feldern */
+export function kurz(o={}){const m=new T.MeshStandardMaterial({vertexColors:true,roughness:o.rau??.78,metalness:0});m.onBeforeCompile=h=>{h.vertexShader=h.vertexShader.replace(...VS).replace(...VB);h.fragmentShader=h.fragmentShader.replace('#include <common>','#include <common>\nvarying float vL;'+G+`
+float strich(vec3 p){vec3 n=normalize(vNo),f=normalize(vF);vec3 b=cross(n,f);vec3 q=vec3(dot(p,b),dot(p,f)*.13,dot(p,n)*.3);return nz(q*${(o.fein??420).toFixed(1)})*.6+nz(q*${((o.fein??420)*.42).toFixed(1)}+7.)*.4;}
+vec2 zelle(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),r=g+.5+.38*(vec3(hh(i+g),hh(i+g+5.),hh(i+g+9.))-.5)*2.-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(sqrt(a),sqrt(b));}`)
+ .replace('#include <color_fragment>',`#include <color_fragment>
+${o.art===1?`vec2 ze=zelle(vO*${(o.gr??52).toFixed(1)});float st=smoothstep(.02,.22,ze.y-ze.x);diffuseColor.rgb*=mix(.62,1.06,st)*(1.-.16*ze.x);`:`float st=strich(vO);diffuseColor.rgb*=mix(1.,.8+.38*st,clamp(vL*${(o.kraft??1).toFixed(2)}+.25,0.,1.));`}`)
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{float H0=${o.art===1?'smoothstep(.0,.3,ze.y-ze.x)*.0022':'strich(vO)*.0009*clamp(vL+.2,0.,1.)'};vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 gr=sign(dt)*(dFdx(H0)*r1+dFdy(H0)*r2);normal=normalize(abs(dt)*normal-gr);}`)};m.customProgramCacheKey=()=>'k'+JSON.stringify(o);return m}
+/* Langhaar: viele dünne Schichten übereinander */
+export function fell(g,o={}){const n=o.n??26,m=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.FrontSide});m.onBeforeCompile=h=>{h.vertexShader=h.vertexShader.replace(VS[0],VS[1]+'attribute float sch;varying float vS;').replace(VB[0],VB[1]+`
+vS=sch;float le=fl*${(o.lang??.03).toFixed(4)};transformed+=normal*le*sch*.9+(fd*1.05+vec3(0,-.45,0))*le*sch*sch;`);h.fragmentShader=h.fragmentShader.replace('#include <common>','#include <common>\nvarying float vS,vL;'+G).replace('#include <color_fragment>',`#include <color_fragment>
+vec3 q=vO*${(o.dicht??230).toFixed(1)};vec3 ci=floor(q),cf=fract(q)-.5;float ra=hh(ci),la=.35+.65*nz(vO*38.);vec3 of=(vec3(hh(ci+3.),hh(ci+7.),hh(ci+11.))-.5)*.5;float di=length(cf-of);float hoch=vS/max(la,.05);if(vS>.001&&(ra<hoch*.82||di>.62*(1.-hoch*.72)||vL<.04))discard;diffuseColor.rgb*=mix(mix(.52,.86,smoothstep(.25,.75,dot(diffuseColor.rgb,vec3(.33)))),1.1,pow(vS,.7))*(.86+.28*ra);`)};m.customProgramCacheKey=()=>'f'+JSON.stringify(o);
+ const I=new T.InstancedBufferGeometry;I.index=g.index;for(const k in g.attributes)I.setAttribute(k,g.attributes[k]);const s=new Float32Array(n);for(let i=0;i<n;i++)s[i]=i/(n-1);I.setAttribute('sch',new T.InstancedBufferAttribute(s,1));I.instanceCount=n;const q=new T.Mesh(I,m);q.frustumCulled=false;q.receiveShadow=true;return q}
+const gt=new T.DataTexture(new Uint8Array([150,150,150,255,255,255,255,255]),2,1);gt.minFilter=gt.magFilter=T.NearestFilter;gt.needsUpdate=true;
+export const comic=()=>new T.MeshToonMaterial({vertexColors:true,gradientMap:gt});
+export function umriss(g,d=.0045){const m=new T.MeshBasicMaterial({color:'#2a1a22',side:T.BackSide});m.onBeforeCompile=h=>{h.vertexShader=h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normal*'+d.toFixed(4)+';')};m.customProgramCacheKey=()=>'u'+d;return new T.Mesh(g,m)}

@@ -21,6 +21,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Aufgaben:** Hauptfiguren antippen oder berühren, sie bitten per Sprechblase um Hilfe (82 Aufgaben, zufällig). Dafür gibt es Münzen. Sprechblasen lassen sich vorlesen
 - **Supermarkt und Tierladen:** Vier Abteilungen: Obst und Gemüse, Lebensmittel, Kühl und gefroren, Kasse. Fach antippen oder etwas herausziehen, in den Wagen legen, an der Kasse mit Münzen bezahlen. Dazu Brotregal, Blumen, Süßigkeitenständer, Postkarten, Zeitschriften und Angebote. Sterne lassen sich in Münzen tauschen
 - **Tierladen:** Sechs Abteilungen auf zwei Stockwerken mit 15 Tierarten in Gehegen, Käfigen und Volieren, dazu Aquarien, Futter und Spielzeug. Gehege antippen, „Kaufen“, nachfragen, bezahlen mit Sternen. Das neue Tier folgt gleich
+- **Tiere:** 15 Arten, gezeichnet mit Umriss im selben Stil wie die Figuren, jede mit natürlicher Körperform und beweglichem Kopf
 - **Tierpflege:** Tiere brauchen das passende Futter und eine Bürste. Vernachlässigte Tiere nimmt Rana in den Tierladen, dort kann man sie zurückholen. Gezählt wird nur Spielzeit
 - **Tiertricks:** Herzen gibt es fürs Füttern, Bürsten und Ballspielen. Futter, Bürsten und Bälle werden dabei verbraucht. Neue gibt es für Münzen im Tierladen und im Shop, manchmal findet man sie in Büschen und Kartons. Streicheln zählt nur ein paar Mal in zehn Minuten
 - **Sprachen:** Deutsch, Englisch, Türkisch, Spanisch, Arabisch

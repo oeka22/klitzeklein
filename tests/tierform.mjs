@@ -1,0 +1,7 @@
+// Gezeichnete Tiere: alle Arten fein und klein gebacken, Rumpf und Kopf getrennt, richtige Größe, Kopf schwebt nicht, Netze werden geteilt
+import{open,pruefe,ende}from'./browser.mjs';import{NETZE as F}from'../tiere-fein.js';import{NETZE as K}from'../tiere-klein.js';
+const{b,p}=await open(700,500);const err=[];p.on('pageerror',e=>err.push(e.message));const E=(f,a)=>p.evaluate(f,a);
+const T=await E(()=>Object.keys(KK.D).filter(t=>KK.D[t].pet));pruefe('Jedes Tier gibt es fein und klein',T.length>=15&&T.every(t=>F[t]&&K[t]),T.filter(t=>!F[t]||!K[t]));
+const z=await E(T=>T.map(t=>{const T3=KK.T,o=KK.D[t].b({type:t,s:{}}),q=KK.D[t].b({type:t,s:{}}),k=o.getObjectByName('kopf'),r=o.children.find(c=>c!==k);o.updateMatrixWorld(true);const B=new T3.Box3().setFromObject(o),R=new T3.Box3().setFromObject(r),H=new T3.Box3().setFromObject(k);return{t,h:+(B.max.y-B.min.y).toFixed(2),fuss:+B.min.y.toFixed(3),kopf:!!k,naht:H.intersectsBox(R),vorn:H.max.z>=R.max.z-.12,geteilt:q.getObjectByName('kopf').geometry===k.geometry&&q!==o,punkte:r.geometry.attributes.position.count+k.geometry.attributes.position.count,name:!!KK.D[t].n}}),T);console.log(z.map(x=>x.t+' '+x.h+' '+x.punkte).join(', '));
+pruefe('Kopf dreht sich getrennt, schließt an, Füße am Boden, Größe stimmt',z.every(x=>x.kopf&&x.naht&&x.vorn&&x.geteilt&&Math.abs(x.fuss)<.04&&x.h>.15&&x.h<1.3),z.filter(x=>!(x.kopf&&x.naht&&x.vorn&&x.geteilt&&Math.abs(x.fuss)<.04&&x.h>.15&&x.h<1.3)));
+pruefe('Keine Fehler',!err.length,err);await ende(b);
