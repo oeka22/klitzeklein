@@ -39,6 +39,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
+| Supermarkt, Waren, Regale | `markt laden kaufen brille` |
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Malen | `malen brillenmalen` |
@@ -67,6 +68,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `bahnen.js` | Rutschen, Bob- und Rodelbahn: Verlauf, Form, Fahrgefühl |
 | `winter.js` | Winterspiele: Flug, Schlittschuh, Curling als reine Rechnung, Wertung |
 | `figuren.js` | Zeichenstil der Figuren: Material (`FIGMAT`), Kopfform, Gesichter (`gesicht`, `GES`), alle Frisuren (`FRISUR`) |
+| `markt.js` | Supermarkt: Waren mit Packungen (`PACK`), Regale, Kisten, Kühlwand, Kasse, Schilder, Räume (`RAUM`) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
@@ -123,11 +125,12 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Winterspiele im Schneetal (nicht „Olympia“, keine Ringe): Skispringen immer mindestens zehn Sekunden in der Luft, Schwung am Anlauf und ausgebreitete Arme bringen Weite. Eislauf im Takt, Curling mit Gefühl. Bestwerte je Figur in `W.wspiele`, auch Bob und Rodeln zählen, Tafel vor Ort
 - Gondelbahn im Schneetal, zwei Gondeln von Ecke zu Ecke (`gondeltal`, `gondelberg`). Die Fahrt geht über die echte Landkarte (`karten.schneetal` wird dafür umgehängt und vergrößert). Geheimnis: Farben an der Station merken (Schneemann, Laternen), zwei Hebel ziehen, Farbtafel lösen, Geschenk. Danach neue Farben, großes Geschenk nur einmal je Zeitraum
 - In beiden Händen tragen. Dinge liegen neben der Hand, nie darin. Einkaufswagen und Rollstuhl schiebt man, den Schlitten zieht man am Band
-- Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, kein Menü unten. Zwei gebogene Pfeile liegen auf dem Kreis am Boden und drehen den Gegenstand: tippen, halten oder ziehen (`drehAn`, `drehZug`, `drehAus`). Verschoben wird nur durch Ziehen am Gegenstand selbst. Einpacken gibt es nur für Gegenstände, nie für Figuren. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
+- Aktionen stehen als Symbole direkt am ausgewählten Gegenstand, kein Menü unten. Ein flacher, leicht durchsichtiger Bogen in der Farbe des Kreises mit Pfeilspitzen an beiden Enden (29.12. gewählt) dreht den Gegenstand: linke oder rechte Hälfte tippen, halten oder ziehen (`drehAn`, `drehZug`, `drehAus`). Verschoben wird nur durch Ziehen am Gegenstand selbst. Einpacken gibt es nur für Gegenstände, nie für Figuren. In der Brille schweben dieselben Symbole (`radOrt`, `radXR`). Neue Aktion: Symbol in `AKT`
 - Bitty-Haus neben dem Zuhause (`bittyhaus`): Regale für 100 Bittys, jeder hat seinen Platz. 13 feste Verstecke, die anderen verstecken sich täglich neu (`bittyTag`)
 - Tierstimmen sind echte, ruhige Aufnahmen, nichts Übertriebenes oder Erschreckendes. Keine gerechneten Tiertöne
 - Tiertricks kosten Vorrat: Futter, Bälle (`tierball`) und Bürsten (`tierbuerste`) gehen aus (`verbrauch()`), gekauft oder gefunden, nie gratis aus der Kiste. Streicheln zählt nur begrenzt
 - Kostüme und ihre Kopfteile gibt es erst im Shop, wenn sie im Spiel gefunden wurden (`W.kfund`, `kostFrei`)
+- Supermarkt (29.12. gewählt): vier Abteilungen nebeneinander, volle Regale mit Preisschildern. Die Auslage ist nur Bild (wenige Netze je Regal), ein echtes Ding entsteht erst beim Antippen oder Greifen (`D[t].fach`, `ausFach`) und geht ungekauft von selbst zurück. Neue Ware: `PACK` in markt.js, Fach im Regal, Preis in `FELDER`, Name in `sprachen.js`. Keine echten Marken
 - Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)
 - Nichts soll babyhaft wirken, auch wegen der Altersregeln von Meta (unter 10 nicht erlaubt)
 - Töne: angenehm und passend zum Material, nichts Piepsiges, kein Klickton beim Bedienen. Regen rieselt leise. Neues Ding: Eintrag in `STOFFE` oder `BENUTZT` (toene.js)

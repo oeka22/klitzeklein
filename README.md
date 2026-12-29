@@ -19,7 +19,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Orte und Landkarten:** Start mit der Ortsauswahl (Hometown, Sonnenbucht, freischaltbar Schneetal). Jeder Ort ist eine Karte mit Straßen, Verkehr und Leuten; ein Gebäude antippen und die eigene Figur fährt mit ihrem Auto hin und sammelt Münzen ein (zweiter Tipp überspringt die Fahrt, Auto antippen hupt und wechselt die Farbe)
 - **Sterne:** liegen in Schubladen, Schränken und Truhen, es kommen nach und nach neue dazu. Damit kauft man Tiere und schaltet Orte frei
 - **Aufgaben:** Hauptfiguren antippen oder berühren, sie bitten per Sprechblase um Hilfe (82 Aufgaben, zufällig). Dafür gibt es Münzen. Sprechblasen lassen sich vorlesen
-- **Supermarkt und Tierladen:** Ware in den Wagen, an der Kasse mit Münzen bezahlen. Sterne lassen sich in Münzen tauschen
+- **Supermarkt und Tierladen:** Vier Abteilungen: Obst und Gemüse, Lebensmittel, Kühl und gefroren, Kasse. Fach antippen oder etwas herausziehen, in den Wagen legen, an der Kasse mit Münzen bezahlen. Sterne lassen sich in Münzen tauschen
 - **Tierpflege:** Tiere brauchen das passende Futter und eine Bürste. Vernachlässigte Tiere nimmt Rana in den Tierladen, dort kann man sie zurückholen. Gezählt wird nur Spielzeit
 - **Tiertricks:** Herzen gibt es fürs Füttern, Bürsten und Ballspielen. Futter, Bürsten und Bälle werden dabei verbraucht. Neue gibt es für Münzen im Tierladen und im Shop, manchmal findet man sie in Büschen und Kartons. Streicheln zählt nur ein paar Mal in zehn Minuten
 - **Sprachen:** Deutsch, Englisch, Türkisch, Spanisch, Arabisch

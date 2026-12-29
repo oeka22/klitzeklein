@@ -1263,6 +1263,40 @@ Hohe Zöpfe|High pigtails|Yüksek kuyruklar|Coletas altas|ضفيرتان عال�
 Puschel|Puffs|Ponponlar|Pompones|كرتا شعر
 Nach links drehen|Turn left|Sola döndür|Girar a la izquierda|أدر إلى اليسار
 Nach rechts drehen|Turn right|Sağa döndür|Girar a la derecha|أدر إلى اليمين
+Zitrone|Lemon|Limon|Limón|ليمونة
+Avocado|Avocado|Avokado|Aguacate|أفوكادو
+Gurke|Cucumber|Salatalık|Pepino|خيارة
+Pflaume|Plum|Erik|Ciruela|برقوقة
+Kohlkopf|Cabbage|Lahana|Repollo|ملفوف
+Paprika|Bell pepper|Biber|Pimiento|فلفل حلو
+Aubergine|Eggplant|Patlıcan|Berenjena|باذنجان
+Melone|Watermelon|Karpuz|Sandía|بطيخة
+Müsli|Muesli|Müsli|Muesli|موسلي
+Reis|Rice|Pirinç|Arroz|أرز
+Mehl|Flour|Un|Harina|دقيق
+Teepackung|Box of tea|Çay paketi|Caja de té|علبة شاي
+Kekspackung|Pack of cookies|Bisküvi paketi|Paquete de galletas|علبة بسكويت
+Chips|Chips|Cips|Patatas fritas|رقائق البطاطس
+Waffeln|Waffles|Waffle|Gofres|وافل
+Kakaopulver|Cocoa powder|Kakao tozu|Cacao en polvo|مسحوق الكاكاو
+Maisdose|Can of corn|Mısır konservesi|Lata de maíz|علبة ذرة
+Dosentomaten|Canned tomatoes|Domates konservesi|Tomate en lata|طماطم معلبة
+Limonade|Lemonade|Limonata|Limonada|ليموناضة
+Wasserflasche|Bottle of water|Su şişesi|Botella de agua|زجاجة ماء
+Erbsen|Peas|Bezelye|Guisantes|بازلاء
+Beeren|Berries|Orman meyveleri|Frutos rojos|توت
+Fischstäbchen|Fish sticks|Balık kroket|Palitos de pescado|أصابع السمك
+Fisch|Fish|Balık|Pescado|سمك
+Tiefkühlpizza|Frozen pizza|Dondurulmuş pizza|Pizza congelada|بيتزا مجمدة
+Eispackung|Tub of ice cream|Dondurma kutusu|Tarrina de helado|علبة مثلجات
+Obstregal|Fruit stand|Meyve reyonu|Estante de fruta|رف الفاكهة
+Kühlwand|Fridge wall|Soğutucu duvarı|Pared de neveras|ثلاجات العرض
+Eistruhe|Freezer chest|Dondurma dolabı|Arcón congelador|مجمد المثلجات
+Kassentisch|Checkout counter|Kasa tezgahı|Mostrador de caja|طاولة الدفع
+Schild|Sign|Tabela|Cartel|لافتة
+Lebensmittel|Groceries|Gıda|Alimentos|مواد غذائية
+Kühlung|Chilled food|Soğuk ürünler|Refrigerados|المبردات
+Kühl und gefroren|Chilled and frozen|Soğuk ve donmuş|Frío y congelados|مبرد ومجمد
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

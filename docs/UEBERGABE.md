@@ -35,6 +35,8 @@ Am 28. Dezember, danach: Sonnenbucht im selben Stil (`KARTEN.bucht` in haeuser.j
 
 Am 29. Dezember: Figuren im gezeichneten Stil (`figuren.js`). Der Nutzer zeigte drei Anime-Bilder, wählte nach mehreren Probebildern Kopf, Augen, kürzere Körper (A) und 16 Frisuren. Das alte Aussehen liegt im Zweig `archiv/altes-figurendesign`. Neu dabei: Frisuren Hohe Zöpfe und Puschel, fünf Haarfarben, Trainingsjacke mit Kragen, Haare liegen unter Hüten flach
 
+Am 29. Dezember: Supermarkt neu (`markt.js`). Der Nutzer fand ihn „nicht ganz supermarkt“, zeigte vier Bilder und wählte Entwurf A mit vier Abteilungen. Alte Spielstände richtet `marktNeu()` beim Laden um, Eigenes bleibt oder kommt in den Rucksack.
+
 ## Noch offen
 
 - [ ] Auf echter Quest 3S prüfen: Hügelstadt und Sonnenbucht (rund 375.000 Dreiecke auf der Karte), Lesbarkeit der Schilder und Bildrate
@@ -43,6 +45,7 @@ Am 29. Dezember: Figuren im gezeichneten Stil (`figuren.js`). Der Nutzer zeigte 
 - [ ] Auf echter Quest 3S prüfen: Hände und Arme, Ding in der freien Hand, Elfmeter und Angeln, Lesbarkeit, Bildrate
 - [ ] Auf echter Quest 3S prüfen: gezeichnete Figuren (Flüssigkeit, Dicke der Umrisse), Augenhöhe der Figuren
 - [ ] Auf echter Quest 3S prüfen: neues Aussehen, ob es flüssig läuft. Sonst dort Comic als Vorgabe
+- [ ] Auf echter Quest 3S prüfen: Supermarkt (Greifen aus dem Regal, Lesbarkeit der Preise, Flüssigkeit)
 - [ ] Auf echter Quest 3S prüfen: Umkleideraum (Greifen am Regal und an der Stange)
 - [ ] Umzugscode wartet auf Supabase, bis dahin geht der Umzug als Datei
 - [ ] Am echten Handy prüfen: Umzug als Datei, Drehen ins Querformat, Autofahrt, Ton
