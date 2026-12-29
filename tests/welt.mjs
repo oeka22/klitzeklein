@@ -9,9 +9,9 @@ pruefe('Alle sitzenden Figuren kommen los',await E(()=>{const bad=[];for(const i
 // Mit der Maus: Liya antippen, Boden antippen
 const klick=async(x,y,z)=>{const q=await E(([x,y,z])=>{const v=new KK.T.Vector3(x,y,z).project(KK.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},[x,y,z]);await p.mouse.click(...q);await W(40)};
 await E(()=>{KK.zimmerZoom(KK.roomsOf('home').find(r=>r[1]==='Wohnzimmer'));run(60);KK.setPlaceNow();run(2)});await klick(...await E(()=>{const v=KK.V[N('Liya').id].userData.vis.getObjectByName('head');return KK.wp(v).toArray()}));
-pruefe('Liya antippen wählt nichts aus',!await p.isVisible('#sel'));await E(()=>run(30));
+pruefe('Liya antippen zeigt ihre Symbole',await p.isVisible('#sel'));await E(()=>run(30));
 const p0=await E(()=>pos(N('Liya').id));const h0=await E(()=>KK.hist.length);await klick(1.2,.1,1.2);pruefe('Liya läuft los',await E(()=>KK.walkers.size>=1&&KK.walkers.has(N('Liya').id)));await E(()=>run(8));const m=await E(()=>pos(N('Liya').id));await E(()=>run(140));
-let z=await E(()=>[pos(N('Liya').id),KK.walkers.has(N('Liya').id),KK.hist.length,document.querySelector('#sel b')?.textContent,N('Liya').parent]);pruefe('Liya kommt an',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&!z[3],[m,z]);
+let z=await E(()=>[pos(N('Liya').id),KK.walkers.has(N('Liya').id),KK.hist.length,!document.querySelector('#sel').hidden,N('Liya').parent]);pruefe('Liya kommt an, Symbole sind weg',Math.hypot(z[0][0]-1.2,z[0][2]-1.2)<.35&&!z[1]&&z[2]===h0+1&&!z[3],[m,z]);
 await E(()=>{KK.undo();run(12)});pruefe('Laufen rückgängig',await E(q=>Math.hypot(pos(N('Liya').id)[0]-q[0],pos(N('Liya').id)[2]-q[2])<.05,p0));
 // In den 2. Stock, dabei über die Treppe
 z=await E(()=>{const id=N('Liya').id;KK.gehe(id,-5,1.5,2);let hoch=0,q=0;for(let i=0;i<600&&KK.walkers.has(id);i++){run(1);const v=pos(id);if(v[1]>.7&&v[1]<2.5){hoch++;if(Math.abs(v[0]-5)>2.6)q++}}return[pos(id),hoch,q]});pruefe('Über die Treppen in den 2. Stock',Math.abs(z[0][1]-5.6)<.06&&Math.abs(z[0][0]+5)<.4&&z[1]>5&&!z[2],z);
