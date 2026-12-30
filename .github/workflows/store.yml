@@ -5,7 +5,7 @@ on:
   push:
     paths: ['store/**', '.github/workflows/store.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -32,6 +32,11 @@ jobs:
           cp $B/lib/apksigner.jar aus/
       - uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.ziel }}', path: aus }
+      - name: Als Entwurf ablegen (nur mit Zugriff auf das Repository sichtbar)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete store-${{ matrix.ziel }} --yes 2>/dev/null || true
+          gh release create store-${{ matrix.ziel }} --draft --title "Store-Paket ${{ matrix.ziel }} ohne Unterschrift" --notes "Muss vor dem Hochladen unterschrieben werden." --target ${{ github.sha }} aus/*
   iphone:
     runs-on: macos-26
     steps:
