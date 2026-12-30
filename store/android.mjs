@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(spiel,'symbol',path.basena
 await new Promise(o=>srv.listen(0,'127.0.0.1',o));const bild=n=>`http://127.0.0.1:${srv.address().port}/${n}.png`;
 /* Das Manifest ebenfalls von hier, damit der Bau nicht vom Stand der Webseite abhängt */
 const{fetchUtils}=lade((meta?'@meta-quest/bubblewrap-core':'@bubblewrap/core')+'/dist/lib/FetchUtils.js'),holen=fetchUtils.fetch.bind(fetchUtils);fetchUtils.fetch=u=>String(u).endsWith('manifest.webmanifest')?Promise.resolve(new Response(fs.readFileSync(path.join(spiel,'manifest.webmanifest')))):holen(u);
-const m=new TwaManifest({packageId:'io.github.oeka22.klitzeklein',host,name:'Itty Bitty World',launcherName:'Itty Bitty World',display:meta?'standalone':'fullscreen',
+const m=new TwaManifest({packageId:'io.github.oeka22.klitzeklein',host,name:'LiyaVille',launcherName:'LiyaVille',display:meta?'standalone':'fullscreen',
  themeColor:'#8fd8ee',themeColorDark:'#4a1f45',navigationColor:'#8fd8ee',navigationColorDark:'#4a1f45',navigationDividerColor:'#8fd8ee',navigationDividerColorDark:'#4a1f45',backgroundColor:'#8fd8ee',
  startUrl:weg+(meta?'?app=quest':'?app=android'),iconUrl:bild('symbol-512'),maskableIconUrl:bild('symbol-maskierbar-512'),splashScreenFadeOutDuration:300,enableNotifications:false,enableSiteSettingsShortcut:!meta,
  appVersion:v.name,appVersionCode:v.nummer,shortcuts:[],generatorApp:'bubblewrap-cli',webManifestUrl:`https://${host}${weg}manifest.webmanifest`,fullScopeUrl:`https://${host}${weg}`,fallbackType:'customtabs',features:{},orientation:'default',signingKey:{path:'',alias:''},
