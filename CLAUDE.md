@@ -1,4 +1,4 @@
-# Itty Bitty World
+# LiyaVille
 
 3D-Puppenhaus mit echten Oberflächen (wahlweise im Comic-Stil), angelehnt an die Spielidee von Toca Boca, für Meta Quest 3S (WebXR), Handy und PC. Three.js 0.170, kein Build-Schritt.
 
@@ -171,6 +171,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Jungen und Mädchen gleich gut bedienen: Figurtyp, Frisuren, Kleidung, Startfiguren je zur Hälfte
 - Jedes tragbare Ding verhält sich wie sein Material. Mützen, Hüte, Speisen und alles Feste sind starr (`STOFF` mit `[0,0,0,0]`), nachgeben dürfen nur weiche Dinge, Papier, Ballons und Flüssigkeit im Glas. Sterne funkeln nur an Pokal und Krone
 - Versteckt werden Bittys (Fantasiewesen), keine Puppen
+- Das Spiel heißt LiyaVille (30.12. gewählt, vorher Itty Bitty World). Schriftzug: `symbol/logo.svg`. Webadresse, Repository, Paketname und Speicherschlüssel behalten den alten Projektnamen. Die Bittys heißen weiter Bittys
 - Startsprache Englisch, Hauptfigur Liya
 - Ansicht im Puppenhaus immer von vorn, ein Zimmer füllt das Bild
 - Im Freien steht die Kamera am vorderen Rand auf Augenhöhe (`nahF`, `freiSicht`), Herauszoomen zeigt den ganzen Ort

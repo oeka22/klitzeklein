@@ -1,4 +1,4 @@
-# Itty Bitty World
+# LiyaVille
 
 Ein digitales 3D-Puppenhaus zum freien Spielen. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
 
@@ -97,7 +97,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 
 ## Verwaltung
 
-`admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „Itty Bitty World“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.
+`admin.html` ist im Spiel nicht verlinkt. Siebenmal schnell auf den Schriftzug „LiyaVille“ tippen öffnet sie. Beim ersten Mal legt man eine PIN fest.
 
 - **Ohne Server:** Einstellungen, Spielerdaten, Geschenke und Codes gelten auf dem eigenen Gerät. Die PIN hält Mitspieler ab, ist aber kein echter Schutz, denn die Seite ist öffentlich. Einstellungen und Codes für alle: unter „Einstellungen“ `config.json` herunterladen und hier ins Repository legen. Codes stehen darin nur als Prüfsumme. Ob andere Geräte sie benutzt haben, sieht man ohne Server nicht.
 - **Mit Supabase:** `supabase-setup.sql` im SQL Editor ausführen, einen Benutzer anlegen, ihn mit der letzten Zeile der Datei zum Admin machen, URL und anon-Key unter „Server“ eintragen, `config.json` herunterladen und einchecken. Dann sieht man alle Spieler, die Online eingeschaltet haben, kann ihnen schenken, und Codes gelten weltweit nur so oft wie erlaubt. Den service_role-Key niemals eintragen.

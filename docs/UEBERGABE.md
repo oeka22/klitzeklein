@@ -37,6 +37,10 @@ Am 29. Dezember: Figuren im gezeichneten Stil (`figuren.js`). Der Nutzer zeigte 
 
 Am 29. Dezember: Supermarkt neu (`markt.js`). Der Nutzer fand ihn „nicht ganz supermarkt“, zeigte vier Bilder und wählte Entwurf A mit vier Abteilungen. Alte Spielstände richtet `marktNeu()` beim Laden um, Eigenes bleibt oder kommt in den Rucksack.
 
+## Name (30. Dezember)
+
+Das Spiel heißt jetzt LiyaVille statt Itty Bitty World. Schriftzug in `symbol/logo.svg`. Adresse, Paketname und Speicherschlüssel sind unverändert, damit Spielstände bleiben.
+
 ## Speicher (29. Dezember)
 
 Auf dem iPhone schloss Chrome die Seite nach mehreren Ortswechseln: Alle Orte lagen gleichzeitig im Speicher (Formen 544 MB beim Start, 1184 MB nach einem Rundgang) und wurden nie frei. Jetzt behält nur der aktuelle Ort seine Formen, der Rundgang bleibt unter 220 MB (`tests/speicher.mjs`).
