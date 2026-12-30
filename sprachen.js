@@ -949,7 +949,7 @@ Gerade zu viele Versuche. Probier es später noch einmal.|Too many tries. Please
 Diesen Umzugscode gibt es nicht oder nicht mehr.|This code does not exist or was already used.|Bu kod yok ya da kullanılmış.|Este código no existe o ya se usó.|هذا الرمز غير موجود أو مستخدم.
 Das hat nicht geklappt. Bitte prüfe das Internet.|That did not work. Please check your internet.|Olmadı. Lütfen interneti kontrol et.|No funcionó. Revisa tu internet.|لم ينجح ذلك. تحقق من الإنترنت.
 Dein Umzugscode wird vorbereitet …|Preparing your moving code …|Taşıma kodun hazırlanıyor …|Preparando tu código …|يتم تجهيز رمز النقل …
-Das ist kein Spielstand von LiyaVille.|This is not an LiyaVille save.|Bu bir LiyaVille kaydı değil.|Esto no es una partida de LiyaVille.|هذا ليس حفظًا للعبة LiyaVille.
+Das ist kein Spielstand von LiyaVille.|This is not a LiyaVille save.|Bu bir LiyaVille kaydı değil.|Esto no es una partida de LiyaVille.|هذا ليس حفظًا للعبة LiyaVille.
 Normale Ansicht|Normal view|Normal görünüm|Vista normal|العرض العادي
 Hüte, Mützen und Brillen|Hats, caps and glasses|Şapkalar, bereler ve gözlükler|Sombreros, gorras y gafas|القبعات والنظارات
 Hüte und Mützen im Kleiderschrank|Hats and caps in your wardrobe|Dolabındaki şapka ve bereler|Sombreros y gorras en tu armario|القبعات في خزانتك
