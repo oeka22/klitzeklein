@@ -60,6 +60,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Tiere, Tricks, Futter, Kostüme im Shop | `tiere tierform laden neu` |
 | Kleine Bilder in Menüs, Packungen | `bilder markt sprachen` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
+| Start als Store-App (`?app=quest`), Manifest, Symbole, `lib/` | `storestart vr start` |
 | Texte | `sprachen` |
 | Admin, Server | `admin server` |
 
@@ -86,6 +87,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `umgebung.js`, `umgebung/` | Ortsgeräusche: Mischung je Ort (`ORTSKLANG`), einzelne Geräusche dazwischen (`EINWURF`), Aufnahmen (CC0) mit Herkunft in `umgebung/LIES_MICH.md` |
 | `tierlaute.js`, `tierlaute/` | Echte Tierstimmen (CC0), Herkunft in `tierlaute/LIES_MICH.md`. Nach Änderungen `node werkzeug/tierlaute.mjs` |
 | `online.js` | Einstellungen, Codes, Events, optional Supabase |
+| `lib/` | Three.js und Schriften, eigene Kopien. Nichts von fremden Servern laden, so steht es in `datenschutz.html`. Neue Three.js-Zusätze dorthin kopieren |
+| `manifest.webmanifest`, `symbol/`, `datenschutz.html`, `store/` | Für die Stores: App-Angaben, Symbole, Datenschutz, Bau der Pakete. Paketname `io.github.oeka22.klitzeklein` nie ändern, Signaturschlüssel nie ins Repository |
 | `config.json` | Einstellungen und Events für alle Spieler |
 | `admin.html` | Verwaltung, siebenmal schnell auf den Schriftzug tippen |
 

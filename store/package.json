@@ -1,0 +1,13 @@
+{
+  "name": "itty-bitty-world-store",
+  "private": true,
+  "type": "module",
+  "description": "Baut die Pakete für Meta Horizon Store, Google Play und App Store",
+  "dependencies": {
+    "@bubblewrap/core": "1.28.1",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@meta-quest/bubblewrap-core": "1.24.1"
+  }
+}

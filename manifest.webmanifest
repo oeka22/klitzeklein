@@ -1,0 +1,18 @@
+{
+  "id": "/klitzeklein/",
+  "name": "Itty Bitty World",
+  "short_name": "Itty Bitty World",
+  "description": "A living dollhouse world: furnish your home, explore towns, help the residents and look after your pets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8fd8ee",
+  "theme_color": "#8fd8ee",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "symbol/symbol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "symbol/symbol-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "symbol/symbol-maskierbar-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

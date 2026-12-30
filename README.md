@@ -2,7 +2,7 @@
 
 Ein digitales 3D-Puppenhaus zum freien Spielen. Es läuft auf der Meta Quest (WebXR, Controller oder Handtracking), am Handy und am PC.
 
-Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `online.js` und `config.json`. Es gibt keinen Build-Schritt. Three.js 0.170.0 wird von jsDelivr geladen.
+Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `online.js` und `config.json`. Es gibt keinen Build-Schritt. Three.js 0.170.0 und die Schriften liegen in `lib/`, das Spiel lädt nichts von fremden Servern.
 
 ## Spielen
 
@@ -103,6 +103,10 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Mit Supabase:** `supabase-setup.sql` im SQL Editor ausführen, einen Benutzer anlegen, ihn mit der letzten Zeile der Datei zum Admin machen, URL und anon-Key unter „Server“ eintragen, `config.json` herunterladen und einchecken. Dann sieht man alle Spieler, die Online eingeschaltet haben, kann ihnen schenken, und Codes gelten weltweit nur so oft wie erlaubt. Den service_role-Key niemals eintragen.
 
 Online ist für Spieler zunächst aus. Übertragen werden nur ein freiwilliger Spielername, Zahlen zum Spielstand, Sprache und Geräteart. Für ein öffentliches Angebot an Kinder braucht es eine Datenschutzerklärung und in der Regel die Einwilligung der Eltern.
+
+## Stores
+
+`store/` baut die Pakete für Meta Horizon Store, Google Play und App Store, der Lauf „Store-Pakete“ auf GitHub macht das ohne Unterschrift. Die Apps für Quest und Android öffnen das Spiel im Netz, neue Versionen kommen dort von selbst an. Das iPhone-Paket enthält das Spiel. Nummer hochzählen in `store/version.json`. Datenschutz: `datenschutz.html`, muss stimmen, sobald Online oder ein Server dazukommt.
 
 ## Lokal starten
 

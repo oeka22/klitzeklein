@@ -5,3 +5,13 @@ t_foto.jpg
 bilder/
 CLAUDE.local.md
 .claude/settings.local.json
+!symbol/*.png
+!store/symbol-1024.png
+store/node_modules/
+store/package-lock.json
+store/bau/
+store/ios/
+store/www/
+store/capacitor.config.json
+*.keystore
+*.jks
