@@ -1,0 +1,10 @@
+/* Zimmerbilder der Möbelpakete für die Prospekte im Kaufhaus: symbol/paket-<Paket>-<Zimmer>.jpg, aus den echten Möbeln im Spiel.
+   Nach Änderungen an moebel.js neu machen:   ECHT=1 node werkzeug/paketbild.mjs [bo ne la ro] */
+import{open}from'../tests/browser.mjs';import fs from'fs';
+const wahl=process.argv.slice(2),{b,p}=await open(1400,875,false,{karte:1});
+await p.evaluate(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r;KK.step(.01)};KK.C2.fragen=false;KK.openSheet(null);KK.W.neu=0;KK.hinein('home');run(40);let c=KK.R.domElement;while(c.parentElement&&c!==document.body){for(const e of c.parentElement.children)if(e!==c&&e.tagName!=='SCRIPT')e.style.setProperty('display','none','important');c=c.parentElement}const re=KK.R.render.bind(KK.R);KK.R.render=(s,k)=>{for(const i of Object.values(KK.W.items))if(KK.D[i.type]?.char&&KK.V[i.id])KK.V[i.id].visible=false;KK.mark.visible=false;KK.ring.visible=false;s.traverse(o=>{if(o.isPoints||o.isSprite||o.parent===s&&o.geometry?.type==='ConeGeometry'||o.material?.depthTest===false)o.visible=false});re(s,k)};KK.dispatch({t:'world',k:'pakete',v:{bo:1,ne:1,la:1,ro:1}},'still')});
+await p.waitForTimeout(1500);
+for(const k of await p.evaluate(()=>Object.keys(KK.PAKET))){if(wahl.length&&!wahl.includes(k))continue;for(const z of(process.env.NUR??'wohn,schlaf,kueche,bad,kind').split(',')){
+  await p.evaluate(([k,z])=>{const l=KK.roomsOf('home').filter(r=>!/flur/.test(KK.W.rooms[r[0]].type)),q=l.find(r=>KK.W.rooms[r[0]].type===z)??l[0],r=KK.W.rooms[q[0]];for(const i of Object.values(KK.W.items))if(i.place==='home'&&!i.parent&&(KK.D[i.type].char||KK.D[i.type].pet)&&i.id!==KK.ich()?.id)KK.dispatch({t:'del',id:i.id},'still');KK.einrichten(r,k,z);KK.zimmerZoom(q);run(70)},[k,z]);await p.waitForTimeout(350);await p.evaluate(()=>{KK.step(.01)});
+  const f=new URL(`../symbol/paket-${k}-${z}.jpg`,import.meta.url).pathname;await p.screenshot({path:f,type:'jpeg',quality:80,scale:'css',clip:{x:250,y:150,width:900,height:562}});console.log(k,z,Math.round(fs.statSync(f).size/1024)+' KB')}}
+await b.close();process.exit();

@@ -39,6 +39,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Puppen, Frisuren, Kleidung, Schuhe, Socken, Hüte | `puppen kostuem haende figur umkleidebrille` |
 | Aushelfen, Berufe | `rollen neu` |
 | Käufe, Preise | `kaufen admin` |
+| Möbelpakete, Prospekte, Texturen, Einrichten, Wohnwünsche | `moebel kaufen laden menue sprachen` |
 | Supermarkt, Waren, Regale | `markt laden kaufen brille welt aufgaben` |
 | Polizeistation | `polizei welt rollen aufgaben karte kostuem` |
 | Tierladen, Gehege | `tierladen tiere laden welt aufgaben karte` |
@@ -90,6 +91,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `tiere.js`, `tiere-fein.js`, `tiere-klein.js` | Tiere im gezeichneten Stil: Rumpf und Kopf aus fertigen Netzen (PC fein, Handy und Quest klein). Formen in `werkzeug/tiere/` (`arten.js`, Größen in `groesse.json`), danach `node werkzeug/tiere/backen.mjs [Art]`. Die gebackenen Dateien nie lesen oder von Hand ändern |
 | `markt.js` | Supermarkt: Waren mit Packungen (`PACK`), Regale, Kisten, Kühlwand, Kasse, Schilder, Räume (`RAUM`) |
 | `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
+| `moebel.js`, `symbol/paket-….jpg` | Möbelpakete Boho, Neon, Landhaus, Samt und Gold (`bo_ ne_ la_ ro_`): je Paket Möbel für alle Zimmer, `PAKET` mit Plätzen, Wand und Boden, dazu Prospektregal. `wie` am Möbel nennt das gewöhnliche Möbel, von dem es Verhalten, Ton und Wackeln erbt. Nach Änderungen Bilder neu: `ECHT=1 node werkzeug/paketbild.mjs` |
+| `textur.js` | Gemalte Texturen für Möbel (`TEXTUR`: Name, Teil, Währung, Preis, Kachelgröße). `beziehen()` in `index.html` löst Flächen und Holz nach der Farbe aus dem Netz, `s.mu` ist das Muster, `s.ho` das Holz oder eine Holzfarbe |
 | `polizei.js` | Polizeistation: Fahrzeuge, Möbel, Kleinteile (`KLEIN`), sechs Räume (`RAUM`). Gemalte Flächen über `mal` (jedes Bild nur einmal) |
 | `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
@@ -195,6 +198,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Nach einem Spiel landet man dort, wo man es gestartet hat (`spHer`)
 - Polizeistation (31.12. gewünscht, Vorbild Spielwelten wie Toca Boca, nichts nachgebaut): unten Wache, Empfang mit Treppe, Garage mit Hundestaffel, oben Zellen, Leitstelle, Spurenlabor. Voll eingerichtet, freundlich, nie bedrohlich. Türen (Tiefe 0,65 bis 1,75) und Treppenenden frei lassen, der Test `polizei` prüft alle Wege
 - Tierladen (29.12. gewünscht): sechs Abteilungen auf zwei Stockwerken, so voll wie der Supermarkt. Jede Tierart hat ein Gehege mit Preisschild und wird dort mit Sternen gekauft (`kaufen`), jedes Tier nur einmal. Das Tier im Gehege ist nur Bild, das gekaufte folgt gleich. Bei Rana gelandete Tiere holt man am selben Gehege zurück. Kratzbäume und Vogelkäfige stehen als Musterstücke da (`s.verkauf`), gekauft (`musterKaufen`) kommt ein eigenes Stück in den Rucksack. Der Vogel im Käfig ist kein Tier und kann nie heraus. Alle Packungen mit gleichem `futter` zählen als Vorrat, `alle` passt für jedes Tier. Rechts neben der Kasse frei lassen
+- Möbelpakete (31.12. gewählt, alle vier): zu kaufen nur im Kaufhaus, dort stehen sie als Prospekte im Regal, die man öffnet, durchblättert und dann kauft (`prospektSeiten`, `W.pakete`). Gekaufte Möbel gibt es unbegrenzt, in der Kiste unter „Themen“
+- Texturen (31.12.): jedes ausgewählte Möbel kann ein Muster und anderes Holz bekommen, gekauft im Shop oder direkt beim Färben, manche für Münzen, manche für Sterne (`W.tex`). Das Bild in der Auswahl zeigt immer genau dieses Möbel
+- Dekorieren (31.12.): „Haus“, „Motto“ richtet ein ganzes Zimmer mit einem Tipp ein (`einrichten`), alte Möbel kommen in den Rucksack, alles in einem Zug rückgängig. Paketstücke für Wand, Fenster und Decke hängen sich beim Loslassen selbst auf (`haengt`, `haengen`). Vorhangfarbe (`vh`) und Wanddeko (`ohne`) je Zimmer. Einrichtungswünsche der Freunde (`WOHN`, `W.wohn`) geben Sterne, je Zeitraum begrenzt
 - Restaurant (29.12. gewählt): gemütliche Pizzeria, Ziegel, Bogenfenster, offene Küche mit langer Theke, Decke 4,3 hoch. Strandcafé: Pflanzencafé mit Glasdach, Glaswand zum Meer, Treppe und Empore über der Theke. Beide sind je ein Saal ohne Zwischenwand (`saal()`, `imSaal()`), die Kamera zeigt ihn ganz. Höhe eines Hauses immer über `hausH(k)`, nie `(maxF+1)*FH`. Vor der Treppe und hinter der Theke Platz lassen (`gastro` prüft die Wege)
 - Brille, Drehen (31.12.): Der rechte Stick dreht den Spieler in jeder Ansicht, in Schritten oder fließend (`drehStick`, Admin: `drehGrad`, `drehFluss`)
 - Personen antworten in der Brille mit lesbarem Text, dazu Annehmen und Ablehnen als Symbol mit Wort (`blaseXR`). Alles andere bleibt ohne Text

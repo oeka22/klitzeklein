@@ -1524,6 +1524,121 @@ Im Kaufhaus dreht sich etwas Rundes ganz von allein|Something round in the depar
 • Ein Bitty sitzt am Fußballplatz im Gebüsch|• A Bitty is sitting in the bushes at the football pitch|• Bir Bitty futbol sahasında çalılıkta oturuyor|• Un Bitty está entre los arbustos del campo de fútbol|• بيتي يجلس بين الشجيرات عند ملعب كرة القدم
 • Ein Bitty versteckt sich an der Strandpraxis vor der Spritze|• A Bitty is hiding from the injection at the beach clinic|• Bir Bitty sahil kliniğinde iğneden saklanıyor|• Un Bitty se esconde de la inyección en la clínica de la playa|• بيتي يختبئ من الإبرة عند عيادة الشاطئ
 Die Stadt ist kleiner geworden. Deine Möbel sind im Rucksack, dein Geld hast du zurück.|The town has become smaller. Your furniture is in your backpack and your money is back.|Kasaba küçüldü. Mobilyaların sırt çantanda, paran da geri verildi.|La ciudad es más pequeña. Tus muebles están en la mochila y has recuperado tu dinero.|أصبحت المدينة أصغر. أثاثك في حقيبة الظهر، وقد استعدت نقودك.
+Boho|Boho|Bohem|Boho|بوهو
+Neon|Neon|Neon|Neón|نيون
+Landhaus|Country House|Kır Evi|Casa de campo|بيت ريفي
+Samt und Gold|Velvet and Gold|Kadife ve Altın|Terciopelo y oro|مخمل وذهب
+Rattan, Webstoffe und viele Pflanzen|Rattan, woven fabrics and lots of plants|Rattan, dokuma kumaşlar ve bol bitki|Ratán, tejidos y muchas plantas|خيزران وأقمشة منسوجة ونباتات كثيرة
+Rattan, Webstoffe und viele Pflanzen.|Rattan, woven fabrics and lots of plants.|Rattan, dokuma kumaşlar ve bol bitki.|Ratán, tejidos y muchas plantas.|خيزران وأقمشة منسوجة ونباتات كثيرة.
+Dunkle Möbel mit bunten Lichtern, Gaming-Ecke und Spielautomat|Dark furniture with colourful lights, a gaming corner and an arcade machine|Renkli ışıklı koyu mobilyalar, oyun köşesi ve oyun makinesi|Muebles oscuros con luces de colores, rincón gamer y máquina recreativa|أثاث داكن بأضواء ملونة وركن ألعاب وآلة أركيد
+Helles Holz, Rosenstoff, Standuhr und Teetisch|Light wood, rose fabric, a grandfather clock and a tea table|Açık renk ahşap, güllü kumaş, ayaklı saat ve çay masası|Madera clara, tela de rosas, reloj de pie y mesa de té|خشب فاتح وقماش بالورود وساعة كبيرة وطاولة شاي
+Samt, Marmor und Gold wie in einem Palast|Velvet, marble and gold like in a palace|Saraydaki gibi kadife, mermer ve altın|Terciopelo, mármol y oro como en un palacio|مخمل ورخام وذهب كما في القصر
+Möbelpakete|Furniture sets|Mobilya setleri|Sets de muebles|أطقم الأثاث
+Prospektregal|Brochure stand|Broşür standı|Expositor de folletos|حامل الكتيبات
+Prospekt|Brochure|Broşür|Folleto|كتيّب
+Jedes Paket hat Möbel für alle Zimmer. Gekaufte Möbel darfst du so oft aufstellen, wie du willst.|Each set has furniture for every room. You can place bought furniture as often as you like.|Her sette tüm odalar için mobilya var. Aldığın mobilyaları istediğin kadar koyabilirsin.|Cada set tiene muebles para todas las habitaciones. Puedes colocar los muebles comprados tantas veces como quieras.|في كل طقم أثاث لكل الغرف. يمكنك وضع الأثاث الذي اشتريته كما تشاء.
+Weiterblättern|Next page|Sayfayı çevir|Pasar página|الصفحة التالية
+Zimmer einrichten|Furnish a room|Oda döşe|Amueblar habitación|تأثيث غرفة
+Andere Prospekte|Other brochures|Diğer broşürler|Otros folletos|كتيبات أخرى
+Prospekt ansehen|View brochure|Broşüre bak|Ver folleto|عرض الكتيّب
+Prospekte ansehen|View brochures|Broşürlere bak|Ver folletos|عرض الكتيبات
+{} verschiedene Möbel|{} different pieces|{} farklı mobilya|{} muebles diferentes|{} قطعة أثاث مختلفة
+Möbelpaket „{}“ kaufen?|Buy the “{}” furniture set?|“{}” mobilya seti alınsın mı?|¿Comprar el set de muebles «{}»?|هل تشتري طقم الأثاث «{}»؟
+Textur „{}“ kaufen?|Buy the “{}” texture?|“{}” dokusu alınsın mı?|¿Comprar la textura «{}»?|هل تشتري النقش «{}»؟
+Die Textur gehört jetzt dir!|The texture is now yours!|Doku artık senin!|¡La textura ya es tuya!|النقش أصبح لك!
+Zum Kaufhaus|To the department store|Mağazaya git|A los grandes almacenes|إلى المتجر الكبير
+Motto|Theme|Tema|Tema|الطابع
+Mit einem Möbelpaket richtest du ein ganzes Zimmer mit einem Tipp ein. Die Prospekte liegen im Kaufhaus.|With a furniture set you can furnish a whole room with one tap. The brochures are in the department store.|Bir mobilya setiyle bütün odayı tek dokunuşla döşersin. Broşürler mağazada.|Con un set de muebles amueblas una habitación entera con un toque. Los folletos están en los grandes almacenes.|بطقم أثاث واحد تؤثث غرفة كاملة بلمسة. الكتيبات في المتجر الكبير.
+Dieses Zimmer einrichten als|Furnish this room as|Bu odayı şöyle döşe|Amueblar esta habitación como|تأثيث هذه الغرفة كـ
+Tippe zuerst ein Zimmer an|Tap a room first|Önce bir odaya dokun|Primero toca una habitación|المس غرفة أولاً
+Fertig eingerichtet! Deine alten Möbel sind im Rucksack.|All furnished! Your old furniture is in your backpack.|Oda hazır! Eski mobilyaların sırt çantanda.|¡Listo! Tus muebles antiguos están en la mochila.|تم التأثيث! أثاثك القديم في حقيبتك.
+Einrichtungswünsche|Decorating wishes|Dekorasyon istekleri|Deseos de decoración|أمنيات التأثيث
+So schön hast du es eingerichtet! Danke!|You decorated it so beautifully! Thank you!|Ne güzel döşemişsin! Teşekkürler!|¡Qué bonito lo has decorado! ¡Gracias!|ما أجمل ما أثثته! شكراً!
+Drei Pflanzen in einem Zimmer|Three plants in one room|Bir odada üç bitki|Tres plantas en una habitación|ثلاث نباتات في غرفة واحدة
+Drei Lampen in einem Zimmer|Three lamps in one room|Bir odada üç lamba|Tres lámparas en una habitación|ثلاثة مصابيح في غرفة واحدة
+Drei Möbel mit Muster in einem Zimmer|Three patterned pieces in one room|Bir odada üç desenli mobilya|Tres muebles con estampado en una habitación|ثلاث قطع منقوشة في غرفة واحدة
+Drei Möbel mit neuem Holz in einem Zimmer|Three pieces with new wood in one room|Bir odada yeni ahşaplı üç mobilya|Tres muebles con madera nueva en una habitación|ثلاث قطع بخشب جديد في غرفة واحدة
+Drei blaue Möbel in einem Zimmer|Three blue pieces in one room|Bir odada üç mavi mobilya|Tres muebles azules en una habitación|ثلاث قطع زرقاء في غرفة واحدة
+Drei rote Möbel in einem Zimmer|Three red pieces in one room|Bir odada üç kırmızı mobilya|Tres muebles rojos en una habitación|ثلاث قطع حمراء في غرفة واحدة
+Drei grüne Möbel in einem Zimmer|Three green pieces in one room|Bir odada üç yeşil mobilya|Tres muebles verdes en una habitación|ثلاث قطع خضراء في غرفة واحدة
+Fünf Sitzmöbel in einem Zimmer|Five seats in one room|Bir odada beş oturma mobilyası|Cinco asientos en una habitación|خمسة مقاعد في غرفة واحدة
+Sechs Möbel aus dem Paket in einem Zimmer|Six pieces from the set in one room|Bir odada setten altı mobilya|Seis muebles del set en una habitación|ست قطع من الطقم في غرفة واحدة
+Texturen|Textures|Dokular|Texturas|النقوش
+Muster|Pattern|Desen|Estampado|النقش
+Holz|Wood|Ahşap|Madera|الخشب
+Muster für: {}|Pattern for: {}|Desen: {}|Estampado para: {}|نقش لـ: {}
+Holz für: {}|Wood for: {}|Ahşap: {}|Madera para: {}|خشب لـ: {}
+Holz anmalen|Paint the wood|Ahşabı boya|Pintar la madera|طلاء الخشب
+Neue Texturen kaufen|Buy new textures|Yeni doku al|Comprar texturas nuevas|شراء نقوش جديدة
+Muster für Stoff und Flächen|Patterns for fabric and surfaces|Kumaş ve yüzey desenleri|Estampados para telas y superficies|نقوش للأقمشة والأسطح
+Holz, Metall und Stein|Wood, metal and stone|Ahşap, metal ve taş|Madera, metal y piedra|خشب ومعدن وحجر
+Gehört dir. Tipp zu Hause ein Möbel an und wähl „Färben“.|It’s yours. Tap a piece of furniture at home and choose “Paint”.|Senin. Evde bir mobilyaya dokun ve “Boya”yı seç.|Es tuya. Toca un mueble en casa y elige «Pintar».|هذا لك. المس قطعة أثاث في البيت واختر «تلوين».
+Gekaufte Texturen passen auf jedes Möbel, so oft du willst: Möbel antippen, dann „Färben“.|Bought textures fit every piece of furniture, as often as you like: tap the furniture, then “Paint”.|Aldığın dokular her mobilyaya uyar, istediğin kadar: Mobilyaya dokun, sonra “Boya”.|Las texturas compradas valen para cualquier mueble, tantas veces como quieras: toca el mueble y luego «Pintar».|النقوش التي اشتريتها تناسب كل قطعة أثاث كما تشاء: المس الأثاث ثم «تلوين».
+Ganze Möbelpakete stehen als Prospekt im Kaufhaus.|Complete furniture sets are shown as brochures in the department store.|Mobilya setlerinin broşürleri mağazada.|Los sets de muebles están como folletos en los grandes almacenes.|أطقم الأثاث الكاملة معروضة ككتيبات في المتجر الكبير.
+Vorhänge|Curtains|Perdeler|Cortinas|الستائر
+Wanddeko|Wall decor|Duvar süsü|Decoración de pared|زينة الجدار
+Tupfen|Dots|Puantiyeli|Lunares|نقاط
+Zickzack|Zigzag|Zikzak|Zigzag|متعرج
+Blüten|Blossoms|Çiçekler|Flores|أزهار
+Strick|Knitted|Örgü|Punto|تريكو
+Jeans|Denim|Kot|Vaquero|جينز
+Samt|Velvet|Kadife|Terciopelo|مخمل
+Leopard|Leopard|Leopar|Leopardo|فهد
+Zebra|Zebra|Zebra|Cebra|حمار وحشي
+Marmor|Marble|Mermer|Mármol|رخام
+Terrazzo|Terrazzo|Terrazzo|Terrazo|تيرازو
+Sternenhimmel|Starry sky|Yıldızlı gece|Cielo estrellado|سماء النجوم
+Goldmuster|Gold pattern|Altın desen|Motivo dorado|نقش ذهبي
+Helle Eiche|Light oak|Açık meşe|Roble claro|بلوط فاتح
+Nussbaum|Walnut|Ceviz|Nogal|جوز
+Ebenholz|Ebony|Abanoz|Ébano|أبنوس
+Kirschholz|Cherry wood|Kiraz ağacı|Cerezo|خشب الكرز
+Weißes Holz|White wood|Beyaz ahşap|Madera blanca|خشب أبيض
+Bambus|Bamboo|Bambu|Bambú|بامبو
+Fischgrät|Herringbone|Balıksırtı|Espiga|متعرج خشبي
+Weißer Marmor|White marble|Beyaz mermer|Mármol blanco|رخام أبيض
+Kupfer|Copper|Bakır|Cobre|نحاس
+Gold|Gold|Altın|Oro|ذهب
+Rattansofa|Rattan sofa|Rattan kanepe|Sofá de ratán|أريكة خيزران
+Rattantisch|Rattan table|Rattan sehpa|Mesa de ratán|طاولة خيزران
+Hängesessel|Hanging chair|Salıncak koltuk|Sillón colgante|كرسي معلّق
+Leiterregal|Ladder shelf|Merdiven raf|Estantería escalera|رف سلّم
+Makramee|Macramé|Makrome|Macramé|مكرمية
+Webteppich|Woven rug|Dokuma halı|Alfombra tejida|سجادة منسوجة
+Korblampe|Basket lamp|Hasır lamba|Lámpara de cesta|مصباح سلة
+Große Palme im Korb|Big palm in a basket|Sepette büyük palmiye|Palmera grande en cesta|نخلة كبيرة في سلة
+Gaming-Tisch|Gaming desk|Oyuncu masası|Mesa gamer|مكتب ألعاب
+Gaming-Stuhl|Gaming chair|Oyuncu koltuğu|Silla gamer|كرسي ألعاب
+Lounge-Sofa|Lounge sofa|Lounge kanepe|Sofá lounge|أريكة استرخاء
+Leuchtwaben|Glowing hexagons|Işıklı petekler|Hexágonos luminosos|سداسيات مضيئة
+Neonschild Blitz|Neon lightning sign|Şimşek neon tabela|Letrero de neón rayo|لوحة نيون برق
+Würfelregal mit Licht|Lit cube shelf|Işıklı küp raf|Estantería de cubos con luz|رف مكعبات مضيء
+Neonteppich|Neon rug|Neon halı|Alfombra de neón|سجادة نيون
+Landhaussofa|Country sofa|Kır evi kanepesi|Sofá campestre|أريكة ريفية
+Geschirrvitrine|China cabinet|Porselen vitrini|Vitrina de vajilla|خزانة أوانٍ
+Standuhr|Grandfather clock|Ayaklı saat|Reloj de pie|ساعة كبيرة
+Teetisch mit Spitzendecke|Tea table with lace cloth|Dantel örtülü çay masası|Mesa de té con mantel de encaje|طاولة شاي بمفرش دانتيل
+Stofflampe|Fabric lamp|Kumaş lamba|Lámpara de tela|مصباح قماشي
+Rosenteppich|Rose rug|Güllü halı|Alfombra de rosas|سجادة ورود
+Bilderwand|Picture wall|Resim duvarı|Pared de cuadros|جدار صور
+Samtsofa|Velvet sofa|Kadife kanepe|Sofá de terciopelo|أريكة مخملية
+Marmortisch|Marble table|Mermer masa|Mesa de mármol|طاولة رخام
+Kronleuchter|Chandelier|Avize|Araña de luces|ثريا
+Goldspiegel|Gold mirror|Altın ayna|Espejo dorado|مرآة ذهبية
+Kommode mit Goldgriffen|Dresser with gold handles|Altın kulplu şifonyer|Cómoda con tiradores dorados|خزانة بمقابض ذهبية
+Palastteppich|Palace rug|Saray halısı|Alfombra de palacio|سجادة القصر
+Waschtisch|Washstand|Lavabo dolabı|Mueble de lavabo|حوض مع خزانة
+Schreibtisch|Desk|Çalışma masası|Escritorio|مكتب
+Vorhang|Curtain|Perde|Cortina|ستارة
+Kuschelzelt|Cosy tent|Minik çadır|Tienda acogedora|خيمة مريحة
+Spielautomat|Arcade machine|Oyun makinesi|Máquina recreativa|آلة أركيد
+Puppenhaus-Regal|Dollhouse shelf|Bebek evi rafı|Estantería casa de muñecas|رف بيت الدمى
+Schminktisch|Vanity table|Makyaj masası|Tocador|طاولة زينة
+Samthocker|Velvet stool|Kadife tabure|Taburete de terciopelo|كرسي مخملي صغير
+Sitzkissen|Floor cushion|Yer minderi|Puf|وسادة جلوس
+Dunkle Möbel mit bunten Lichtern, Gaming-Ecke und Spielautomat.|Dark furniture with colourful lights, a gaming corner and an arcade machine.|Renkli ışıklı koyu mobilyalar, oyun köşesi ve oyun makinesi.|Muebles oscuros con luces de colores, rincón gamer y máquina recreativa.|أثاث داكن بأضواء ملونة وركن ألعاب وآلة أركيد.
+Helles Holz, Rosenstoff, Standuhr und Teetisch.|Light wood, rose fabric, a grandfather clock and a tea table.|Açık renk ahşap, güllü kumaş, ayaklı saat ve çay masası.|Madera clara, tela de rosas, reloj de pie y mesa de té.|خشب فاتح وقماش بالورود وساعة كبيرة وطاولة شاي.
+Samt, Marmor und Gold wie in einem Palast.|Velvet, marble and gold like in a palace.|Saraydaki gibi kadife, mermer ve altın.|Terciopelo, mármol y oro como en un palacio.|مخمل ورخام وذهب كما في القصر.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

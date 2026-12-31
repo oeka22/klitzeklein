@@ -50,7 +50,9 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Große Räume:** Das Restaurant ist eine Pizzeria mit hoher Balkendecke, Bogenfenstern und offener Küche. Das Strandcafé hat ein Glasdach, eine Glaswand zum Meer und eine Treppe zur Empore. Beide sind ein einziger Saal ohne Zwischenwand
 - **Sonnenbucht am Meer:** im selben Stil mit Balkonhäusern, Hotel auf dem Hügel und Palmen. Strand mit fünf Buchten (Wellen, Sport mit Volleyballnetz und Rettungsturm, Sandstrand, Palmen, Felsen mit Tretbooten), Strandclub mit Strandbar und Tanzfläche, Café, Kletterpark mit Kletterwand, Hängebrücke und Seilrutsche, Hafen mit Leuchtturm. Im Café und im Strandclub kann man kellnern
 - **Themenmöbel:** in der Kiste fünf Welten mit je sieben Möbeln für 8 Sterne: Regenbogen, Schloss, Weltraum, Dschungel, Süßigkeiten
-- **Färben:** eigene Möbel und Sachen antippen, dann „Färben“
+- **Möbelpakete:** Boho, Neon, Landhaus, Samt und Gold, je mit Möbeln für alle Zimmer. Im Kaufhaus stehen sie als Prospekte im Regal: öffnen, blättern, kaufen. Unter „Haus“, „Motto“ richtet ein Tipp ein ganzes Zimmer ein
+- **Einrichtungswünsche:** Freunde wünschen sich etwas für dein Zuhause, erfüllt gibt es Sterne
+- **Färben:** eigene Möbel und Sachen antippen, dann „Färben“. Dort gibt es auch Muster für Stoff und Flächen und anderes Holz, gekauft mit Münzen oder Sternen
 - **Outfits, Gefühle, Alter:** Oberteil, Hose, Schuhe und Schmuck mischen und als Outfit merken, acht Gefühle, fünf Altersstufen vom Baby bis zu den Großeltern
 - **Fahrstuhl:** Schacht oder gelbes Schild antippen und das Stockwerk wählen. Kaufhaus, Strandpraxis und Hotel haben ihn schon
 - **Malen:** unter „Haus“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen

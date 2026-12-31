@@ -25,7 +25,7 @@ z=await E(()=>{KK.kaufen('drache');KK.goPlace('sport');KK.rufen('drache');run(3)
 await W(30);
 // Malen statt Bauen: keine neuen Zimmer, kein Abreißen, dafür Farbe
 z=await E(()=>{KK.goPlace('home');KK.openSheet('bauen');return KK.raeume('home').length});await W(60);
-pruefe('Haus: Ausbau, Farbe, Tapete, Boden',z===9&&await E(()=>{const t=document.querySelector('#sheet').textContent;return/Neues Stockwerk/.test(t)&&/Fahrstuhl einbauen/.test(t)&&document.querySelectorAll('#sheet .reiter button').length===4&&KK.bauen===undefined&&document.querySelector('#tabs').textContent.includes('Haus')}));await E(()=>KK.bTab('wand'));await W(40);
+pruefe('Haus: Ausbau, Farbe, Tapete, Boden',z===9&&await E(()=>{const t=document.querySelector('#sheet').textContent;return/Neues Stockwerk/.test(t)&&/Fahrstuhl einbauen/.test(t)&&document.querySelectorAll('#sheet .reiter button').length===5&&KK.bauen===undefined&&document.querySelector('#tabs').textContent.includes('Haus')}));await E(()=>KK.bTab('wand'));await W(40);
 await p.click('#sheet button[aria-label="Farbe Wand 6"]');await W(40);pruefe('Tippen streicht das Zimmer',await E(()=>{const r=KK.W.rooms[KK.roomsOf('home')[1][0]];KK.malen(r);return KK.W.rooms[r.id].w===5}));
 pruefe('Draußen gibt es kein Malen',await E(async()=>{KK.goPlace('sport');await new Promise(r=>setTimeout(r,60));const a=!document.querySelector('#tabs').textContent.includes('Haus')&&document.querySelector('#sheet').hidden;KK.goPlace('home');return a}));
 await p.screenshot({path:'w1.png'});
