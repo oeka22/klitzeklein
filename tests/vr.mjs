@@ -31,12 +31,14 @@ T('nah gegriffen',await E(()=>[...KK.held.keys()].map(i=>KK.W.items[i].type)));
 await E(()=>put(KK.mouth(F('figur'))));await W(900);await trig(0);await W(900);
 T('gefuettert',await E(()=>Object.values(KK.W.items).filter(i=>i.type==='apfel'&&i.place==='home').length));
 // Strahl: erst ins Zimmer zoomen, dann den Kuehlschrank kurz antippen
+/* der Kühlschrank steht links, dort liegen sonst die festen Knöpfe davor */await E(()=>KK.C2.knopfW=-24);
 for(let i=0;i<2;i++){
 await E(()=>{dev.controllers.right.position.set(-.1,1.02,.2);aimAt(KK.wp(KK.V[F('kuehlschrank').id]).add(new V3(0,1.6,.4)))});await W(900);
 /* Loslassen, sobald der Druck angekommen ist, sonst wird auf langsamen Rechnern ein Festhalten daraus */await E(()=>new Promise(r=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),d=h.down;h.down=function(){d.call(h);h.down=d;dev.controllers.right.updateButtonValue('trigger',0);r()};dev.controllers.right.updateButtonValue('trigger',1)}));await W(1200);
 if(i&&!await E(()=>F('kuehlschrank').s.on))console.log(JSON.stringify(await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');const t=h.target();return[!!h.onPanel(),t?.it?.type,t?.near,t?.p,h.tip().toArray(),KK.W.items[Object.keys(KK.W.items)[0]]&&document.querySelector('#sel b')?.textContent]})));
 if(!i){await W(600);await p.waitForFunction(()=>!KK.vrZ,null,{timeout:20000});await W(300);const z=await E(()=>[KK.focusRaum?.(),F('kuehlschrank').s.on,KK.vr().s]);pruefe('Antippen zoomt zuerst ins Zimmer',!z[1]&&z[2]<5,z)}else T('Kuehlschrank per Strahl',await E(()=>F('kuehlschrank').s.on));
 }
+await E(()=>KK.C2.knopfW=24);
 // Tafel: als eigene Figur hinein
 await E(()=>KK.leiste.children[2].userData.f());await W(700);
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);

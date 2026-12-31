@@ -57,7 +57,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz
 - **Post:** jeden Tag ein Brief mit Geschenk und Briefmarke, verpasste Tage kosten nichts
 - **Kleine Spiele:** Elfmeterschießen am Fußballtor, Angeln am Teich, Kuscheln und Tricks mit den Tieren
-- **Bewegen und Greifen in der Brille:** Zeigefinger-Knopf halten und sich vorwärts ziehen, mit Schwung gleitet man weiter. Auf einem Ding greift derselbe Knopf. Kleines bleibt in der Hand, bis man Y oder B drückt (ablegen) oder X oder A (in den Rucksack), mit Schwung wirft man, und man kann Dinge von Hand zu Hand geben. Unten im Blickfeld sind immer Zurück, Brille an oder aus und Menü. Türen und Schubladen anfassen und ziehen
+- **Bewegen und Greifen in der Brille:** Zeigefinger-Knopf halten und sich vorwärts ziehen, mit Schwung gleitet man weiter. Auf einem Ding greift derselbe Knopf. Kleines bleibt in der Hand, bis man Y oder B drückt (ablegen) oder X oder A (in den Rucksack), mit Schwung wirft man, und man kann Dinge von Hand zu Hand geben. Links im Blickfeld sind immer Zurück, Brille an oder aus und Menü, nur in Spielen nicht. Türen und Schubladen anfassen und ziehen
 - **Tragen, schieben, ziehen:** in jeder Hand ein Ding. Einkaufswagen und Rollstuhl antippen und „Schieben“ wählen, Schlitten „Am Band ziehen“. In der Brille mit dem Zeigefinger-Knopf greifen, loslassen mit Y oder B
 - **Menüs:** liegen rechts neben dem Bild, das Zimmer bleibt sichtbar
 - **Menü unten:** ist eingeklappt, der runde Knopf in der Ecke öffnet es. Es klappt von selbst wieder zu (Dauer und Abschalten im Admin-Menü)
