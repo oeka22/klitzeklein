@@ -1020,7 +1020,7 @@ Klein|Small|Küçük|Pequeño|صغير
 Mittel|Medium|Orta|Mediano|متوسط
 Groß|Large|Büyük|Grande|كبير
 Neues Blatt|New sheet|Yeni sayfa|Hoja nueva|ورقة جديدة
-Laufen: Greif nach vorn, halte den Zeigefinger-Knopf und zieh dich heran. Dinge nimmst du genauso: Knopf drücken zum Nehmen, Y oder B zum Ablegen, mit Schwung zum Werfen. Auch Armschwung und linker Stick gehen.|Walking: Reach forward, hold the trigger and pull yourself along. Pick things up the same way: press to take, Y or B to put down, swing to throw. Swinging your arms and the left stick work too.|Yürümek: Öne uzan, işaret parmağı düğmesini basılı tut ve kendini çek. Eşyaları da böyle alırsın: almak için bas, bırakmak için Y ya da B, atmak için salla. Kol sallamak ve sol çubuk da olur.|Caminar: estira la mano, mantén el gatillo y tira de ti hacia delante. Las cosas se cogen igual: pulsa para coger, Y o B para dejar, con impulso para lanzar. También sirven balancear los brazos y el stick izquierdo.|المشي: مُدّ يدك إلى الأمام، واضغط زر السبابة واسحب نفسك. تأخذ الأشياء بالطريقة نفسها: اضغط لتأخذ، Y أو B لتضع، ولوّح لترمي. يمكنك أيضًا تحريك ذراعيك أو استخدام العصا اليسرى.
+Laufen: Greif nach vorn, halte den Zeigefinger-Knopf und zieh dich heran. Dinge nimmst du genauso: Knopf drücken zum Nehmen, Y oder B zum Ablegen, X oder A zum Einstecken, mit Schwung zum Werfen. Auch Armschwung und linker Stick gehen.|Walking: Reach forward, hold the trigger and pull yourself along. Pick things up the same way: press to take, Y or B to put down, X or A to put it in your backpack, swing to throw. Swinging your arms and the left stick work too.|Yürümek: Öne uzan, işaret parmağı düğmesini basılı tut ve kendini çek. Eşyaları da böyle alırsın: almak için bas, bırakmak için Y ya da B, çantaya koymak için X ya da A, atmak için salla. Kol sallamak ve sol çubuk da olur.|Caminar: estira la mano, mantén el gatillo y tira de ti hacia delante. Las cosas se cogen igual: pulsa para coger, Y o B para dejar, X o A para guardar en la mochila, con impulso para lanzar. También sirven balancear los brazos y el stick izquierdo.|المشي: مُدّ يدك إلى الأمام، واضغط زر السبابة واسحب نفسك. تأخذ الأشياء بالطريقة نفسها: اضغط لتأخذ، Y أو B لتضع، X أو A لتضعه في الحقيبة، ولوّح لترمي. يمكنك أيضًا تحريك ذراعيك أو استخدام العصا اليسرى.
 Merk dir die Reihenfolge!|Remember the order!|Sırayı aklında tut!|¡Recuerda el orden!|تذكّر الترتيب!
 Was kommt zuerst?|What comes first?|Önce ne gelir?|¿Qué va primero?|ما الذي يأتي أولًا؟
 Skihütte, Rodelbahn, Eisbahn und Bobbahn|Ski lodge, sled run, ice rink and bobsleigh|Kayak evi, kızak pisti, buz pateni ve bob pisti|Refugio, pista de trineos, de hielo y de bobsleigh|كوخ التزلج ومنحدر المزلجات وحلبة الجليد ومسار البوب
@@ -1439,6 +1439,9 @@ Ansicht|View|Görünüm|Vista|العرض
 Dein Zuhause|Your home|Evin|Tu casa|بيتك
 Läden und Essen|Shops and food|Dükkânlar ve yemek|Tiendas y comida|المتاجر والطعام
 In der Stadt|In town|Şehirde|En la ciudad|في المدينة
+Das musst du zuerst an der Kasse bezahlen.|You have to pay for that at the checkout first.|Önce kasada ödemelisin.|Primero tienes que pagarlo en la caja.|عليك أن تدفع ثمنه عند الصندوق أولًا.
+Das passt nicht in den Rucksack.|That doesn't fit in the backpack.|Bu çantaya sığmaz.|Eso no cabe en la mochila.|هذا لا يتسع في الحقيبة.
+ist jetzt im Rucksack.|is now in the backpack.|artık çantada.|está ahora en la mochila.|أصبح الآن في الحقيبة.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

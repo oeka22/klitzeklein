@@ -78,14 +78,14 @@ export const TON={
   trampolin:()=>{const b=leer(1.5);[0,.42,.84].forEach((t,i)=>{gleit(b,t,.36,k=>95+80*Math.sin(Math.PI*k),k=>Math.min(1,k*14)*(1-k)**1.3,.6-i*.1,.3);rausch(b,t,.09,.4,380)});return b},
   kuckuck:()=>{const b=leer(1.75);for(const t of[0,.85])for(const[q,f]of[[0,587],[.3,466]]){gleit(b,t+q,.26,k=>f*(1-.02*k),k=>Math.min(1,k*9)*(1-k)**.7,.24,.08);rausch(b,t+q,.22,.05,1200,400,.03,bogen)}return b},
   pinata:()=>{const b=leer(.8),zu=Z(91);rausch(koerper(b,0,150,[1,1.7],[1,.4],[.06,.03],.6),0,.12,.6,900);for(let i=0;i<14;i++)koerper(b,.1+i*.04+Math.abs(zu())*.02,330+Math.abs(zu())*260,[1,2.1],[1,.3],[.012,.006],.18);return b},
-  zwerg:()=>{const b=leer(.7);[[0,[180,230]],[.2,[240,200]],[.42,[220,160]]].forEach(([t,f],i)=>stimme(b,t,.16,{f,F:[[620,560],[1300,1500]],hauch:.08,v:.5-.06*i}));return b},
+  zwerg:()=>{const b=leer(.5);hz(b,0,300,.4,.8);return koerper(b,.14,523,[1,2.4],[1,.2],[.1,.04],.25)},
   rakete:()=>{const b=leer(1.4);rausch(b,0,1.35,.85,1300,60,.1,k=>Math.min(1,k*5)*(1-k)**.8);return gleit(b,.05,1.2,k=>80+k*k*260,k=>bogen(k)**1.2,.2,.4)},
   robo:()=>{const b=leer(.75);[[0,262],[.15,330],[.3,294],[.45,392]].forEach(([t,f])=>gleit(b,t,.11,()=>f,k=>Math.min(1,k*8)*Math.min(1,(1-k)*5),.22,.35));return b},
-  dino:()=>stimme(leer(.9),0,.85,{f:[78,112,96,62],F:[[380,560,420],[850,1100,900]],B:[120,200],rau:.22,hauch:.35,v:.6,e:k=>bogen(k**.7)}),
+  dino:()=>rausch(gleit(leer(.5),0,.4,k=>130-k*45,k=>Math.min(1,k*9)*(1-k)**1.4,.6,.2),0,.06,.3,500),
   glitzer:()=>{const b=leer(1.2);[587,740,880,740].forEach((f,i)=>koerper(b,i*.09,f,[1,2.01],[1,.08],[.22,.07],.15));return b},
   herzton:()=>{const b=leer(.6);koerper(b,0,392,[1,2.01],[1,.1],[.14,.05],.26);return koerper(b,.13,494,[1,2.01],[1,.1],[.18,.05],.24)},
   kuss:()=>{const b=leer(.25);rausch(b,0,.05,.3,1400,300,.02,.012);return gleit(b,.04,.1,k=>380+k*300,k=>bogen(k)*(1-k),.35)},
-  bitty:()=>{const b=leer(.75);[[0,[330,430]],[.18,[400,350]],[.36,[370,520]]].forEach(([t,f],i)=>stimme(b,t,.15,{f,F:[[560,760],[1250,1600]],B:[90,140],hauch:.06,vib:.02,vf:14,v:.42,saat:i+3}));return b},
+  bitty:()=>{const b=leer(.8);[[0,392],[.12,494],[.24,587]].forEach(([t,f],i)=>koerper(b,t,f,[1,2.01],[1,.08],[.13,.05],.24-i*.03));return b},
   /* ---- Musik zum Anfassen ---- */
   gitarre:()=>{const b=leer(1.9);[147,196,247,294,392].forEach((f,i)=>saite(b,i*.045,f,.42,1.7));return b},
   trommel:()=>{const b=leer(1);[[0,95],[.2,140],[.32,140],[.5,95]].forEach(([t,f],i)=>{gleit(b,t,.24,k=>f*(1+.7*Math.exp(-k*14)),k=>Math.min(1,k*40)*(1-k)**3,.85);rausch(b,t,.05,i%3?.4:.25,1500,150)});return b},
@@ -93,12 +93,11 @@ export const TON={
   /* Rieselregen: viele winzige weiche Tropfen auf Blättern, dazu nur ein Hauch von Rauschen. Läuft nahtlos im Kreis */
   regen:()=>{const d=7,b=leer(d),zu=Z(101),R=b.length;rausch(b,0,d,.045,1700,350,.1,()=>1,Z(103));for(let i=0;i<d*62;i++){const n0=Math.floor((zu()+1)/2*(R-1)),st=Math.abs(zu())**2.2,f=500+Math.abs(zu())*1100,v=.02+st*.1,l=Math.floor((.006+.012*Math.abs(zu()))*RATE*4);for(let j=0;j<l;j++){const t=j/RATE;b[(n0+j)%R]+=Math.sin(PI2*f*(1+t*9)*t)*huelle(t,.0015,.006+st*.008)*v}}const n=Math.floor(.25*RATE);for(let i=0;i<n;i++){const k=i/n;b[i]=b[i]*k+b[R-n+i]*(1-k)}return b.slice(0,R-n)}
 };
-/* Reden: weiches Gemurmel aus vier Silben, für jede Stimme etwas anders */
-const VOK=[[620,1150],[430,1700],[380,900],[540,1500],[340,1900]];
-for(const[n,f0]of[['kind',300],['frau',225],['mann',135]])for(let q=0;q<4;q++)TON[`reden_${n}${q}`]=()=>{const b=leer(.8),zu=Z(200+q*7+f0);let t=0;for(let i=0;i<4;i++){const a=VOK[(q+i*2)%5],c=VOK[(q*3+i+1)%5],d=.12+Math.abs(zu())*.05,f=f0*(1+zu()*.12);stimme(b,t,d,{f:[f,f*(1.06+zu()*.08),f*.95],F:[[a[0],c[0]],[a[1],c[1]],[2500,2600]],B:[80,120,200],A:[1,.4,.1],hauch:.05,v:.42,saat:i+q*5+2});t+=d+.02}return b};
+/* Reden: keine gerechneten Stimmen (31.12.: das Gemurmel klang beängstigend). Zwei warme, leise Holztöne, tiefer für Erwachsene */
+for(const[n,f]of[['kind',330],['frau',262],['mann',196]])TON[`reden_${n}`]=()=>{const b=leer(.5);hz(b,0,f,.3,.8);return hz(b,.13,f*1.125,.24,.9)};
 
 /* Fertigmachen: tiefe Töne bekommen Obertöne, damit man sie auch auf kleinen Handylautsprechern hört, danach sind alle ähnlich laut */
-const LEISE={tipp:.24,nehmen:.26,legen:.34,nein:.3,schwung:.3,tasche:.3,schalter:.34,papier:.3,pflanze:.3,glas:.3,metall:.34,glitzer:.24,leuchten:.24,tuerling:.24,herzton:.28,kuss:.26,hahn:.34,spuelung:.42,foen:.3,kuckuck:.3,quietsch:.2},TIEF='legen holzgross metallgross gummi essen karton stein tuer deckel boing trampolin dino trommel kuehlschrank schildkroete'.split(' ');
+const LEISE={tipp:.24,nehmen:.26,legen:.34,nein:.3,schwung:.3,tasche:.3,schalter:.34,papier:.3,pflanze:.3,glas:.3,metall:.34,glitzer:.24,leuchten:.24,tuerling:.24,herzton:.28,bitty:.26,reden_kind:.24,reden_frau:.24,reden_mann:.26,kuss:.26,hahn:.34,spuelung:.42,foen:.3,kuckuck:.3,quietsch:.2},TIEF='legen holzgross metallgross gummi essen karton stein tuer deckel boing trampolin dino trommel kuehlschrank schildkroete'.split(' ');
 export function mach(n){const b=TON[n]();if(n==='regen')return b;let m=0;for(const x of b)m=Math.max(m,Math.abs(x));if(TIEF.includes(n)&&m){let h=0;for(let i=0;i<b.length;i++){const x=b[i]/m,y=Math.tanh(x*2.4+x*x*.8);h+=(y-h)*.012;b[i]=y-h}m=0;for(const x of b)m=Math.max(m,Math.abs(x))}const N=Math.floor(.08*RATE);let e=0,g=0;for(let i=0;i<b.length;i++){e+=b[i]*b[i]-(i>=N?b[i-N]**2:0);g=Math.max(g,e)}const z=LEISE[n]??.5,k=Math.min(z/(m||1),z*.42/(Math.sqrt(g/N)||1)),l=b.length;for(let i=0;i<l;i++)b[i]*=k*Math.min(1,i/24)*Math.min(1,(l-i)/200);return b}
 
 /* Tierstimmen: Name -> Varianten, die sich abwechseln. quak heißt der Frosch */

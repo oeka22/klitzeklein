@@ -2,7 +2,7 @@
 import{TON,TIERE,gibt,mach,RATE,woraus,BENUTZT}from'../toene.js';
 const l=[],schlecht=[];
 function mess(b){let max=0,e=0;for(const x of b){max=Math.max(max,Math.abs(x));e+=x*x}const N=2048;let o=0,u=0,hoch=0;/* Schwerpunkt der Tonhöhe, nach Stärke gewichtet */for(let s=0;s+N<=b.length+N;s+=N){const r=[];for(let k=1;k<N/2;k+=6){let a=0,c=0;const w=2*Math.PI*k/N;for(let i=0;i<N;i+=1){const x=b[s+i]??0;if(!x)continue;const h=.5-.5*Math.cos(2*Math.PI*i/N);a+=x*h*Math.cos(w*i);c+=x*h*Math.sin(w*i)}const p=a*a+c*c,f=k*RATE/N;o+=p*f;u+=p;if(f>2500)hoch+=p}}let n0=0;while(n0<b.length&&Math.abs(b[n0])<max*.02)n0++;return{max:+max.toFixed(2),laut:+Math.sqrt(e/b.length).toFixed(3),mitte:Math.round(o/u),hoch:+(hoch/u).toFixed(3),d:+(b.length/RATE).toFixed(2),stoss:+(Math.abs(b[0])/max).toFixed(2)}}
-for(const n in TON){if(/reden_.*[123]$/.test(n))continue;const m=mess(mach(n));l.push([n,m]);if(!(m.max>.05&&m.max<=.98)||m.mitte>1500||m.hoch>.15||m.stoss>.2||!Number.isFinite(m.laut)||m.d>2.7&&n!=='regen')schlecht.push([n,m])}
+for(const n in TON){const m=mess(mach(n));l.push([n,m]);if(!(m.max>.05&&m.max<=.98)||m.mitte>1500||m.hoch>.15||m.stoss>.2||!Number.isFinite(m.laut)||m.d>2.7&&n!=='regen')schlecht.push([n,m])}
 if(process.argv.includes('--liste'))for(const[n,m]of l)console.log(n.padEnd(14),JSON.stringify(m));
 const f1=Object.values(BENUTZT).flat().filter(n=>!gibt(n)),r=l.find(e=>e[0]==='regen')[1];
 let ok=true;const p=(n,w,z)=>{if(!w)ok=false;console.log((w?'ok     ':'FEHLER ')+n+(w?'':' '+JSON.stringify(z)))};

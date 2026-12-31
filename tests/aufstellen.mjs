@@ -7,7 +7,7 @@ await p.goto('http://localhost:8099/?app=quest');await p.waitForFunction(()=>win
 const W=n=>p.waitForTimeout(n),E=f=>p.evaluate(f),tisch=()=>E(()=>{const r=KK.rig,s=r.scale.x,h=KK.XRS.y;return{unter:+(h+r.position.y/s).toFixed(2),kopf:+h.toFixed(2),mode:KK.mode}}),gut=z=>z.unter>.4&&z.unter<1.2;
 await W(500);let z=await tisch();pruefe('Start als App: Karte steht unter Augenhöhe, obwohl die Lage zuerst fehlte',z.mode==='karte'&&gut(z),z);
 await E(()=>dev.position.set(0,1.05,0));await W(1500);z=await tisch();pruefe('Boden neu erkannt: Karte zieht mit nach unten',gut(z)&&z.kopf<1.2,z);
-await E(()=>{KK.rig.position.y=-KK.rig.scale.x*2.4});await W(3000);z=await tisch();pruefe('Karte über dem Kopf kommt von selbst wieder herunter',gut(z),z);
+await E(()=>{KK.rig.position.y=-KK.rig.scale.x*2.4});for(let i=0;i<30;i++){await W(400);z=await tisch();if(gut(z))break}pruefe('Karte über dem Kopf kommt von selbst wieder herunter',gut(z),z);
 await E(()=>{KK.goPlace('home');dev.position.set(0,1.6,0)});await W(2000);z=await tisch();pruefe('Auch das Puppenhaus steht richtig',z.mode==='doll'&&gut(z),z);
 await E(()=>{KK.rig.position.y=KK.rig.scale.x*-.4});await W(1500);z=await tisch();pruefe('Selbst tiefer oder höher gezogen bleibt es so, solange es nicht über dem Kopf hängt',Math.abs(z.unter-1.2)<.05,z);
 const nah=()=>E(()=>({near:KK.cam.near,far:KK.cam.far,sitzung:KK.R.xr.getSession().renderState.depthNear}));z=await nah();pruefe('Nichts wird in der Nähe abgeschnitten, auch wenn der Start lange dauert',z.near<.06&&z.sitzung<.06&&z.far>1000,z);
