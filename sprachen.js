@@ -721,8 +721,6 @@ Salbe|Cream|Merhem|Pomada|مرهم
 Buh!|Boo!|Böö!|¡Bu!|بوو!
 Tee|Tea|Çay|Té|شاي
 Huch!|Oops!|Hoppala!|¡Uy!|أوه!
-Lieber nicht!|Better not!|Yok, olmaz!|¡Mejor no!|الأفضل لا!
-Hihi, nein!|Hee hee, no!|Hi hi, hayır!|¡Ji ji, no!|هيهي، لا!
 Perfekt!|Perfect!|Mükemmel!|¡Perfecto!|رائع!
 Super Aushilfe!|Super helper!|Süper yardımcı!|¡Superayudante!|مساعد رائع!
 Danke für die Hilfe!|Thanks for helping!|Yardımın için teşekkürler!|¡Gracias por ayudar!|شكرًا على المساعدة!
@@ -1442,6 +1440,11 @@ In der Stadt|In town|Şehirde|En la ciudad|في المدينة
 Das musst du zuerst an der Kasse bezahlen.|You have to pay for that at the checkout first.|Önce kasada ödemelisin.|Primero tienes que pagarlo en la caja.|عليك أن تدفع ثمنه عند الصندوق أولًا.
 Das passt nicht in den Rucksack.|That doesn't fit in the backpack.|Bu çantaya sığmaz.|Eso no cabe en la mochila.|هذا لا يتسع في الحقيبة.
 ist jetzt im Rucksack.|is now in the backpack.|artık çantada.|está ahora en la mochila.|أصبح الآن في الحقيبة.
+Fast!|Almost!|Az kaldı!|¡Casi!|تقريبًا!
+Versuch es noch mal!|Try again!|Tekrar dene!|¡Inténtalo otra vez!|حاول مرة أخرى!
+Merk dir, was hilft!|Remember what helps!|Neyin iyi geldiğini aklında tut!|¡Recuerda qué ayuda!|تذكّر ما الذي يساعد!
+Fast! Schau noch mal.|Almost! Take another look.|Az kaldı! Bir daha bak.|¡Casi! Mira otra vez.|تقريبًا! انظر مرة أخرى.
+Was hilft?|What helps?|Ne iyi gelir?|¿Qué ayuda?|ما الذي يساعد؟
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

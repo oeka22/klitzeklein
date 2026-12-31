@@ -48,6 +48,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Aufstellen der Welt in der Brille, Konfetti, Schnee | `aufstellen storestart vr` |
 | Ansicht, Knopfleiste, Ablegen in der Brille | `brillensicht vr greifen aufstellen tragen markt karte` |
 | Menü, Reiter, Menütafel | `menue tafel seite tiermenue sprachen vr` |
+| Symbole, Tasten, Ort betreten in der Brille | `brillensymbole brillensicht greifen` |
+| Merkspiele | `rollen merkbrille neu` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
@@ -142,15 +144,23 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Kostüme zum Behalten kosten mindestens 150 Münzen
 - Alle Preise und Regeln gehören ins Admin-Menü: Eintrag in `FELDER` (online.js), übernommen in `anwenden()`
 - Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
-- Kellnern ist ein Merkspiel: Bestellung fünf Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
-- Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan fünf Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
+- Kellnern ist ein Merkspiel: Bestellung fünf Sekunden zu sehen, dann erst die Auswahl. Stimmt etwas nicht, bleibt das Richtige stehen und die Bestellung ist kurz noch einmal zu sehen. Punkt, sobald am Ende alles stimmt (höchstens `merkErlaubt` Fehler)
+- Arzt ist ein Merkspiel, Richtiges zählt in jeder Reihenfolge und nie als Fehler (31.12., streng nur mit `arztFolge` im Admin-Menü): Behandlungsplan fünf Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
 - Menü in festen Gruppen (31.12. gewünscht, vorher wirkte es zusammengewürfelt): Orte | Figur, Tiere, Freunde | Haus, Kiste | Shop | Mehr (`TABS`, `TABG`). Shop und Mehr haben Reiter (`sTab`, `mTab`), Orte sind sortiert (`ORTG`). Neues immer in die passende Gruppe, nichts doppelt. In der Brille (`drawPanel`): oben Ort, Sterne und feste Knöpfe, links die Bereiche, rechts der Inhalt. Ganze Sätze sind kleine Hinweise, keine Überschriften (`hinweis`). Der Test `menue` prüft Überdeckungen
 - Das Menü unten ist eingeklappt (`#menue`, `menuAuf()`, Admin: `menuZu`, `menuSek`) und erscheint nur bei Bedarf. Tests öffnen es vorher mit `#menue`
 - Beim Gestalten einer Figur zählt das eigene Gesicht, nie das eingestellte Gefühl (`ohneGefuehl`), sonst sehen alle Gesichter und Münder gleich aus
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
 - Brille (31.12. nach dem ersten Test auf der echten Quest gewünscht): Karte und Puppenhaus immer gerade von vorn, Auge auf halber Höhe, dreht sich nie, geht nie über das Haus hinaus (`vrA`, `vrRig`, `vrMass`), Zimmer antippen fährt davor (`vrZ`). Rundum umsehen nur in der Figurensicht, dort Augenhöhe wie ein Erwachsener für alle (`xrAuge`). Knopfleiste (`leiste`: Zurück, Brille an/aus, Menü) und Menütafel hängen fest im Blickfeld (`hudOrt`), nie irgendwo im Raum. Die drei Knöpfe stehen dauerhaft links untereinander, nie unten (31.12., Abstand im Admin-Menü: `knopfW`), in Spielen sind sie ganz weg. Von der Karte führt „Zurück“ zur Karten-Auswahl mit Schriftzug (`xrTitel`)
-- Brille, Ablegen: Kleines bleibt nach dem Loslassen in der Hand, Y (links) und B (rechts) legen ab und lassen den Wagen los (`tasteAb`), X (links) und A (rechts) packen in den Rucksack (`tasteEin`, mit leerer Hand das Menü), ein Schild am Ding zeigt die Taste (`schildZeig`). Bei Handerkennung tippt man das Schild an, dort legt Loslassen ab
-- Brille, Sichtfeld (31.12.): Alles, was man öffnet, steht genau vor einem und mit Abstand zum Rand des Blickfelds, sonst bekommt man Kopfschmerzen (`hudOrt`, `xbOrt`, `spKomfort`). Karte und Puppenhaus so nah, als stünde man direkt daran und könnte hineingreifen (`VR`, `vrMass`). Der Test `brillensicht` prüft beides
+- Brille, Ablegen: Kleines bleibt nach dem Loslassen in der Hand, Y (links) und B (rechts) legen ab und lassen den Wagen los (`tasteAb`), X (links) und A (rechts) packen in den Rucksack (`tasteEin`), ein Schild am Ding zeigt die Taste (`schildZeig`). Bei Handerkennung tippt man das Schild an, dort legt Loslassen ab
+- Brille ohne Textfenster (31.12. abends, Kinder lesen nicht so viel): Meldungen nur als kurzes Symbol (`zei`, Zuordnung in `ZEIV`), nie über etwas, das man gerade selbst getan hat. Symbole ohne Wort, das Wort erscheint beim Hinzeigen. Aufträge zeigen Bilder (`aufBilder`), Knöpfe sind Symbole (`BSYM`). Text gibt es nur mit `vrText` im Admin-Menü. Neue Meldung: prüfen, ob sie in der Brille ein Symbol braucht
+- Niemand spricht den Spieler von selbst an, Aufträge nur beim Antippen einer Figur (`fragen` im Admin-Menü, Vorgabe aus)
+- Das Menü geht in der Brille nur mit dem Knopf links auf, beim Ortswechsel und mit B oder Y zu. Beim Betreten eines Ortes von der Karte zwei große Symbole: Puppenhaus (X) oder Brille (A), `eintritt()`
+- Tasten in der Brille: Zeigefinger wählt und greift. A und X: bestätigen, Getragenes einpacken, sonst benutzen, worauf man zeigt (`tasteA`). B und Y: schließen, ablegen, sonst ein Schritt zurück (`tasteB`). Stick drücken wechselt Puppenhaus und Brille. In Spielen (`spTasten`): A und X wie Zeigefinger oder `s.taste('a')`, B und Y kurz `s.taste('b')`, lang gedrückt beendet das Spiel. Zeigefinger und Griff drückt man oft zusammen: Auf Tafeln zählt nur der Zeigefinger, einmal je `doppelMs`
+- Brille: Nie das echte Zimmer durchscheinen lassen, immer `immersive-vr`. Hinter dem Spieler steht auch eine Stadt (`rueckseite`, nur beim Umdrehen gezeichnet)
+- Brille, Abstände: Karte zwischen nah und weit (`karteFern`), Puppenhaus etwas weiter weg und etwas unter Augenhöhe (`hausFern`, `raumFern`, `hausTief`), Zimmerwechsel mit Blende statt Fahrt (`vrBlende`)
+- Tier streicheln in der Brille: Futter, Ball und Bürste schweben mit Anzahl neben dem Tier, man greift sie und bringt sie hin (`s.dg`). Auf der Tafel nur Kunststücke, dazu A, B, X, Y
+- „Selbst anziehen“ zieht sofort an, ohne Umkleide (`sofortAn`). In der Umkleide steht nie eine Tafel vor der Figur, Antippen zieht an, A und X blättern durch
+- Brille, Sichtfeld (31.12.): Alles, was man öffnet, steht genau vor einem und mit Abstand zum Rand des Blickfelds, sonst bekommt man Kopfschmerzen (`hudOrt`, `xbOrt`, `spKomfort`). Der Test `brillensicht` prüft beides
 - Um jeden Ort steht die Stadt der Karte, nie leere Wiese (31.12.). Sonnenbucht mit Küstenhäusern und Palmen, Schneetal verschneit, der Wald bleibt Wald
 - Jeder neue Klang braucht einen Namen in `TONGRUPPEN` (admin.html), der Test `eigenetoene` prüft das
 - Berührte Sterne fliegen vor die Augen, mit Ring, „+1“, Ton und Vibration (`spFang`)
