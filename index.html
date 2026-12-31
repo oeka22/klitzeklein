@@ -3751,7 +3751,7 @@ $('vr').onclick=async(_,da)=>{audio();if(!xrMode){toast('Hier in der Vorschau is
    ============================================================ */
 let last=0,t=0,ct=0,mt=0,mi=0;
 function step(dt){t+=dt;const xr=R.xr.isPresenting;
-  if(xr){frameHead();fahrtTick(dt);if(xrWait>0)xrStart(dt);else{xrWacht(dt);tickXR(dt)}}else{fahrtTick(dt);if(!fahrt)walkKeys(dt);camera2d(dt)}
+  if(xr){/* Nahgrenze hier festhalten: solange die Sitzung noch startet, stellt die normale Ansicht sie auf mehrere Meter, und alles um den Spieler wäre unsichtbar */if(cam.near!==.04||cam.far!==1200){cam.near=.04;cam.far=1200;cam.updateProjectionMatrix()}frameHead();fahrtTick(dt);if(xrWait>0)xrStart(dt);else{xrWacht(dt);tickXR(dt)}}else{fahrtTick(dt);if(!fahrt)walkKeys(dt);camera2d(dt)}
   liftTick(dt);evTick(dt);followAv(dt);myHands(dt,xr);kochTick(dt);if(xr){xrBildTick(dt);xrFotoTick(dt)}
   for(const[o,w]of tweens){w.t+=dt/w.d;const k=Math.min(1,w.t),e=w.d>.5?k:k*k*(3-2*k);o.position.lerpVectors(w.a,w.b,e);o.quaternion.slerpQuaternions(w.qa,w.qb,e);if(k>=1){tweens.delete(o);o.position.copy(w.b);o.quaternion.copy(w.qb);if(w.fall)hops.set(o.userData.vis,{t:0,h:0})}dirty()}
   if(mode==='karte')karteLaufen(dt);else{laufen(dt);tiere(dt);leben(dt);handTick(dt);schubTick(dt);wsTick(dt)}nachlegen(dt);pruefen(dt);pflege(dt);kontakt(dt);tourTick(dt);fragen(dt);anstossen();blaseOrt();
