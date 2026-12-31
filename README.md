@@ -30,7 +30,7 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Eigene Figuren:** eine zu Beginn, zwei weitere Plätze für 10 und 20 Sterne. Nur sie lassen sich gestalten
 - **Bewohner:** Lehrer, Schüler, Polizei, Ärztin, Verkäufer und andere gehen ihren Aufgaben nach und lassen sich bewegen
 - **Bittys:** dreizehn kleine Fantasiewesen verstecken sich in Büschen, Kartons und hohlen Bäumen. Gefundene kann man mitnehmen und zu Hause aufstellen
-- **Aushelfen:** im Friseursalon, Restaurant und Krankenhaus kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen. Dafür braucht man erst die passende Berufskleidung aus dem Spind. Beim Kellnern verschwindet die Bestellung nach fünf Sekunden, dann serviert man aus dem Kopf. Auch die Wunschfrisur im Friseursalon und der Behandlungsplan beim Arzt sind nur kurz zu sehen. Kleine Fehler darf man ausbessern, der Punkt zählt, sobald alles stimmt. Alle Merkzeiten stehen im Admin-Menü unter „Kleine Spiele“.
+- **Aushelfen:** im Friseursalon, im Restaurant und in der Strandpraxis kommen fünf Leute nacheinander und zeigen in einer Blase, was sie brauchen. Dafür braucht man erst die passende Berufskleidung aus dem Spind. Beim Kellnern verschwindet die Bestellung nach fünf Sekunden, dann serviert man aus dem Kopf. Auch die Wunschfrisur im Friseursalon und der Behandlungsplan beim Arzt sind nur kurz zu sehen. Kleine Fehler darf man ausbessern, der Punkt zählt, sobald alles stimmt. Alle Merkzeiten stehen im Admin-Menü unter „Kleine Spiele“.
 - **Malen:** Tafeln und Staffeleien antippen, mit Kreide, Stiften, Pinsel, Sprühfarbe und Farbeimer malen, herauszoomen zeigt das Bild im Raum. Spielen geht immer, Münzen gibt es je Spiel höchstens sechs in zehn Minuten (im Admin-Menü einstellbar)
 - **Geheime Räume:** in fünf Gebäuden steckt ein seltsames Ding. Dreimal antippen öffnet ein verstecktes Zimmer, Hinweise stehen im Freundebuch
 - **Eventday:** im Admin-Menü mit Datum, Motto und Geschenk planen, mit Historie. An diesen Tagen ist die Welt geschmückt, und jeder bekommt einmal das Geschenk. Für alle Spieler: `config.json` herunterladen und im Repository ersetzen
@@ -45,14 +45,14 @@ Das Spiel steckt in `index.html`, dazu kommen `sprachen.js`, `aufgaben.js`, `onl
 - **Haus ausbauen:** unter „Haus“ gibt es für 10, 15 und 20 Sterne neue Stockwerke (höchstens sechs Etagen) und für 15 Sterne einen Fahrstuhl
 - **In die Hand:** Kleine Dinge antippen und „In die Hand“ wählen, oder im Rucksack antippen. Die Figur trägt sie sichtbar und gibt sie von selbst ab, sobald sie bei jemandem steht, der sie haben möchte. Nimmt sie etwas Neues, wandert das Alte in den Rucksack
 - **Stoffe:** Alles Tragbare verhält sich wie in echt. Pudding wackelt, ein Squishy gibt nach, Wasser schwappt im Glas, das Handy leuchtet, die Schneekugel schneit, Pokal und Krone glitzern, warmes Essen dampft, Kekse klappern. Mützen, Hüte und alles Feste bleiben starr
-- **Eigene Grundstücke:** auf der Karte kaufen und frei einrichten. Garten (30 Sterne), zweites Haus (60 Sterne), Villa (600 Münzen), Barockhaus (1200 Münzen) und Schloss (2500 Münzen). Alle Preise stehen in der Verwaltung
+- **Eigene Grundstücke:** auf der Karte kaufen und frei einrichten. Garten (30 Sterne) und Schloss (2500 Münzen). Alle Preise stehen in der Verwaltung
 - **Hometown als Hügelstadt:** Häuser in Stufen mit großen Wahrzeichen auf dem Dach, dazwischen eine Straße in Schlangenform bis zum Schloss
 - **Große Räume:** Das Restaurant ist eine Pizzeria mit hoher Balkendecke, Bogenfenstern und offener Küche. Das Strandcafé hat ein Glasdach, eine Glaswand zum Meer und eine Treppe zur Empore. Beide sind ein einziger Saal ohne Zwischenwand
 - **Sonnenbucht am Meer:** im selben Stil mit Balkonhäusern, Hotel auf dem Hügel und Palmen. Strand mit fünf Buchten (Wellen, Sport mit Volleyballnetz und Rettungsturm, Sandstrand, Palmen, Felsen mit Tretbooten), Strandclub mit Strandbar und Tanzfläche, Café, Kletterpark mit Kletterwand, Hängebrücke und Seilrutsche, Hafen mit Leuchtturm. Im Café und im Strandclub kann man kellnern
 - **Themenmöbel:** in der Kiste fünf Welten mit je sieben Möbeln für 8 Sterne: Regenbogen, Schloss, Weltraum, Dschungel, Süßigkeiten
 - **Färben:** eigene Möbel und Sachen antippen, dann „Färben“
 - **Outfits, Gefühle, Alter:** Oberteil, Hose, Schuhe und Schmuck mischen und als Outfit merken, acht Gefühle, fünf Altersstufen vom Baby bis zu den Großeltern
-- **Fahrstuhl:** Schacht oder gelbes Schild antippen und das Stockwerk wählen. Schule, Kaufhaus und Hotel haben ihn schon
+- **Fahrstuhl:** Schacht oder gelbes Schild antippen und das Stockwerk wählen. Kaufhaus, Strandpraxis und Hotel haben ihn schon
 - **Malen:** unter „Haus“ Farbe, Tapete oder Boden wählen und auf ein Zimmer tippen
 - **Kochen:** Herd antippen, bis zu drei Zutaten in den Topf, 14 Rezepte fürs Kochbuch
 - **Wünsche:** Bewohner zeigen in Denkblasen, was sie gern hätten. Wer es ihnen bringt, bekommt Münzen und ein Herz

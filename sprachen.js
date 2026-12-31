@@ -1517,6 +1517,13 @@ Lagebild|Situation screens|Durum ekranları|Pantallas de situación|شاشات �
 Wanduhr|Wall clock|Duvar saati|Reloj de pared|ساعة حائط
 Ausrüstungsregal|Gear shelf|Ekipman rafı|Estante de equipo|رف المعدات
 Lehrtafel Spuren|Clue chart|İz tablosu|Lámina de huellas|لوحة الآثار
+Strandpraxis|Beach clinic|Sahil kliniği|Clínica de la playa|عيادة الشاطئ
+Deine Villa, Läden, Polizei, Restaurant und Wald|Your villa, shops, police, restaurant and forest|Villan, dükkânlar, polis, restoran ve orman|Tu villa, tiendas, policía, restaurante y bosque|فيلتك والمتاجر والشرطة والمطعم والغابة
+Im Kaufhaus dreht sich etwas Rundes ganz von allein|Something round in the department store turns all by itself|Mağazada yuvarlak bir şey kendi kendine dönüyor|En los grandes almacenes algo redondo gira solo|شيء مستدير في المتجر الكبير يدور وحده
+• Ein Bitty spielt Verstecken beim Supermarkt|• A Bitty is playing hide and seek at the supermarket|• Bir Bitty süpermarkette saklambaç oynuyor|• Un Bitty juega al escondite en el supermercado|• بيتي يلعب الغميضة عند السوبرماركت
+• Ein Bitty sitzt am Fußballplatz im Gebüsch|• A Bitty is sitting in the bushes at the football pitch|• Bir Bitty futbol sahasında çalılıkta oturuyor|• Un Bitty está entre los arbustos del campo de fútbol|• بيتي يجلس بين الشجيرات عند ملعب كرة القدم
+• Ein Bitty versteckt sich an der Strandpraxis vor der Spritze|• A Bitty is hiding from the injection at the beach clinic|• Bir Bitty sahil kliniğinde iğneden saklanıyor|• Un Bitty se esconde de la inyección en la clínica de la playa|• بيتي يختبئ من الإبرة عند عيادة الشاطئ
+Die Stadt ist kleiner geworden. Deine Möbel sind im Rucksack, dein Geld hast du zurück.|The town has become smaller. Your furniture is in your backpack and your money is back.|Kasaba küçüldü. Mobilyaların sırt çantanda, paran da geri verildi.|La ciudad es más pequeña. Tus muebles están en la mochila y has recuperado tu dinero.|أصبحت المدينة أصغر. أثاثك في حقيبة الظهر، وقد استعدت نقودك.
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

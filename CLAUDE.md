@@ -47,6 +47,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Restaurant, Strandcafé, Säle (`offen`, `hoch`) | `gastro rollen aufgaben welt bucht karte laden` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Aufstellen der Welt in der Brille, Konfetti, Schnee | `aufstellen storestart vr` |
+| Drehen und Sprechblasen in der Brille | `brillendrehen ziel vr` |
+| Orte entfernen oder umziehen, alte Spielstände | `umzug laden welt neu` |
 | Ansicht, Knopfleiste, Ablegen in der Brille | `brillensicht vr greifen aufstellen tragen markt karte` |
 | Menü, Reiter, Menütafel | `menue tafel seite tiermenue sprachen vr` |
 | Symbole, Tasten, Ort betreten in der Brille | `brillensymbole brillensicht greifen` |
@@ -110,7 +112,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 ## Regeln im Code
 
 - Die Welt ist `W` (JSON). Änderungen nur über `dispatch(op, join)` mit `add del put set look world room stern muenze pflege`. `'still'` als zweites Argument heißt: kein Rückgängig-Schritt. Darauf baut der spätere Multiplayer auf
-- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 12, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
+- Spielstände liegen beim Spieler im Browser und müssen weiter funktionieren. Neues Format: Umzug in `ordnung()` ergänzen und `W.m` erhöhen (jetzt 13, `tests/laden.mjs` und `tests/neu.mjs` prüfen die Zahl). Die Speicherschlüssel heißen weiter `klitzeklein-…`, nicht umbenennen
 - Alles steht in einem gemeinsamen Namensraum mit kurzen Namen: neue Namen kollidieren leicht (auch Bewohner: Namen aus `ALTPUPPEN` sind gesperrt), und `const` weiter unten ist beim Start noch nicht da. Deshalb immer `npm run syntax` und einmal laden
 - Jeder sichtbare Text auf Deutsch im Code und mit allen fünf Sprachen in `sprachen.js`. `tests/sprachen.mjs` findet fehlende
 - Neuer Gegenstand: `def(...)`, dazu ein Eintrag in `STOFF` (wackelt, schwappt, leuchtet, klappert …), sonst gilt er als fest. Neues Zimmer: Eintrag in `RT` und Name in `arten`. Neuer Ort: `P` und Karte
@@ -194,6 +196,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Polizeistation (31.12. gewünscht, Vorbild Spielwelten wie Toca Boca, nichts nachgebaut): unten Wache, Empfang mit Treppe, Garage mit Hundestaffel, oben Zellen, Leitstelle, Spurenlabor. Voll eingerichtet, freundlich, nie bedrohlich. Türen (Tiefe 0,65 bis 1,75) und Treppenenden frei lassen, der Test `polizei` prüft alle Wege
 - Tierladen (29.12. gewünscht): sechs Abteilungen auf zwei Stockwerken, so voll wie der Supermarkt. Jede Tierart hat ein Gehege mit Preisschild und wird dort mit Sternen gekauft (`kaufen`), jedes Tier nur einmal. Das Tier im Gehege ist nur Bild, das gekaufte folgt gleich. Bei Rana gelandete Tiere holt man am selben Gehege zurück. Kratzbäume und Vogelkäfige stehen als Musterstücke da (`s.verkauf`), gekauft (`musterKaufen`) kommt ein eigenes Stück in den Rucksack. Der Vogel im Käfig ist kein Tier und kann nie heraus. Alle Packungen mit gleichem `futter` zählen als Vorrat, `alle` passt für jedes Tier. Rechts neben der Kasse frei lassen
 - Restaurant (29.12. gewählt): gemütliche Pizzeria, Ziegel, Bogenfenster, offene Küche mit langer Theke, Decke 4,3 hoch. Strandcafé: Pflanzencafé mit Glasdach, Glaswand zum Meer, Treppe und Empore über der Theke. Beide sind je ein Saal ohne Zwischenwand (`saal()`, `imSaal()`), die Kamera zeigt ihn ganz. Höhe eines Hauses immer über `hausH(k)`, nie `(maxF+1)*FH`. Vor der Treppe und hinter der Theke Platz lassen (`gastro` prüft die Wege)
+- Brille, Drehen (31.12.): Der rechte Stick dreht den Spieler in jeder Ansicht, in Schritten oder fließend (`drehStick`, Admin: `drehGrad`, `drehFluss`)
+- Personen antworten in der Brille mit lesbarem Text, dazu Annehmen und Ablehnen als Symbol mit Wort (`blaseXR`). Alles andere bleibt ohne Text
+- Rand und Punkt des Strahls gelten auch auf allen Menüs und Tafeln (`zielKnopf`, 31.12.: „hat die Bedienung enorm verbessert“). Neue Tafel: dort ebenfalls anschließen
 - Brille: Alles, was der Strahl trifft und was man auswählen kann, leuchtet mit Rand, dazu ein Punkt an der Spitze (31.12. gewünscht). Auf der Karte das ganze Gebäude (`l.tl`: sein Abschnitt im großen Netz), im Puppenhaus das Zimmer, im Laden das Regalfach. Hervorgehoben wird immer genau das, was der Zeigefinger auch auslöst (`zielVon`, `zielTafel`), in Spielen über `s.zielt(h)`. Neues Spiel mit Dingen zum Greifen: `s.zielt` setzen. Stärke und Punkt im Admin-Menü (`zielRand`, `zielPunkt`)
 - Kein Markierungskreis an Dingen, die man nicht bewegen kann (`fest`)
 - Wer auf einem Gegenstand sitzt, verschwindet nie mit ihm (`absteigen`)
@@ -216,7 +221,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Hometown ist eine Hügelstadt: Häuserreihen auf Stufen, Straße als Schlange dazwischen, echte Bauformen in kräftigen Farben, wichtige Orte mit großem Wahrzeichen auf dem Dach, dazwischen schmale Altstadthäuser. Nichts Comichaftes. Neue Gebäude dicht dazwischen (`PLATZ`, `ALTSTADT` in haeuser.js)
 - Sonnenbucht ist im selben Stil eine Küstenstadt: Straße am Meer, Balkonhäuser, Hotel oben, vorn großer, voller Strand. Strandclub, Café, Kletterpark und Hafen. Wahrzeichen für Plätze im Freien in `ZEICHEN`. An der Kletterwand klettert man von selbst zur Glocke (`klettern`), Dauer und Münzen im Admin-Menü. Im Strandclub gibt es Fruchtcocktails, keinen Alkohol
 - Bewohner hinter einer überdachten Theke brauchen einen Weg heraus: am Gegenstand `flaeche` setzen, sonst sperrt das Dach den Platz
-- Villa, Barockhaus und Schloss kosten Münzen (`GMUENZ`), Aussehen in `stilBau`, kein Ausbau
+- Das Schloss kostet Münzen (`GMUENZ`), Aussehen in `stilBau`, kein Ausbau
+- Hometown ist seit dem 1.1.2027 kleiner (Wunsch: „zu viel für einen Ort“): keine Schule, kein Park, kein Krankenhaus, kein zweites Haus, kein Barockhaus (`WEGORT`), keine vierte Reihe. Die Villa ist das Zuhause. Arztpraxis und Krankenhaus sind die Strandpraxis (`praxis`) in der Sonnenbucht. Nichts davon zurückbringen, neue Orte sparsam. `auf13()` zieht alte Stände um
 - Figuren (28.12. gewählt): gezeichneter Anime-Stil nach drei Bildern des Nutzers, mit Umriss, zwei harten Farbtönen, großen glänzenden Augen, spitzen Haarsträhnen. Kopf mit breitem, weichem Kiefer, nie spitzes Kinn. Augen und Kopfform so lassen. Körper kurz (Fassung A), 16 Frisuren. Immer eigene Figuren, keine aus Animes nachbauen. Das alte Aussehen liegt im Zweig `archiv/altes-figurendesign`
 - Aussehen: tagsüber fröhlich mit echten Oberflächen, abends Sonnenuntergang mit Palmen, nachts Neon. Nie gruselig: drinnen nachts immer warm und hell (`GEMUET`), draußen Glühwürmchen. Vor Änderungen am Stil erst Bilder vorschlagen
 - Keine fremden Marken, Figuren oder Grafiken übernehmen

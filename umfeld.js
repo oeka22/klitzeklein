@@ -3,7 +3,7 @@
 const gl=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 /* Reihen: r = Abstand der Häuser, mauer = Abstand der Stützmauer davor, h = Höhe der Stufe */
 export const REIHEN=[{r:11,mauer:5.6,h:.7},{r:20,mauer:14.6,h:3.3},{r:29,mauer:23.6,h:6.4}],HANG=[34,50,11.5];
-export const GROSS={hometown:['schule','cafe','krankenhaus','supermarkt','restaurant','laden','friseur','wache','tierladen','praxis'],bucht:['cafe','hotel']};
+export const GROSS={hometown:['cafe','supermarkt','restaurant','laden','friseur','wache','tierladen'],bucht:['cafe','hotel','praxis']};
 const TYP={schule:'schule',cafe:'cafe',krankenhaus:'kranken',supermarkt:'markt',restaurant:'restaurant',laden:'kaufhaus',friseur:'friseur',wache:'polizei',tierladen:'tier',praxis:'arzt',hotel:'hotel'};
 export function umfeld(T,o){const{m,w,li,HS,MASS,FARBEN,tree,tanne,versetzt,x0,x1,y,k,stadt,wald,klein,haus,forst=k==='wald',luecke}=o,schnee=stadt==='schneetal',meer=stadt==='bucht',S=3.4,xm=(x0+x1)/2,s=(x1-x0)/2+6,zc=-3,W0=1.62;
  let sa=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;const zuf=()=>{sa=(sa*1664525+1013904223)>>>0;return sa/4294967296};

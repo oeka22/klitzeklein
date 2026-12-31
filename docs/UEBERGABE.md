@@ -9,7 +9,7 @@ Ein Spiel wie Toca Boca, aber als 3D-Puppenhaus mit Sammelpuppen, das in der Que
 ## Was fertig ist
 
 - **Welt:** drei Karten (Hometown, Sonnenbucht, Schneetal), Gebäude, Fahrstühle, Tageszeiten, Wetter, Musik
-- **Zuhause:** einrichten, malen, färben, Stockwerke und Fahrstuhl gegen Sterne, Garten und zweites Haus
+- **Zuhause:** einrichten, malen, färben, Stockwerke und Fahrstuhl gegen Sterne, eigener Garten
 - **Figuren:** Puppen mit großem Kopf, Schuhe und Socken einzeln wählbar, bis zu drei eigene, Outfits, Gefühle, fünf Altersstufen, Auswahl beim ersten Start
 - **Bewohner:** Berufe, Wünsche, 82 Aufgaben, Freundebuch
 - **Sammeln und Spielen:** Sterne, Münzen, Bittys, Kochbuch, Post, Elfmeter, Angeln, Tiere, Aushelfen, geheime Räume, Party
@@ -70,6 +70,10 @@ Auf dem iPhone schloss Chrome die Seite nach mehreren Ortswechseln: Alle Orte la
 ## Ideen, die abgelehnt oder gestrichen wurden
 
 Erfahrungspunkte, frei gebaute Zimmer an beliebigen Stellen, Sammelpuppen, in Bewohner schlüpfen, richtige Berufe statt Aushelfen, Tiere zum Finden (gibt es im Shop).
+
+## Kleinere Karte (1. Januar 2027)
+
+Auf Wunsch des Nutzers („das ist zu viel für einen Ort“) sind altes Zuhause, Schule, zweites Haus, Krankenhaus, Arztpraxis, Park und Barockhaus aus Hometown verschwunden. Die Villa ist das Zuhause (Zimmer und Möbel des Spielers bleiben), Restaurant und Polizei sind umgezogen, die vierte Reihe ist weg. Arztpraxis und Krankenhaus sind zusammen die Strandpraxis in der Sonnenbucht. Ententeich (Angeln) liegt im Wald, Spielgeräte und Tafel stehen am Fußballplatz. `auf13()` zieht alte Spielstände um: Eigenes in den Rucksack, Figuren und Tiere nach Hause, gekaufte Häuser werden erstattet. Geprüft mit einem echten alten Stand (`tests/umzug.mjs`).
 
 ## Umzug
 

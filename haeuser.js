@@ -1,34 +1,34 @@
 /* Landkarte von Hometown: Häuser mit Wahrzeichen, Altstadt, Gelände in Stufen und die Straße in Schlangenform.
    Reine Formen, das Spiel gibt T (three.js) und seine Helfer hinein. Gebaut wird in m (feste Teile) und w (Fensterglas) */
 
-/* Wo alles steht: [Ort, Haus, x, Höhe, z, Größe]. Reihe 1 unten, Reihe 2 auf der ersten Stufe, oben Schule und Schloss */
-export const PLATZ={tierladen:['tier',-7.2,0,4.7],supermarkt:['markt',-3.45,0,4.7,.98],restaurant:['restaurant',.5,0,4.7],wache:['polizei',4.3,0,4.7],
- friseur:['friseur',-6.4,.97,.1],home:['haus',-2.9,.97,.1],laden:['kaufhaus',1.15,.97,.1],krankenhaus:['kranken',5.45,.97,.1],praxis:['arzt',7.95,.97,.1],
- schule:['schule',-6.4,1.97,-4.4],schloss:['schloss',.3,2.97,-5.6,1.12],haus2:['haus',5.75,1.97,-4.4,.95],
- villa:['villa',-3.7,0,9.9,.86],barock:['barock',.2,0,9.9,.86],wald:[0,-8.4,.02,9.7,.62],platz:[0,4.3,.02,9.7,.6],sport:[0,9.2,.02,9.5,.55],garten:[0,-12.1,.02,3.9,.55]};
+/* Wo alles steht: [Ort, Haus, x, Höhe, z, Größe]. Unten Wald, Läden und Fußballplatz, in der Mitte drei Häuser, oben Villa (das Zuhause), Schloss und Restaurant.
+   Seit dem 1.1.2027 kleiner: Schule, Park, Krankenhaus, zweites Haus, Barockhaus und die vordere Reihe sind weg, die Arztpraxis steht in der Sonnenbucht */
+export const PLATZ={wald:[0,-6.7,.02,4.75,.48],tierladen:['tier',-2.6,0,4.7],supermarkt:['markt',1.2,0,4.7,.98],sport:[0,5.55,.02,4.75,.62],
+ friseur:['friseur',-5.9,.97,.1],laden:['kaufhaus',-.6,.97,.1],wache:['polizei',4.6,.97,.1],garten:[0,7.75,.99,.12,.42],
+ home:['villa',-6.45,1.97,-4.35,1.08],schloss:['schloss',.3,2.97,-5.6,1.12],restaurant:['restaurant',5.75,1.97,-4.4]};
 /* Breite und Höhe der Hauskörper für Leuchtröhren und Antippen */
 export const MASS={tier:[2.2,1.42],markt:[2.7,.95],restaurant:[2.5,1.42],polizei:[2.5,1.45],hotel:[3.9,2.15],cafe:[2.5,1.42],friseur:[2,1.45],haus:[2.4,1.4],kaufhaus:[2.9,2.15],kranken:[2.9,2.15],arzt:[1.75,1.4],schule:[3.3,1.5],schloss:[3.7,2.6],villa:[3.5,2],barock:[3.6,1.6]};
 /* Schmale Altstadthäuser dazwischen: [x, Höhe, z, Breite, Haushöhe, Farbe] */
-export const ALTSTADT=[[-9,0,4.7,1.25,1.9,3],[-5.45,0,4.7,1.2,2.1,1],[-1.45,0,4.7,1.25,2,2],[2.4,0,4.7,1.2,2.2,0],[6.2,0,4.7,1.25,2,4],[7.45,0,4.7,1.2,2.2,6],
- [-8.1,.97,.1,1.2,2,5],[-4.75,.97,.1,1.2,2.2,2],[-1,.97,.1,1.2,2,0],[3.3,.97,.1,1.2,2.2,1],[-4.35,1.97,-4.4,1.2,2,6]];
+export const ALTSTADT=[[-.75,0,4.7,1.25,2,2],[3.2,0,4.7,1.2,2.2,0],[7.75,0,4.7,1.25,2,4],[9,0,4.7,1.2,2.2,6],
+ [-7.6,.97,.1,1.2,2,5],[-4.2,.97,.1,1.2,2.2,2],[-2.85,.97,.1,1.2,1.9,0],[1.55,.97,.1,1.2,2.2,1],[2.85,.97,.1,1.2,2,3],[-3.75,1.97,-4.4,1.2,2,6],[3.75,1.97,-4.4,1.2,2.1,3]];
 export const FARBEN=[['#ff8f52','stufe','#b5432f'],['#5fb4dc','glocke','#4a5fa8'],['#fff0d2','fach','#d2552f'],['#ffcf45','stufe','#b5432f'],['#f58fb8','glocke','#7a4f9a'],['#7fcf9a','stufe','#c4602f'],['#a98be0','spitz','#4a5fa8']];
-export const BAEUME=[[-10.9,5.9,.36],[-13.3,1.6],[-12.6,-.8],[-9.8,3.2],[8.9,4.6],[10.4,4.4,.36],[13.4,6.2],[13.3,3],[9.9,.4],[11.6,-1],[11,-4],[8.4,-5.8],[-9,-4.6],[-11.4,-3.4],[-3.3,-6],[3.7,-6.4],[-2.9,-4.1,.34],[3.4,-4.1,.34],[2.2,11.6,.36],[-6,11.6,.36],[6.9,8.2,.34],[11.9,8],[-8.9,-.9,.32],[-7.4,-6.3,.4],[6.9,-6.6,.4],[-9.4,-.2,.3],[-13.6,4.9],[-12.4,.7,.36],[-11.8,-5.4,.46],[-9.9,-6.9],[-4.9,-7.6,.44],[4.6,-7.9,.46],[9.9,-7,.44],[12.6,-2.6,.46],[13.2,.6,.38],[13.7,4.6,.36],[12.9,9.4,.46],[6.7,10.9,.36],[-1.8,12,.34],[-11.7,10.4,.44],[-9.6,12,.38],[11.2,11.2,.38],[14.2,7.6,.34]];
+export const BAEUME=[[-10.9,5.9,0.36],[-13.3,1.6],[-12.6,-0.8],[-9.8,3.2],[8.9,4.6],[10.4,4.4,0.36],[13.4,6.2],[13.3,3],[9.9,0.4],[11.6,-1],[11,-4],[8.4,-5.8],[-9,-4.6],[-11.4,-3.4],[-3.3,-6],[3.7,-6.4],[-2.9,-4.1,0.34],[3.4,-4.1,0.34],[6.9,8.2,0.34],[11.9,8],[-8.9,-0.9,0.32],[-7.4,-6.3,0.4],[6.9,-6.6,0.4],[-9.4,-0.2,0.3],[-13.6,4.9],[-12.4,0.7,0.36],[-11.8,-5.4,0.46],[-9.9,-6.9],[-4.9,-7.6,0.44],[4.6,-7.9,0.46],[9.9,-7,0.44],[12.6,-2.6,0.46],[13.2,0.6,0.38],[13.7,4.6,0.36],[14.2,7.6,0.34]];
 
 /* Straße: eine einzige Schlange vom Wendeplatz am Ufer bis zum Kreisel unter dem Schloss */
 const Y1=1,Y2=2,gl=(a,b,v)=>{const k=Math.min(1,Math.max(0,(v-a)/(b-a)));return k*k*(3-2*k)};
 const VERLAUF=[[-12.7,.02,7.7],[-10.4,.02,7.2],[-8,.02,7],[0,.02,7.15],[7,.02,6.9],[10.4,.05,6.5],[12,.25,5],[11.6,.7,3.2],[9.2,Y1,2.3],[4,Y1,2.1],[-3,Y1,2.25],[-7.6,Y1,1.95],[-10.1,Y1+.12,1.2],[-10.9,Y1+.45,-.4],[-9.6,Y2-.12,-1.9],[-6.6,Y2,-2.45],[-1,Y2,-2.3],[4.6,Y2,-2.4],[8.9,Y2,-2.85]];
 export const N=260;
 /* Sonnenbucht: dieselben Stufen gespiegelt, vorn Hafen, langer Strand und Strandclub, oben das Hotel */
-const BUCHT={sp:-1,palmen:1,
+const BUCHT={sp:-1,palmen:1,zMax:7.95,
  PLATZ:{hafen:[0,-11.05,.02,10,.6,'hafen'],strand:[0,-3.1,.02,10,.78,'strand'],strandclub:[0,6,.02,9.55,.64,'strandclub'],
-  schwimmbad:[0,-3.7,.02,4.75,.6],cafe:['cafe',2.35,0,4.7],kletterpark:[0,5.6,.99,.12,.6,'kletterpark'],hotel:['hotel',-.3,2.97,-5.6,1.08]},
+  schwimmbad:[0,-3.7,.02,4.75,.6],cafe:['cafe',2.35,0,4.7],kletterpark:[0,5.6,.99,.12,.6,'kletterpark'],praxis:['arzt',-5.7,.97,.1],hotel:['hotel',-.3,2.97,-5.6,1.08]},
  ALTSTADT:[[-8.55,0,4.7,1.25,1.8,3],[-7.2,0,4.7,1.2,2,1],[.35,0,4.7,1.2,2,2],[4.35,0,4.7,1.2,1.9,4],[8.35,0,4.7,1.25,1.8,0],[9.65,0,4.7,1.2,2.1,6],
-  [-8.1,.97,.1,1.2,2,5],[-6.85,.97,.1,1.2,1.7,0],[-5.6,.97,.1,1.2,2.1,2],[-4.35,.97,.1,1.2,1.8,6],[-3.1,.97,.1,1.2,2.2,3],[-1.85,.97,.1,1.2,1.8,1],[-.6,.97,.1,1.2,2.1,4],[.65,.97,.1,1.2,1.7,2],
+  [-8.45,.97,.1,1.2,2,5],[-7.2,.97,.1,1.2,1.7,0],[-4.2,.97,.1,1.2,1.8,6],[-3.1,.97,.1,1.2,2.2,3],[-1.85,.97,.1,1.2,1.8,1],[-.6,.97,.1,1.2,2.1,4],[.65,.97,.1,1.2,1.7,2],
   [-6.3,1.97,-4.4,1.2,1.9,1],[-5,1.97,-4.4,1.2,2.1,4],[4.5,1.97,-4.4,1.2,1.9,3],[5.8,1.97,-4.4,1.2,2.2,0],[7.1,1.97,-4.4,1.2,1.8,5]],
  FARBEN:[['#ff9d6b','med','#c9603c'],['#5fc4c9','med','#c9603c'],['#fff4de','med','#d2703f'],['#ffd257','med','#b9543a'],['#f58fa5','med','#c9603c'],['#8fd6b0','med','#c4602f'],['#b79be8','med','#b9543a']],
  BAEUME:[[13.2,1.6],[-9.9,.4],[-11.6,-1],[-11,-4],[-8.4,-5.8],[9,-4.6],[11.4,-3.4],[3.3,-6.2],[-3.7,-6.4],[8.9,-.6,.34],[-7.4,-6.6,.4],[12.4,.7,.36],[11.8,-5.4,.46],[9.9,-6.9],[4.9,-7.6,.44],[-4.6,-7.9,.46],[-9.9,-7,.44],[-12.6,-2.6,.46],[-13.2,.6,.38]],
  PALMEN:[[-13.2,8,.5],[-9.75,8.35,.42],[2.75,8.3,.44],[9.2,8.6,.5],[10.6,10.2,.55],[12.2,10.3,.45],[5.6,5.3,.4],[6.6,4.7,.5],[10.9,4.6,.42],[-10.4,4.5,.46],[-11,3.3,.4],[13.6,5.4,.5],[-6.3,8.3,.38],[-.4,8.3,.38],[1.85,.6,.34],[-3.5,-4.2,.4],[2.9,-4.2,.4],[9.3,.6,.44]]};
-export const KARTEN={hometown:{sp:1,PLATZ,ALTSTADT,FARBEN,BAEUME},bucht:BUCHT};
+export const KARTEN={hometown:{sp:1,zMax:8.7,PLATZ,ALTSTADT,FARBEN,BAEUME},bucht:BUCHT};
 /* Weg aus Punkten: at(s) gibt [x, z, Richtung, Höhe, Steigung], rund heißt: hinten geht es vorn weiter */
 export function bahn(T,p,rund,n=600){const c=new T.CatmullRomCurve3(p,rund,'centripetal');c.arcLengthDivisions=n*2;const q=c.getSpacedPoints(n),L=c.getLength();return{L,rund,at(s){s=rund?((s%L)+L)%L:Math.min(L,Math.max(0,s));const i=Math.min(n-1,Math.floor(s/L*n)),f=s/L*n-i,a=q[i],b=q[i+1],x=b.x-a.x,z=b.z-a.z;return[a.x+x*f,a.z+z*f,Math.atan2(x,z),a.y+(b.y-a.y)*f,Math.atan2(b.y-a.y,Math.hypot(x,z))]}}}
 export function strasse(T,sp=1){const P0=VERLAUF.map(p=>new T.Vector3(p[0]*sp,p[1],p[2])),weg=bahn(T,P0,false),pt=[];for(let i=0;i<=N;i++){const[x,z,,y]=weg.at(weg.L*i/N);pt.push(new T.Vector3(x,y,z))}

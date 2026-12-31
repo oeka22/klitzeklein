@@ -15,13 +15,13 @@ const helfer=()=>{window.F=(t,n=0)=>Object.values(KK.W.items).filter(i=>i.type==
  {const h=await E(()=>{KK.life.x=KK.lifeT.x=7;KK.life.z=KK.lifeT.z=-1.9;KK.life.y=.1;KK.life.yaw=Math.PI/2;KK.joy.y=-1;run(75);const o=KK.life.y;KK.life.yaw=-Math.PI/2;run(75);KK.joy.y=0;return[o,KK.life.y]});pruefe('Selbst die Treppe rauf und runter',Math.abs(h[0]-2.85)<.05&&h[1]<.4,h)}
  pruefe('Nichts davon in Rückgängig',await E(()=>KK.hist.length)===0,await E(()=>KK.hist.length));
  pruefe('Selbst essen',await E(()=>{const a=F('banane').id;KK.self(a);return!KK.W.items[a]}));
- pruefe('Geht mit in die Schule',await E(()=>{KK.goPlace('schule');run(5);return N('Liya').place})==='schule');
+ pruefe('Geht mit in die Schule',await E(()=>{KK.goPlace('laden');run(5);return N('Liya').place})==='laden');
  await E(()=>{KK.select(N('Frau Lind').id)});await W(50);pruefe('Bewohner: nur reden, nicht reinschlüpfen',await p.$$eval('#sel button',l=>l.map(b=>b.textContent).join())==='Reden');await E(()=>{KK.enter?.(N('Frau Lind').id);run(3)});pruefe('Ich bleibe Liya',await E(()=>KK.av===N('Liya').id));await p.click('#sel button:has-text("Reden")');await E(()=>run(3));pruefe('Reden öffnet die Sprechblase',await E(()=>KK.blase?.id===N('Frau Lind').id));await E(()=>KK.blaseZu());
  await p.screenshot({path:'f3.png'});
  await p.click('#mode');await E(()=>run(40));pruefe('Zurück im Puppenhaus',await E(()=>!KK.av&&KK.V[N('Liya').id].userData.vis.visible&&KK.mode==='doll'));
- const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='schule').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
- pruefe('Möbel und Figuren nicht einpackbar',!(await knopf('schultisch')).includes('Einpacken')&&!(await knopf('teddy')).includes('Einpacken')&&!(await knopf('figur')).includes('Einpacken'));
- for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<11},n));
+ const knopf=async t=>{await E(t=>KK.select(Object.values(KK.W.items).find(i=>i.type===t&&i.place==='laden').id),t);await W(50);return p.$$eval('#sel button',l=>l.map(b=>b.textContent))};
+ pruefe('Möbel und Figuren nicht einpackbar',!(await knopf('theke')).includes('Einpacken')&&!(await knopf('karton')).includes('Einpacken')&&!(await knopf('figur')).includes('Einpacken'));
+ for(const n of['Juri','Oma Rosi','Pia'])pruefe('Startplatz '+n,await E(n=>{const it=N(n);KK.goPlace(it.place);const q=KK.standAt(it.id);return q.y<.2&&Math.abs(q.x)<14},n));
  pruefe('Nur eine Ansicht für Figuren',await E(()=>{KK.dispatch({t:'world',k:'style',v:'puppe'},'still');run(2);return!!KK.V[N('Liya').id].userData.vis.userData.rig.anime&&(KK.openSheet('mehr'),1)})&&!/Puppe/.test(await(async()=>{await W(60);const x=await p.textContent('#sheet');await E(()=>KK.openSheet(null));return x})()));
  await b.close()}
 {const{b,p}=await open(360,280,true);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms);await E(helfer);await p.waitForSelector('#vr:not([hidden])');

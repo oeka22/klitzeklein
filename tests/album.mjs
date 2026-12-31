@@ -1,7 +1,7 @@
 // Freundebuch, Kamera, Tageszeiten
 import{open,pruefe,ende}from'./browser.mjs';
 for(const[name,w,h]of[['PC',1100,760],['Handy',390,780]]){const{b,p}=await open(w,h);const err=[];p.on('pageerror',e=>err.push(e.message));const E=(f,a)=>p.evaluate(f,a),n=t=>name+': '+t,W=ms=>p.waitForTimeout(ms);let z;
-await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r;KK.step(.001)};KK.C2.ruheSek=0;KK.goPlace('schule');run(30)});
+await E(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};for(let i=0;i<n;i++)KK.step(.05);KK.R.render=r;KK.step(.001)};KK.C2.ruheSek=0;KK.goPlace('laden');run(30)});
 z=await E(()=>{const f=Object.values(KK.W.items).find(i=>i.name==='Frau Lind'),s=KK.W.sterne,k=KK.AUFGABEN['Frau Lind'].findIndex(a=>a.art==='suche');for(let i=0;i<5;i++){KK.annehmen(f.id,k);[...KK.auf().ids].forEach(x=>KK.use(x));KK.ansprechen(f.id);run(300)}return[KK.W.freund['Frau Lind'],KK.W.sterne-s]});pruefe(n('Aufgaben bringen Herzen, 3 und 5 Herzen Sterne'),z[0]===5&&z[1]>=11,z);
 await E(()=>KK.blaseZu());await W(60);await p.click('#menue');await p.click('#tabs button:has-text("Freunde")');z=await E(()=>[document.querySelectorAll('#buch .fk').length,document.querySelectorAll('#buch .gold').length,[...document.querySelectorAll('#buch .kopf')].filter(i=>!i.src).length,document.querySelector('#buch').scrollWidth-innerWidth]);pruefe(n('Freundebuch vollständig'),z[0]>=30&&z[1]===1&&!z[2]&&z[3]<=0,z);
 await p.click('#buch .fk:has-text("Theo")');await E(()=>run(60));z=await E(()=>[KK.place,KK.focus,document.getElementById('buch').hidden]);pruefe(n('Freund besuchen'),z[0]==='laden'&&!!z[1]&&z[2],z);

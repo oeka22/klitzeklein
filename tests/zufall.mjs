@@ -5,7 +5,7 @@ const N=+process.env.SCHRITTE||260,saat0=+process.env.SAAT||1;let letzter;
 for(const[w,h,saat]of[[390,780,saat0],[844,390,saat0+1],[1200,760,saat0+2]]){const{b,p}=await open(w,h,false,{karte:1,leben:1});const fehler=[];let a=saat*7919;const r=()=>{a=(a*1103515245+12345)&0x7fffffff;return a/0x7fffffff},wahl=l=>l[Math.floor(r()*l.length)];const spur=[];
  p.on('pageerror',e=>fehler.push([e.message,(e.stack||'').split('\n').slice(1,4).join('|').slice(0,260),spur.slice(-6).join(' > ')]));
  await p.evaluate(()=>{KK.R.setAnimationLoop(null);window.run=n=>{const r=KK.R.render;KK.R.render=()=>{};try{for(let i=0;i<n;i++)KK.step(.05)}finally{KK.R.render=r}};KK.W.neu=0;KK.wahl(false);KK.dispatch({t:'stern',n:300},'still');KK.dispatch({t:'muenze',n:900},'still');KK.dispatch({t:'world',k:'frei',v:{schneetal:1,garten:1,haus2:1}},'still');for(const k of['arzt','kellner','friseur'])KK.kostGeben(k);KK.hinein('home');run(20)});
- const orte=await p.evaluate(()=>Object.values(KK.STADT).flatMap(s=>s.lots.map(l=>l[0])).concat('garten','haus2'));let kaputt=null;
+ const orte=await p.evaluate(()=>Object.values(KK.STADT).flatMap(s=>s.lots.map(l=>l[0])));let kaputt=null;
  const tun={ort:async()=>{const o=wahl(orte);spur.push('ort '+o);await p.evaluate(o=>{if(KK.spiel)KK.spZu();run(3);if(KK.mode==='life')KK.setMode('doll');KK.hinein(o);run(15)},o)},
   tipp:async()=>{const x=r()*w,y=r()*h;spur.push(`tipp ${x|0},${y|0}`);await p.mouse.click(x,y)},
   zieh:async()=>{const x=r()*w,y=r()*h;spur.push('zieh');await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+(r()-.5)*200,y+(r()-.5)*160,{steps:3});await p.mouse.up()},
