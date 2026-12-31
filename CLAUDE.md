@@ -49,6 +49,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Ansicht, Knopfleiste, Ablegen in der Brille | `brillensicht vr greifen aufstellen tragen markt karte` |
 | Menü, Reiter, Menütafel | `menue tafel seite tiermenue sprachen vr` |
 | Symbole, Tasten, Ort betreten in der Brille | `brillensymbole brillensicht greifen` |
+| Strahl, Hervorheben in der Brille (`ziel.js`) | `ziel greifen brillensicht brillensymbole karte` |
 | Merkspiele | `rollen merkbrille neu` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
@@ -89,6 +90,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `umfeld.js` | Umgebung jedes Ortes: Häuserreihen der Landkarte auf Stufen, im Bogen um den Ort (`REIHEN`, `HANG`), Häuser mit Dachfiguren (`GROSS`), Bäume, Palmen, Schneeberge. Handy und Quest weniger (`klein`) |
+| `ziel.js` | Was der Strahl in der Brille trifft: Punkt an der Spitze, Leuchten und Rand. Zeichnet vorhandene Netze noch einmal, kopiert nichts |
 | `tonwahl.js`, `eigene-toene.json` | Eigene Töne aus der Verwaltung: Datei oder Aufnahme, Lautstärke, stumm. Die JSON gilt für alle Spieler, die Auswahl auf dem Gerät liegt in IndexedDB |
 | `festung.js` | Schneefestung: Burg (`bau`), Eisgang, Burghof, Eisrutsche und die Rechnung der Schneeballschlacht (`schlachtSchritt`) |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
@@ -145,6 +147,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Alle Preise und Regeln gehören ins Admin-Menü: Eintrag in `FELDER` (online.js), übernommen in `anwenden()`
 - Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
 - Kellnern ist ein Merkspiel: Bestellung fünf Sekunden zu sehen, dann erst die Auswahl. Stimmt etwas nicht, bleibt das Richtige stehen und die Bestellung ist kurz noch einmal zu sehen. Punkt, sobald am Ende alles stimmt (höchstens `merkErlaubt` Fehler)
+- Merkspiele, Auswahl (31.12.): Servieren ist ein grüner Haken allein unten (`.servier`), nie zwischen den Speisen. Bilder auf der Tafel nur über `tafBild` zeichnen, ein frisches `img` ist beim Zeichnen noch leer. In Spielen darf `portraet` auch in der Brille rechnen
 - Arzt ist ein Merkspiel, Richtiges zählt in jeder Reihenfolge und nie als Fehler (31.12., streng nur mit `arztFolge` im Admin-Menü): Behandlungsplan fünf Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
 - Menü in festen Gruppen (31.12. gewünscht, vorher wirkte es zusammengewürfelt): Orte | Figur, Tiere, Freunde | Haus, Kiste | Shop | Mehr (`TABS`, `TABG`). Shop und Mehr haben Reiter (`sTab`, `mTab`), Orte sind sortiert (`ORTG`). Neues immer in die passende Gruppe, nichts doppelt. In der Brille (`drawPanel`): oben Ort, Sterne und feste Knöpfe, links die Bereiche, rechts der Inhalt. Ganze Sätze sind kleine Hinweise, keine Überschriften (`hinweis`). Der Test `menue` prüft Überdeckungen
 - Das Menü unten ist eingeklappt (`#menue`, `menuAuf()`, Admin: `menuZu`, `menuSek`) und erscheint nur bei Bedarf. Tests öffnen es vorher mit `#menue`
@@ -188,6 +191,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Nach einem Spiel landet man dort, wo man es gestartet hat (`spHer`)
 - Tierladen (29.12. gewünscht): sechs Abteilungen auf zwei Stockwerken, so voll wie der Supermarkt. Jede Tierart hat ein Gehege mit Preisschild und wird dort mit Sternen gekauft (`kaufen`), jedes Tier nur einmal. Das Tier im Gehege ist nur Bild, das gekaufte folgt gleich. Bei Rana gelandete Tiere holt man am selben Gehege zurück. Kratzbäume und Vogelkäfige stehen als Musterstücke da (`s.verkauf`), gekauft (`musterKaufen`) kommt ein eigenes Stück in den Rucksack. Der Vogel im Käfig ist kein Tier und kann nie heraus. Alle Packungen mit gleichem `futter` zählen als Vorrat, `alle` passt für jedes Tier. Rechts neben der Kasse frei lassen
 - Restaurant (29.12. gewählt): gemütliche Pizzeria, Ziegel, Bogenfenster, offene Küche mit langer Theke, Decke 4,3 hoch. Strandcafé: Pflanzencafé mit Glasdach, Glaswand zum Meer, Treppe und Empore über der Theke. Beide sind je ein Saal ohne Zwischenwand (`saal()`, `imSaal()`), die Kamera zeigt ihn ganz. Höhe eines Hauses immer über `hausH(k)`, nie `(maxF+1)*FH`. Vor der Treppe und hinter der Theke Platz lassen (`gastro` prüft die Wege)
+- Brille: Alles, was der Strahl trifft und was man auswählen kann, leuchtet mit Rand, dazu ein Punkt an der Spitze (31.12. gewünscht). Auf der Karte das ganze Gebäude (`l.tl`: sein Abschnitt im großen Netz), im Puppenhaus das Zimmer, im Laden das Regalfach. Hervorgehoben wird immer genau das, was der Zeigefinger auch auslöst (`zielVon`, `zielTafel`), in Spielen über `s.zielt(h)`. Neues Spiel mit Dingen zum Greifen: `s.zielt` setzen. Stärke und Punkt im Admin-Menü (`zielRand`, `zielPunkt`)
 - Kein Markierungskreis an Dingen, die man nicht bewegen kann (`fest`)
 - Wer auf einem Gegenstand sitzt, verschwindet nie mit ihm (`absteigen`)
 - Friseur ist ein Merkspiel wie Kellnern und Arzt, Wunschfrisur vier Sekunden zu sehen. Merkzeiten kurz halten, alle im Admin-Menü (`merkSek`, `arztSek`, `friseurSek`, `merkNoch`)

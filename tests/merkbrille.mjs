@@ -10,4 +10,12 @@ for(const[art,ort]of[['arzt','praxis'],['kellner','restaurant']]){
   const name=x=>art==='arzt'?KK.GEHT.arzt.find(a=>a[0]===x)[1]:KK.D[x].n,L=KK.L||(t=>t),r=[];
   for(const x of k.need)r.push(await beide(q=>q.l===L(name(x))));if(art==='kellner')r.push(await beide(q=>q.l===L('Servieren')));await w(300);const o=[r.every(Boolean),k.fehler,s.z,s.erg[0]];KK.spZu();await w(1200);return o},[art,ort]);
  pruefe('Brille '+art+': Zeigefinger und Griff zusammen, alles richtig, Punkt',z.join()==='true,0,1,true',z)}
+// Auswahl: jedes Bild ist da, auch gleich nach einer Auswahl. Servieren steht als Haken allein unten
+for(const[art,ort]of[['kellner','restaurant'],['friseur','friseur']]){
+ z=await E(async([art,ort])=>{KK.kostGeben(art);KK.goPlace(ort);KK.setMode('life');await w(1500);KK.blaseZu?.();for(let i=0;i<12&&!KK.spiel;i++){KK.miniSpiel(art);await w(900)}await bis(()=>KK.spiel?.k?.ph==='da');const s=KK.spiel,k=s.k;k.merk=.01;await bis(()=>k.merk<=0&&s.kn.length>1);if(art==='friseur'){s.waehl('waschen');await w(300)}
+  const F=KK.L('Fertig'),S=KK.L('Servieren'),wahl=()=>s.kn.filter(q=>q.l!==F&&q.l!==S),leer=()=>{const x=s.taf.material.map.image.getContext('2d');return wahl().filter(q=>{const d=x.getImageData(q.x+q.w/2-45,q.y+12,90,90).data,f=new Set;for(let i=0;i<d.length;i+=16)f.add(d[i]+'_'+d[i+1]+'_'+d[i+2]);return f.size<12}).map(q=>q.l)};
+  await bis(()=>wahl().length>2&&!leer().length,12000);const a=leer(),n=wahl().length;let b=[],u=true;if(art==='kellner'){for(const t of k.wahl.slice(0,2)){s.waehl(t);await w(500);b.push(...leer())}const q=s.kn.find(q=>q.l===S);u=!!q&&wahl().every(o=>o.y+o.h<=q.y)}
+  const r=[a,b,n>2,u];window.BILDDA=1;return r},[art,ort]);pruefe('Brille '+art+': alle Bilder in der Auswahl, Servieren allein unten',!z[0].length&&!z[1].length&&z[2]&&z[3],z);
+ if(process.env.BILD){const u=await E(()=>KK.spiel.taf.material.map.image.toDataURL());(await import('fs')).writeFileSync(process.env.BILD+'/tafel_'+art+'.png',Buffer.from(u.split(',')[1],'base64'))}
+ await E(async()=>{KK.spZu();await w(1200)})}
 await ende(b);
