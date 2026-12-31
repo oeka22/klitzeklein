@@ -1445,6 +1445,78 @@ Versuch es noch mal!|Try again!|Tekrar dene!|¡Inténtalo otra vez!|حاول م�
 Merk dir, was hilft!|Remember what helps!|Neyin iyi geldiğini aklında tut!|¡Recuerda qué ayuda!|تذكّر ما الذي يساعد!
 Fast! Schau noch mal.|Almost! Take another look.|Az kaldı! Bir daha bak.|¡Casi! Mira otra vez.|تقريبًا! انظر مرة أخرى.
 Was hilft?|What helps?|Ne iyi gelir?|¿Qué ayuda?|ما الذي يساعد؟
+Waschmittel|Laundry detergent|Deterjan|Detergente|مسحوق غسيل
+Klopapier|Toilet paper|Tuvalet kâğıdı|Papel higiénico|ورق حمام
+Seife|Soap|Sabun|Jabón|صابون
+Zahnpasta|Toothpaste|Diş macunu|Pasta de dientes|معجون أسنان
+Taschentücher|Tissues|Mendil|Pañuelos|مناديل
+Spülmittel|Washing-up liquid|Bulaşık sabunu|Lavavajillas|سائل الأطباق
+Schwämme|Sponges|Süngerler|Esponjas|إسفنج
+Buntstifte|Coloured pencils|Boya kalemleri|Lápices de colores|أقلام تلوين
+Malblock|Drawing pad|Resim defteri|Bloc de dibujo|دفتر رسم
+Kerzen|Candles|Mumlar|Velas|شموع
+Batterien|Batteries|Piller|Pilas|بطاريات
+Schreibwaren|Stationery|Kırtasiye|Papelería|قرطاسية
+Putzen und Waschen|Cleaning and laundry|Temizlik ve çamaşır|Limpieza y lavado|تنظيف وغسيل
+Papier|Paper|Kâğıt|Papel|ورق
+Haushalt|Household|Ev eşyaları|Hogar|لوازم المنزل
+Süßes und Schreibwaren|Sweets and stationery|Şekerleme ve kırtasiye|Dulces y papelería|حلويات وقرطاسية
+Haushalt und Pflege|Household and care|Ev ve bakım|Hogar y cuidado|المنزل والعناية
+Garage und Hundestaffel|Garage and dog unit|Garaj ve köpek birimi|Garaje y unidad canina|المرآب ووحدة الكلاب
+Zellen|Cells|Hücreler|Celdas|الزنزانات
+Leitstelle|Control room|Kontrol odası|Sala de control|غرفة التحكم
+Spurenlabor|Forensics lab|İz laboratuvarı|Laboratorio de pistas|مختبر الأدلة
+Hundestaffel|Dog unit|Köpek birimi|Unidad canina|وحدة الكلاب
+Fundbüro|Lost and found|Kayıp eşya|Objetos perdidos|المفقودات
+Beweise|Evidence|Kanıtlar|Pruebas|الأدلة
+Garage|Garage|Garaj|Garaje|المرآب
+Streifenwagen|Police car|Polis arabası|Coche patrulla|سيارة دورية
+Polizeimotorrad|Police motorbike|Polis motosikleti|Moto de policía|دراجة الشرطة
+Garagentor|Garage door|Garaj kapısı|Puerta del garaje|باب المرآب
+Werkzeugwand|Tool wall|Alet panosu|Panel de herramientas|لوحة الأدوات
+Reifenstapel|Stack of tyres|Lastik yığını|Pila de neumáticos|كومة إطارات
+Platz vom Polizeihund|Police dog's spot|Polis köpeğinin yeri|Sitio del perro policía|مكان كلب الشرطة
+Hürde|Hurdle|Engel|Valla|حاجز قفز
+Hundetunnel|Dog tunnel|Köpek tüneli|Túnel para perros|نفق الكلاب
+Polizeitresen|Police front desk|Polis bankosu|Mostrador de policía|مكتب استقبال الشرطة
+Wartebank|Waiting bench|Bekleme bankı|Banco de espera|مقعد انتظار
+Getränkeautomat|Drinks machine|İçecek otomatı|Máquina de bebidas|آلة مشروبات
+Steckbriefe|Wanted posters|Arananlar panosu|Carteles de búsqueda|ملصقات المطلوبين
+Polizeiwappen|Police badge sign|Polis arması|Escudo de policía|شعار الشرطة
+Stadtplan|City map|Şehir planı|Plano de la ciudad|خريطة المدينة
+Aktenschrank|Filing cabinet|Dosya dolabı|Archivador|خزانة ملفات
+Computer|Computer|Bilgisayar|Ordenador|حاسوب
+Zelle|Cell|Hücre|Celda|زنزانة
+Messwand für Fotos|Height wall for photos|Fotoğraf boy duvarı|Pared de medir para fotos|جدار قياس للصور
+Fotokamera|Photo camera|Fotoğraf makinesi|Cámara de fotos|كاميرا تصوير
+Schlüsselbrett|Key board|Anahtar panosu|Tablero de llaves|لوحة مفاتيح
+Fingerabdruck-Scanner|Fingerprint scanner|Parmak izi tarayıcı|Escáner de huellas|ماسح بصمات
+Funkpult|Radio desk|Telsiz masası|Mesa de radio|مكتب اللاسلكي
+Donut|Doughnut|Donut|Dónut|دونات
+Schachtel Donuts|Box of doughnuts|Donut kutusu|Caja de dónuts|علبة دونات
+Labortisch|Lab bench|Laboratuvar masası|Mesa de laboratorio|طاولة مختبر
+Ermittlungswand|Case board|Soruşturma panosu|Tablero del caso|لوحة التحقيق
+Beweisregal|Evidence shelf|Kanıt rafı|Estante de pruebas|رف الأدلة
+Tresor|Safe|Kasa dolabı|Caja fuerte|خزنة
+Spurentisch|Clue table|İz masası|Mesa de pistas|طاولة الأدلة
+Handschellen|Handcuffs|Kelepçe|Esposas|أصفاد
+Funkgerät|Walkie-talkie|Telsiz|Walkie-talkie|جهاز لاسلكي
+Polizeikelle|Police signal paddle|Polis işaret levhası|Paleta de policía|لوحة إيقاف الشرطة
+Dienstmarke|Police badge|Polis rozeti|Placa de policía|شارة الشرطة
+Beweistüte|Evidence bag|Kanıt torbası|Bolsa de pruebas|كيس أدلة
+Verkehrshütchen|Traffic cone|Trafik konisi|Cono de tráfico|قمع مروري
+Polizistin Nele|Officer Nele|Polis Nele|Agente Nele|الشرطية نيلي
+Hundeführer Rico|Dog handler Rico|Köpek eğitmeni Rico|Guía canino Rico|مدرب الكلاب ريكو
+Vera vom Labor|Vera from the lab|Laborant Vera|Vera del laboratorio|فيرا من المختبر
+Kuchendieb Lutz|Cake thief Lutz|Pasta hırsızı Lutz|Lutz, ladrón de tartas|لوتس لص الكعك
+Polizistin|Police officer|Polis|Policía|شرطية
+Hundeführer|Dog handler|Köpek eğitmeni|Guía canino|مدرب كلاب
+sichert Spuren|secures evidence|iz topluyor|recoge pistas|تجمع الأدلة
+hat Kuchen stibitzt|pinched some cake|pasta aşırdı|birló un pastel|سرق كعكة
+Lagebild|Situation screens|Durum ekranları|Pantallas de situación|شاشات الموقف
+Wanduhr|Wall clock|Duvar saati|Reloj de pared|ساعة حائط
+Ausrüstungsregal|Gear shelf|Ekipman rafı|Estante de equipo|رف المعدات
+Lehrtafel Spuren|Clue chart|İz tablosu|Lámina de huellas|لوحة الآثار
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

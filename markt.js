@@ -12,13 +12,27 @@ const PACK={muesli:['Müsli','Müsli','#8a4fb3','#ffe7f3','ring',.17,.24,.08],nu
  tkpizza:['Tiefkühlpizza','Pizza','#b7312c','#ffe6b0','pizza',.2,.2,.05],eisbox:['Eispackung','Eis','#e76a9c','#fff2f7','eis',.18,.16,.11],
  bonbons:['Bonbons','Bonbons','#d8325f','#fff0c9','bonbon',.14,.18,.05],gummitiere:['Fruchtgummi','Fruchtgummi','#2f9e8a','#fff7d6','gummi',.14,.18,.05],kaugummi:['Kaugummi','Kaugummi','#3b6fd1','#e4fbff','streifen',.13,.14,.05],
  popcorn:['Popcorn','Popcorn','#c62f38','#fff6dd','popcorn',.17,.22,.09],nuesse:['Nüsse','Nüsse','#7a4a24','#ffe6bd','nuss',.15,.19,.06],riegel:['Müsliriegel','Riegel','#e0862a','#fff1d2','riegel',.15,.15,.07],honig:['Honig','Honig','#e8a31c','#fff3c4','wabe',.12,.16,.09],
+ /* Haushalt: nichts zu essen (OHNE) */
+ waschmittel:['Waschmittel','Waschmittel','#2f7fd0','#e6f6ff','blasen',.17,.23,.1],klopapier:['Klopapier','Klopapier','#5f9fc9','#ffffff','rolle',.22,.24,.13],seife:['Seife','Seife','#3fa7a0','#f1fffb','stueck',.14,.1,.07],zahnpasta:['Zahnpasta','Zahnpasta','#d8325f','#fff4f8','tube',.2,.1,.06],taschentuch:['Taschentücher','Taschentücher','#7a5fb0','#f6f0ff','tuch',.18,.13,.1],pflasterbox:['Pflaster','Pflaster','#d98a50','#fff3e2','pflast',.14,.14,.05],
+ spuelmittel:['Spülmittel','Spülmittel','#3f9a5a','#efffe6','blasen',.12,.22,.07],schwaemme:['Schwämme','Schwämme','#e0a51f','#fffbe0','schwamm',.17,.16,.09],buntstifte:['Buntstifte','Buntstifte','#e0582a','#fff6dd','stifte',.17,.2,.04],malblock:['Malblock','Malblock','#3b7fd0','#ffffff','malbl',.18,.23,.03],kerzen:['Kerzen','Kerzen','#b03a4a','#fff0d9','kerze',.14,.18,.07],batterien:['Batterien','Batterien','#2b3550','#e8eef8','batt',.12,.15,.04],
  /* Tierladen: der letzte Eintrag nennt das Futter */
  futter_fleisch:['Fleischfutter','Fleisch','#c9402e','#ffe9d6','tierk',.18,.25,.1,'fleisch'],trockenhund:['Hundefutter','Hund','#f0b51f','#fff6dd','hundk',.2,.29,.11,'fleisch'],trockenkatz:['Katzenfutter','Katze','#3b7fd0','#e4f4ff','katzk',.17,.24,.09,'fleisch'],
  futter_gruen:['Grünfutter','Grünes','#4a9f4a','#efffe0','hasek',.17,.23,.09,'gruen'],heu:['Heu','Heu','#8f9f3f','#fffbe0','heu',.22,.24,.13,'gruen'],futter_koerner:['Körnerfutter','Körner','#e07f2a','#fff3d0','vogelk',.16,.22,.08,'koerner'],
  futter_zauber:['Zauberfutter','Zauber','#7a4fc0','#f3e8ff','sternk',.16,.23,.09,'zauber'],leckerli:['Leckerli','Leckerli','#c2417c','#fff0f6','knoch',.14,.18,.06,'alle']};
-const PT=Object.keys(PACK),KANTE=256,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=KANTE*4;cv.height=KANTE*8;
+const OHNE=['waschmittel','klopapier','seife','zahnpasta','taschentuch','pflasterbox','spuelmittel','schwaemme','buntstifte','malblock','kerzen','batterien'],PT=Object.keys(PACK),ZEILEN=Math.ceil(PT.length/4),KANTE=256,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=KANTE*4;cv.height=KANTE*ZEILEN;
 const kreis=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()},oval=(x,y,a,b,r,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,r,0,7);g.fill()};
-const BILD={ring:h=>{for(const[a,b]of[[90,180],[150,165],[122,215],[180,212]]){kreis(a,b,24,'#d98a1f');kreis(a,b,9,h)}},
+const BILD={blasen:()=>{for(const[a,b,r]of[[88,186,24],[132,170,18],[166,196,28],[118,214,15],[74,218,10],[194,166,10]]){kreis(a,b,r,'#8fd3f0');kreis(a,b,r-5,'#d8f3ff');kreis(a-r*.3,b-r*.3,r*.22,'#fff')}},
+ rolle:()=>{for(const[a,b]of[[88,196],[168,196],[128,166]]){oval(a,b,34,30,0,'#cfdbe6');oval(a,b,30,26,0,'#fff');oval(a,b,11,10,0,'#b9a183')}},
+ stueck:()=>{oval(128,196,62,34,0,'#7fd0c4');oval(128,190,58,30,0,'#b8efe4');for(const[a,b,r]of[[80,160,11],[178,158,14],[196,184,8]])kreis(a,b,r,'#cfeefa')},
+ tube:()=>{g.fillStyle='#d8325f';g.beginPath();g.moveTo(60,172);g.lineTo(150,162);g.lineTo(150,216);g.lineTo(60,206);g.fill();g.fillStyle='#fff';g.fillRect(150,174,20,30);for(const[c,y]of[['#e23b58',182],['#ffffff',189],['#3aa3d8',196]]){g.fillStyle=c;g.fillRect(172,y,36,7)}},
+ tuch:()=>{g.fillStyle='#9f86d0';g.beginPath();g.roundRect(66,184,124,46,8);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(96,190);g.lineTo(110,146);g.lineTo(130,164);g.lineTo(150,142);g.lineTo(162,190);g.fill()},
+ pflast:()=>{for(const r of[-.6,.6]){g.save();g.translate(128,190);g.rotate(r);g.fillStyle='#e8b080';g.beginPath();g.roundRect(-62,-17,124,34,17);g.fill();g.fillStyle='#f8dcc0';g.fillRect(-18,-17,36,34);g.restore()}},
+ schwamm:()=>{for(const[y,c]of[[158,'#ffd84a'],[196,'#ff9fb6']]){g.fillStyle=c;g.beginPath();g.roundRect(72,y,112,32,8);g.fill();g.fillStyle='#4a9f5a';g.fillRect(72,y,112,9);for(let j=0;j<6;j++)kreis(84+j*18,y+19+(j%2)*5,4,'#00000022')}},
+ stifte:()=>{['#e2375f','#f4a21c','#ffd84a','#46b04a','#3aa3d8','#8a5fd0'].forEach((c,j)=>{const a=68+j*21;g.fillStyle=c;g.fillRect(a,176,17,56);g.fillStyle='#f3d9b0';g.beginPath();g.moveTo(a,176);g.lineTo(a+8.5,150);g.lineTo(a+17,176);g.fill();kreis(a+8.5,155,4,c)})},
+ malbl:()=>{g.fillStyle='#dfe8f2';g.fillRect(70,150,116,82);g.fillStyle='#7cc06a';g.fillRect(70,208,116,24);kreis(162,170,12,'#ffd84a');g.fillStyle='#e0583f';g.fillRect(96,186,36,30);g.beginPath();g.moveTo(90,188);g.lineTo(114,164);g.lineTo(138,188);g.fill()},
+ kerze:()=>{for(const[a,h,c]of[[86,46,'#d8325f'],[128,62,'#f0a03a'],[170,40,'#3f8f86']]){g.fillStyle=c;g.fillRect(a-12,232-h,24,h);oval(a,232-h-14,7,13,0,'#ffb52e');oval(a,232-h-11,3,7,0,'#fff3b0')}},
+ batt:()=>{for(const a of[92,142]){g.fillStyle='#2b3550';g.fillRect(a-2,162,32,68);g.fillStyle='#f0a03a';g.fillRect(a-2,162,32,20);g.fillStyle='#c3cbd6';g.fillRect(a+7,154,14,8)}},
+ ring:h=>{for(const[a,b]of[[90,180],[150,165],[122,215],[180,212]]){kreis(a,b,24,'#d98a1f');kreis(a,b,9,h)}},
  welle:()=>{g.strokeStyle='#d9a21f';g.lineWidth=10;for(let j=0;j<5;j++){g.beginPath();for(let q=0;q<9;q++)g.lineTo(60+q*17,160+j*16+(q%2)*10);g.stroke()}},
  keks:()=>{for(const[a,b]of[[92,190],[164,182]]){kreis(a,b,34,'#c98a48');for(const[u,v]of[[-12,-8],[10,-14],[4,12],[-14,14],[18,6]])kreis(a+u,b+v,6,'#5a3018')}},
  korn:()=>{for(let j=0;j<7;j++)oval(128+(j%2?20:-20),152+j*12,17,8,j%2?-.6:.6,'#d9b45a')},
@@ -49,7 +63,7 @@ const BILD={ring:h=>{for(const[a,b]of[[90,180],[150,165],[122,215],[180,212]]){k
 const passt=(q,t,b,s,f='Grandstander,"Baloo Bhaijaan 2",sans-serif')=>{do q.font=`800 ${s}px ${f}`;while(q.measureText(t).width>b&&--s>12)};
 const tex=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=klein?2:8;return t},packT=tex(cv),packM=new T.MeshLambertMaterial({map:packT,emissive:'#ffffff',emissiveMap:packT,emissiveIntensity:.38});
 /* Preisschilder: eine Zelle je Ware, immer der Preis aus der Verwaltung */
-const PRW=[],pc=document.createElement('canvas'),pq=pc.getContext('2d');pc.width=512;pc.height=768;const preisT=tex(pc),preisM=new T.MeshBasicMaterial({map:preisT}),pZelle=t=>{let i=PRW.indexOf(t);if(i<0)i=PRW.push(t)-1;return[i%8/8,1-((i>>3)+1)/12,(i%8+1)/8,1-(i>>3)/12]},pUv=t=>{const i=PT.indexOf(t);return[i%4/4+.002,1-((i>>2)+1)/8+.001,(i%4+1)/4-.002,1-(i>>2)/8-.001]};
+const PRW=[],pc=document.createElement('canvas'),pq=pc.getContext('2d');pc.width=512;pc.height=768;const preisT=tex(pc),preisM=new T.MeshBasicMaterial({map:preisT}),pZelle=t=>{let i=PRW.indexOf(t);if(i<0)i=PRW.push(t)-1;return[i%8/8,1-((i>>3)+1)/12,(i%8+1)/8,1-(i>>3)/12]},pUv=t=>{const i=PT.indexOf(t);return[i%4/4+.002,1-((i>>2)+1)/ZEILEN+.001,(i%4+1)/4-.002,1-(i>>2)/ZEILEN-.001]};
 const schilder=[];let stand='';
 /* Bilder der echten Tiere, kommen kurz nach dem Start */const TB={},tier=(k,x,y,w)=>{if(!TB[k])return false;g.drawImage(TB[k],x-w/2,y-w/2,w,w);return true},tierBilder=l=>{Object.assign(TB,l);stand='';malen()};
 function malen(){const k=L('Kasse')+'|'+PRW.map(preis).join()+'|'+schilder.length;if(k===stand)return;stand=k;drucken();
@@ -72,7 +86,7 @@ class Bilder{p=[];n=[];u=[];x=[];add(x,y,z,w,h,[a,b,c,d],liegt){const k=this.p.l
  mesh(m){const q=new T.BufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute(this.p,3));q.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));q.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));q.setIndex(this.x);return new T.Mesh(q,m)}}
 /* ---- Waren ---- */
 const ESS={food:1,hold:1};
-for(const t of PT){const[n,,c,,,w,h,d,fu]=PACK[t];def(t,n,D[t]?.cat??'-',{...(fu?{futter:fu,hold:1}:ESS),b:()=>grp(mb().box(w,h,d,c,0,0,0,{q:.008,art:0}).mesh(),still(new Bilder().add(0,.004,d/2+.002,w*.95,h*.96,pUv(t)).mesh(packM)))})}
+for(const t of PT){const[n,,c,,,w,h,d,fu]=PACK[t];def(t,n,D[t]?.cat??'-',{...(OHNE.includes(t)?{hold:1}:fu?{futter:fu,hold:1}:ESS),b:()=>grp(mb().box(w,h,d,c,0,0,0,{q:.008,art:0}).mesh(),still(new Bilder().add(0,.004,d/2+.002,w*.95,h*.96,pUv(t)).mesh(packM)))})}
 const flasche=(m,x,y,z,c,k,s=1)=>m.cyl(.04*s,.042*s,.15*s,c,x,y,z,{n:klein?8:12,art:0}).cyl(.016*s,.04*s,.05*s,c,x,y+.15*s,z,{n:klein?8:12,art:0}).cyl(.018*s,.018*s,.025*s,k,x,y+.2*s,z,{n:8,art:0}).cyl(.0425*s,.0432*s,.06*s,C.white,x,y+.05*s,z,{n:klein?8:12,art:0});
 const dose=(m,x,y,z,c)=>m.cyl(.045,.045,.12,c,x,y,z,{n:klein?8:14,art:0}).cyl(.046,.046,.012,'#d8dee3',x,y+.11,z,{n:klein?8:14,art:0}).cyl(.0462,.0462,.045,C.white,x,y+.038,z,{n:klein?8:14,art:0});
 def('limo','Limonade','-',{drink:1,hold:1,b:()=>grp(flasche(mb(),0,0,0,'#d23b2f',C.white,1.05).mesh())});
@@ -145,7 +159,17 @@ regal('regal5','Warenregal',2.05,[['kakaodose','teebox','mehl'],['muesli','riege
 regal('regal6','Warenregal',2.05,[['chips','popcorn','chips'],['nuesse','kekspack','popcorn'],['schokolade','riegel','schokolade'],['gummitiere','bonbons','gummitiere'],['bonbons','kaugummi','nuesse']],'#c2417c',.36,{tiefe:.34,kopf:'Süßes und Knabbereien'});
 regal('regal7','Warenregal',1.75,[['tomatendose','maisdose'],['nudeln','reis'],['mehl','nudeln'],['maisdose','tomatendose'],['reis','mehl']],'#3f8f86',.36,{tiefe:.32,kopf:'Vorrat'});
 regal('regal8','Warenregal',1.75,[['milch','saft'],['milch','joghurt'],['kaese','wurst'],['joghurt','kaese'],['ei','joghurt']],'#4d79c9',.36,{tiefe:.34,kopf:'Milch und Käse'});
-regal('regal9','Warenregal',2,[['kakaodose','teebox','honig'],['riegel','kaugummi','bonbons'],['honig','nuesse','schokolade'],['popcorn','kekspack','teebox']],'#d9951c',.42,{tiefe:.32});
+regal('regal9','Warenregal',1.5,[['kakaodose','honig'],['riegel','schokolade'],['kekspack','teebox']],'#d9951c',.34,{tiefe:.36});
+/* Zweiter Umbau (31.12.): zwei Stockwerke. Niedrige Regale für unter die Treppe, dazu Schreibwaren und Haushalt */
+const HB='#5f7fae',HG='#3f8f86';
+regal('regal10','Warenregal',1.2,[['taschentuch','pflasterbox'],['batterien','kerzen'],['riegel','kaugummi']],'#d9951c',.36,{tiefe:.36});
+regal('regal11','Warenregal',.9,[['limo','wasserfl'],['saft','limo']],'#d9951c',.34,{tiefe:.36});
+regal('regal12','Warenregal',1.3,[['chips','popcorn'],['bonbons','kaugummi'],['batterien','riegel'],['pflasterbox','gummitiere'],['nuesse','taschentuch']],'#d9951c',.36,{tiefe:.3,kopf:'Kleinigkeiten'});
+regal('regal13','Warenregal',1.3,[['malblock','buntstifte'],['buntstifte','kerzen'],['malblock','batterien'],['kerzen','buntstifte'],['buntstifte','malblock']],'#7a5fb0',.36,{tiefe:.3,kopf:'Schreibwaren'});
+regal('regal14','Warenregal',2.05,[['waschmittel','spuelmittel','waschmittel'],['schwaemme','spuelmittel','schwaemme'],['waschmittel','klopapier','waschmittel'],['spuelmittel','schwaemme','spuelmittel'],['klopapier','waschmittel','klopapier']],HB,.36,{kopf:'Putzen und Waschen'});
+regal('regal15','Warenregal',2.05,[['seife','zahnpasta','seife'],['taschentuch','pflasterbox','taschentuch'],['zahnpasta','seife','zahnpasta'],['pflasterbox','taschentuch','seife'],['taschentuch','zahnpasta','pflasterbox']],'#c2417c',.36,{kopf:'Pflege'});
+regal('regal16','Warenregal',2.05,[['klopapier','klopapier','klopapier'],['taschentuch','malblock','taschentuch'],['klopapier','taschentuch','klopapier'],['pflasterbox','taschentuch','seife'],['taschentuch','klopapier','taschentuch']],HG,.36,{tiefe:.34,kopf:'Papier'});
+regal('regal17','Warenregal',2.05,[['kerzen','batterien','kerzen'],['malblock','buntstifte','malblock'],['batterien','kerzen','batterien'],['buntstifte','malblock','buntstifte'],['kerzen','schwaemme','kerzen']],'#7a5fb0',.36,{tiefe:.34,kopf:'Haushalt'});
 /* Getränkekisten, übereinander gestapelt */
 auslage('kistenstapel','Getränkekisten',f=>{const m=mb(),v=mb(),pr=new Bilder,F=[['limo','#c9402e'],['wasserfl','#2f7fc0'],['saft','#e0862a'],['wasserfl','#3f9a5a']],b=.44;F.forEach(([t,c],i)=>{const x=(i-1.5)*b,n=[3,4,3,2][i];for(let j=0;j<n;j++){const y=j*.29;m.box(b-.02,.27,.36,c,x,y,0,{q:.012,art:0}).box(b-.15,.06,.01,shade(c,.45),x,y+.17,.18,{flat:1,art:0}).box(b-.12,.09,.012,'#fff',x,y+.04,.178,{flat:1,art:0})}
  for(let a=0;a<4;a++)for(let q=0;q<3;q++)flasche(v,x-.14+a*.094,(n-1)*.29+.13,-.11+q*.11,t==='limo'?'#d23b2f':t==='saft'?'#f2a12a':'#6fc3ea',C.white,1);pr.add(x,(n-1)*.29+.05,.19,.1,.09,pZelle(t));f.push([t,x,(n-1)*.29+.13,.05,b/2,.17,.3])});const g=grp(m.mesh(),still(v.mesh()),still(pr.mesh(preisM))),q=tafel(1.7,.22,'Getränke','#2f7fc0');q.position.set(0,1.95,-.16);g.add(q);return g});
@@ -178,15 +202,22 @@ malen();document.fonts?.ready?.then(()=>{stand='';malen()});
 /* Welches Fach liegt an diesem Punkt? p im Raum des Möbels */
 const MITTIG=['obstregal','eistruhe','kistenstapel','blumenstand','suessstand','wuehlkorb'];
 const fachBei=(t,p)=>{let b=null,e=1.12;for(const q of D[t]?.fach??[]){const d=Math.max(Math.abs(p.x-q[1])/q[4],Math.abs(p.y-(MITTIG.includes(t)?q[2]:q[2]+q[5]-.03))/q[5],Math.abs(p.z-q[3])/(q[6]+.12));if(d<e){e=d;b=q}}return b};
-/* Räume: Obst und Gemüse, Lebensmittel, Kühlung, Kasse */
+/* Aktion im Haushalt: ein Turm Klopapier mit Waschmittel daneben */
+auslage('palette2','Aktionspalette',f=>{const m=mb(),v=mb(),l=new Bilder,pr=new Bilder;for(const z of[-.26,0,.26])m.box(1.1,.05,.12,C.wood,0,.07,z,{flat:1});for(const x of[-.46,0,.46])m.box(.08,.07,.64,C.woodD,x,0,0,{flat:1});
+ for(let j=0;j<4;j++){const b=[.68,.68,.46,.24][j];fuellen(v,l,j===2?f:[],'klopapier',-.2-b/2,-.2+b/2,.12+j*.245,.24-j*.05,.13);if(!klein)for(let i=0;i<Math.floor(b/.226);i++)v.box(.22,.24,.2,PACK.klopapier[2],-.2-b/2+.113+i*.228,.12+j*.245,-.06,{flat:1,art:0})}
+ for(let j=0;j<3;j++)fuellen(v,l,j===1?f:[],'waschmittel',.2,.5,.12+j*.235,.2,.11);pr.add(-.2,.02,.33,.13,.12,pZelle('klopapier')).add(.35,.02,.33,.13,.12,pZelle('waschmittel'));m.cyl(.012,.012,.45,'#8894a8',.3,.85,-.2,{n:6,art:0});const g=grp(m.mesh(),still(v.mesh()),still(l.mesh(packM)),still(pr.mesh(preisM))),q=tafel(.7,.2,'Angebot','#d8322f');q.position.set(.3,1.22,-.19);g.add(q);return g});
+/* Räume. Unten Obst und Gemüse, Kasse, Kühlung, oben Lebensmittel, Süßes und Schreibwaren, Haushalt. stiege wie im Tierladen: Treppe an der Rückwand,
+   Treppenfuß rechts und Treppenende links bleiben frei */
 const schild=(k,c)=>['marktschild',0,2.2,.75,0,{s:{k,c}}];
 /* Seitenregale: links an der Wand (l) schaut es nach rechts, rechts (r) nach links */
 const WL=H,WR=-H;
 const RAUM={obst:{n:'Obst und Gemüse',w:7,b:0,pur:1,win:[],seed:[['obstregal',-.25,0,-1.75,0],['brotregal',-2.24,0,.05,WL],['blumenstand',2.02,0,-.75,WR],['pflanze',-2.15,0,1.8,0],schild('Obst und Gemüse','#4f9f4b')]},
- waren:{n:'Lebensmittel',w:6,b:7,pur:1,win:[],seed:[['regal1',-1.08,0,-2.1,0],['regal2',1.08,0,-2.1,0],['regal5',-2.26,0,-.68,WL],['regal6',2.26,0,-.68,WR],['regal3',0,0,-.35,0],['wuehlkorb',-1.25,0,-.25,0],['palette',1.3,0,-.3,0],schild('Lebensmittel',ROT)]},
+ waren:{n:'Lebensmittel',w:6,b:7,pur:1,win:[],seed:[['regal1',-1.08,0,-2.1,0],['regal2',1.08,0,-2.1,0],['regal5',-2.26,0,-.68,WL],['regal7',2.29,0,-.65,WR],['regal9',0,0,-.3,0],['wuehlkorb',-1.35,0,-.25,0],['palette',1.42,0,-.3,0],schild('Lebensmittel',ROT)]},
  kuehl:{n:'Kühlung',w:12,b:14,pur:1,win:[],seed:[['kuehlwand',0,0,-1.95,0],['regal8',-2.26,0,-.5,WL],['kistenstapel',2.24,0,-.5,WR],['eistruhe',.1,0,-.2,0],schild('Kühl und gefroren','#4d79c9')]},
- kassen:{n:'Kassenbereich',w:6,b:7,pur:1,win:[],seed:[['regal9',-1.1,0,-2.16,0],['regal4',1.05,0,-2.1,0],['regal7',-2.29,0,-.65,WL],['heftregal',2.24,0,-.85,WR],['band',-1.25,0,-.6,0],['kassentisch',-.1,0,-.6,0,{c:[['kasse',0,.72,0,0]]}],['suessstand',1.12,0,.15,0],['kartenstand',2.02,0,.42,0],['bank',2.1,0,1.62,-H],schild('Kasse','#d9951c')]}};
-const MOEBEL=['regal1','regal2','regal3','regal4','regal5','regal6','regal7','regal8','regal9','brotregal','obstregal','kuehlwand','eistruhe','kistenstapel','blumenstand','suessstand','kartenstand','heftregal','palette','wuehlkorb'];
+ kassen:{n:'Kassenbereich',w:6,b:7,pur:1,stiege:1,win:[],seed:[['regal10',-1.27,0,-1.92,0],['regal11',-.14,0,-1.92,0],['regal12',2.3,0,-.36,WR],['heftregal',-2.24,0,-.6,WL],['band',-1.05,0,0,0],['kassentisch',.1,0,0,0,{c:[['kasse',0,.72,0,0]]}],['bank',2.1,0,1.62,-H],['pflanze',-2.12,0,1.95,0],schild('Kasse','#d9951c')]},
+ suess:{n:'Süßes und Schreibwaren',w:5,b:7,pur:1,stiege:1,win:[],seed:[['regal6',2.26,0,-.62,WR],['regal13',-2.3,0,-.3,WL],['suessstand',-1.05,0,-.5,0],['regal4',0,0,-.72,0],['regal3',1.33,0,-.72,0],['kartenstand',1.95,0,1.1,0],['bank',-2.1,0,1.62,H],schild('Süßes und Schreibwaren','#c2417c')]},
+ haushalt:{n:'Haushalt und Pflege',w:3,b:3,pur:1,win:[],seed:[['regal14',-1.08,0,-2.1,0],['regal15',1.08,0,-2.1,0],['regal16',-2.26,0,-.68,WL],['regal17',2.26,0,-.68,WR],['palette2',-.3,0,-.3,0],['pflanze',1.35,0,-.3,0],schild('Haushalt und Pflege','#5f7fae')]}};
+const MOEBEL=['regal1','regal2','regal3','regal4','regal5','regal6','regal7','regal8','regal9','regal10','regal11','regal12','regal13','regal14','regal15','regal16','regal17','brotregal','obstregal','kuehlwand','eistruhe','kistenstapel','blumenstand','suessstand','kartenstand','heftregal','palette','palette2','wuehlkorb'];
 /* Muss einmal gebaut sein, damit die Fächer bekannt sind */
 for(const t of MOEBEL)if(!D[t].fach.length)D[t].b({type:t,s:{}});
 return{bau:{regal,auslage,tafel,Bilder,pZelle,preisM,packM,pUv,PACK,fuellen,still,noRay,glasM,tex,passt,schild,WL,WR,MITTIG},fachBei,MITTIG,MOEBEL,marktMalen:malen,tierBilder,RAUM,PACK,OBST,NEUWARE:[...PT.filter(t=>t!=='nudeln'),'limo','wasserfl','maisdose','tomatendose','zitrone','avocado','gurke','pflaume','kohl','paprika','aubergine','melone','broetchen','croissant','brezel','lolli','postkarte','zeitschrift','strauss']}}
