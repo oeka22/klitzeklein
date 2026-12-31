@@ -47,6 +47,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Aufstellen der Welt in der Brille, Konfetti, Schnee | `aufstellen storestart vr` |
 | Ansicht, Knopfleiste, Ablegen in der Brille | `brillensicht vr greifen aufstellen tragen markt karte` |
+| Menü, Reiter, Menütafel | `menue tafel seite tiermenue sprachen vr` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
@@ -139,6 +140,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Tafel und Staffelei: wirklich malen (`malSpiel`), Herauszoomen zeigt das Bild. Es liegt als `s.bild` am Ding
 - Kellnern ist ein Merkspiel: Bestellung fünf Sekunden zu sehen, dann erst die Auswahl, Punkt nur wenn alles stimmt
 - Arzt ist ein Merkspiel mit Reihenfolge: Behandlungsplan fünf Sekunden zu sehen, dann aus dem Kopf. Nach zwei Fehlern kurz noch einmal
+- Menü in festen Gruppen (31.12. gewünscht, vorher wirkte es zusammengewürfelt): Orte | Figur, Tiere, Freunde | Haus, Kiste | Shop | Mehr (`TABS`, `TABG`). Shop und Mehr haben Reiter (`sTab`, `mTab`), Orte sind sortiert (`ORTG`). Neues immer in die passende Gruppe, nichts doppelt. In der Brille (`drawPanel`): oben Ort, Sterne und feste Knöpfe, links die Bereiche, rechts der Inhalt. Ganze Sätze sind kleine Hinweise, keine Überschriften (`hinweis`). Der Test `menue` prüft Überdeckungen
 - Das Menü unten ist eingeklappt (`#menue`, `menuAuf()`, Admin: `menuZu`, `menuSek`) und erscheint nur bei Bedarf. Tests öffnen es vorher mit `#menue`
 - Beim Gestalten einer Figur zählt das eigene Gesicht, nie das eingestellte Gefühl (`ohneGefuehl`), sonst sehen alle Gesichter und Münder gleich aus
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts

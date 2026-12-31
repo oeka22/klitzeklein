@@ -40,12 +40,12 @@ if(!i){await W(1200);const z=await E(()=>[KK.focusRaum?.(),F('kuehlschrank').s.o
 // Tafel: als eigene Figur hinein
 await E(()=>KK.leiste.children[2].userData.f());await W(700);
 const press=l=>E(l=>{const b=KK.pbtn.find(b=>b.k.startsWith(l));if(!b)return'fehlt '+l;const v=KK.panel.localToWorld(new V3(((b.x+b.w/2)/896-.5)*.56,(.5-(b.y+32)/992)*.62,0));aimAt(v);return 1},l);
-T('Tafel',await press('Als Liya rein'));await W(900);await trig(1);await W(500);await trig(0);await W(2500);
+await E(()=>KK.leiste.children[1].userData.f());await W(2500);
 T('lebensgross',await E(()=>[KK.mode,KK.rig.scale.x,KK.wp(KK.R.xr.getCamera()).toArray()]));await E(()=>dev.quaternion.set(0,.35,0,.94));await W(700);await E(()=>dev.quaternion.set(0,0,0,1));await W(500);
 await E(()=>{KK.C2.sprung=true;KK.panel.visible=false;});for(const[x,z]of[[-4.2,1.2],[-4,2],[-6.6,2],[-3.6,1.6],[-5.2,2.1],[-6.8,1.4]]){await E(([x,z])=>{window.ZP=[x,z];aimAt(new V3(x,.1,z))},[x,z]);await W(700);if(await E(()=>{const t=KK.hands.find(h=>h.src?.handedness==='right').target();return t&&!t.it&&t.p.y<.15}))break}const ziel=await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right'),t=h.target();return[!!h.onPanel(),t?.it?.type,t?.p,t?.near]});/* direkt auslösen: das Testbild läuft zu langsam für einen kurzen Druck */await E(()=>{const h=KK.hands.find(h=>h.src?.handedness==='right');KK.leiste.visible=false;h.down();h.up()});await W(3500);
 T('teleport',await E(()=>{const c=KK.wp(KK.R.xr.getCamera());return{weg:Math.hypot(c.x-ZP[0],c.z-ZP[1]),c:c.toArray(),ZP}}));
 // Welt ziehen im Puppenhausmodus + Handtracking
-T('zurueck',await (await E(()=>{KK.panel.visible=true}),await press('Zum Puppenhaus')));await W(900);await trig(1);await W(400);await trig(0);await W(2500);
+await E(()=>KK.leiste.children[1].userData.f());await W(2500);await E(()=>{KK.panel.visible=true;KK.openSheet('orte')});await W(500);
 T('klein',await E(()=>[KK.mode,KK.rig.scale.x]));
 // Rückgängig über die Tafel, danach im Editor bis "Neue Figur" blättern
 {const n=await E(()=>KK.hist.length);T2('Tafel: Rückgängig',await press('Rückgängig'));await W(900);await trig(1);await W(400);await trig(0);await W(900);pruefe('VR: Rückgängig',n-1===await E(()=>KK.hist.length),n)}

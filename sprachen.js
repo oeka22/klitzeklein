@@ -1433,6 +1433,12 @@ Brille aus|Headset view off|Gözlük kapalı|Visión VR no|إيقاف النظا
 Menü|Menu|Menü|Menú|القائمة
 Karten-Auswahl|Choose a map|Harita seçimi|Elegir mapa|اختيار الخريطة
 Freischalten|Unlock|Kilidi aç|Desbloquear|فتح
+Neues|New|Yeni|Novedades|جديد
+Spielstand|Saved game|Kayıt|Partida|حفظ اللعبة
+Ansicht|View|Görünüm|Vista|العرض
+Dein Zuhause|Your home|Evin|Tu casa|بيتك
+Läden und Essen|Shops and food|Dükkânlar ve yemek|Tiendas y comida|المتاجر والطعام
+In der Stadt|In town|Şehirde|En la ciudad|في المدينة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
