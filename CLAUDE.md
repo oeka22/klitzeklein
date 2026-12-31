@@ -46,6 +46,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Restaurant, Strandcafé, Säle (`offen`, `hoch`) | `gastro rollen aufgaben welt bucht karte laden` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
 | Aufstellen der Welt in der Brille, Konfetti, Schnee | `aufstellen storestart vr` |
+| Ansicht, Knopfleiste, Ablegen in der Brille | `brillensicht vr greifen aufstellen tragen markt karte` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
@@ -113,6 +114,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Bahnen: Verlauf in `BAHN` (bahnen.js), gebaut von `bahnBau`, Aussuchen und Fahrstuhl in `bahnSpiel` im echten Ort (`s.S===S`, deshalb räumt `spAus` dort nichts weg). Gefahren wird auf der langen, breiten Strecke `KURS` in eigener Landschaft (`bahnWelt`). Fahrstühle in `LIFT`. Zwischen zwei Lagen mindestens 0,8 Abstand lassen, nichts darf in eine Fahrbahn ragen (der Test prüft das)
 - Weite Landschaften (`spWelt`, `weltRand`): In der Brille gilt die Sichtweite (`cam.far`) in echten Metern, mal `rig.scale`. Sie muss bis zum Himmel reichen, sonst klafft ein Loch
 - Punktwolken (`T.Points`: Konfetti, Schnee, Glühwürmchen) immer mit `punkte(o)` anmelden, Größe in `userData.g`. Ihre Größe zählt in der Brille in echten Metern, ohne Umrechnung werden sie dort riesig und verdecken alles
+- Kartenbilder der Karten-Auswahl in der Brille liegen fertig in `symbol/karte-….jpg`. Nach Änderungen an einer Landkarte neu machen: `ECHT=1 node werkzeug/kartenbild.mjs`
 - `cam.near` zählt in der Brille in echten Metern und wird in `step` bei jedem Bild festgehalten. Die echte Brille braucht beim Start lange, dabei stellte `sichtfeld` die Nahgrenze auf mehrere Meter und die ganze Welt vor dem Spieler war weg (31.12.)
 - In der Brille stellt `xrStart` die Welt erst auf, wenn die Kopfhöhe bekannt und ruhig ist, `xrWacht` stellt sie neu auf, wenn die Höhe springt oder sie über Augenhöhe hängt. Nie direkt nach dem Start der Sitzung `placeRig()` rufen
 - Tragen: Plätze `hand` (rechts) und `hand2` (links), Haltung nach Größe in `griff()` (Puppe) und `handZeig()` (Figurensicht, Brille). `ROLLT` nennt, was man schiebt oder am Band zieht (`schubAn`, `schubTick`)
@@ -140,7 +142,10 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Das Menü unten ist eingeklappt (`#menue`, `menuAuf()`, Admin: `menuZu`, `menuSek`) und erscheint nur bei Bedarf. Tests öffnen es vorher mit `#menue`
 - Beim Gestalten einer Figur zählt das eigene Gesicht, nie das eingestellte Gefühl (`ohneGefuehl`), sonst sehen alle Gesichter und Münder gleich aus
 - Offene Menüs verdecken das Bild nicht und schieben es nicht hoch: quer und am PC rechte Spalte, hochkant schmaler Streifen rechts
-- Brille: alles mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, loslassen legt ab, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
+- Brille (31.12. nach dem ersten Test auf der echten Quest gewünscht): Karte und Puppenhaus immer gerade von vorn, Auge auf halber Höhe, dreht sich nie, geht nie über das Haus hinaus (`vrA`, `vrRig`, `vrMass`), Zimmer antippen fährt davor (`vrZ`). Rundum umsehen nur in der Figurensicht, dort Augenhöhe wie ein Erwachsener für alle (`xrAuge`). Knopfleiste (`leiste`: Zurück, Brille an/aus, Menü) und Menütafel hängen fest im Blickfeld (`hudOrt`), nie irgendwo im Raum. Von der Karte führt „Zurück“ zur Karten-Auswahl mit Schriftzug (`xrTitel`)
+- Brille, Ablegen: Kleines bleibt nach dem Loslassen in der Hand, Y (links) und B (rechts) legen ab und lassen den Wagen los (`tasteAb`), ein Schild am Ding zeigt die Taste (`schildZeig`). Bei Handerkennung tippt man das Schild an, dort legt Loslassen ab
+- Einkaufen: Ware in der Hand oder im Wagen zählt an der Kasse (`imKorb`). In den Wagen geht nur, wenn man ihn gerade schiebt (`schiebWagen`), in jeder Ansicht
+- Brille: Greifen und Ziehen mit dem Zeigefinger-Knopf. Halten greift Dinge oder die Luft und zieht vorwärts, Schwung wirft. Springen durch Antippen ist aus (Admin-Menü, Gruppe Brille)
 - Wasserpark im Schwimmbad (drei verschlungene Rutschen mit je drei Kreisen, eine Steilrutsche), Bobbahn als eigener Ort in Schneetal, Rodelbahn am Winterplatz nur mit Schlitten am Band. In der Brille fährt man wirklich selbst. Nach oben geht es mit gläsernen Fahrstühlen. Im Ort schmal, im Spiel breit: Blau dreifach, Rosa und Bob doppelt, Gelb und Steil schmal mit Sprüngen. Rodeln ist ein offener Hang mit Slalom, Hütchen und Schanzen. Jede Fahrt mindestens zehn Sekunden, Sterne einsammeln
 - Schneetal soll voll und winterlich sein (`winterKarte`: See, Iglus, Skihang, Loipe). Winterspiele haben eigene Orte: `skisprung`, `eisstadion`, `curlinghalle`, die Tafel steht im Burghof der Schneefestung (Ort heißt im Code weiter `spiele`). Bauten in `WINTERBAU`
 - Schneefestung (29.12. gewählt, ersetzt den Bereich „Winterspiele“): große Burg aus Schnee und Eis mit Gängen, Turm, Rutsche. Der Knopf vor Ort startet die Schneeballschlacht (`schneeSpiel`, Bestwert je Figur in `W.schnee`), die Tafel die Winterspiele. Skiverleih, Bestenliste und alle Spiele bleiben

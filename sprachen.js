@@ -133,7 +133,7 @@ Zur Landkarte|To the map|Haritaya|Al mapa|إلى الخريطة
 Alles zeigen|Show all|Hepsini göster|Mostrar todo|أظهر الكل
 {}: Wohin?|{}: Where to?|{}: Nereye?|{}: ¿Adónde?|{}: إلى أين؟
 Andere Orte|Other places|Diğer yerler|Otros lugares|أماكن أخرى
-Tippe auf den Boden: Deine Figur läuft hin. Andere Figuren greifen und versetzen. Stick vor und zurück: hinein und hinaus, bis zur Karte.|Tap the floor: your character walks there. Grab other characters to move them. Stick forward and back: zoom in and out, up to the map.|Zemine dokun: karakterin oraya yürür. Diğerlerini tutup taşı. Çubuk ileri ve geri: yakınlaş ve uzaklaş, haritaya kadar.|Toca el suelo: tu personaje va allí. Agarra a los demás para moverlos. Palanca adelante y atrás: acercar y alejar, hasta el mapa.|المس الأرض: تمشي شخصيتك إلى هناك. أمسك الشخصيات الأخرى لنقلها. العصا للأمام والخلف: تقريب وإبعاد حتى الخريطة.
+Tippe auf den Boden: Deine Figur läuft hin. Andere Figuren greifen und versetzen. Zimmer antippen: näher heran. Der Pfeil unten führt zurück, die Brille lässt dich hinein.|Tap the floor: your character walks there. Grab other characters to move them. Tap a room to get closer. The arrow below takes you back, the headset lets you in.|Zemine dokun: karakterin oraya yürür. Diğerlerini tutup taşı. Odaya dokun: yakınlaş. Alttaki ok geri götürür, gözlük seni içeri alır.|Toca el suelo: tu personaje va allí. Agarra a los demás para moverlos. Toca una habitación para acercarte. La flecha de abajo te lleva atrás, las gafas te llevan dentro.|المس الأرض: تمشي شخصيتك إلى هناك. أمسك الشخصيات الأخرى لنقلها. المس غرفة للاقتراب. السهم في الأسفل يعيدك، والنظارة تدخلك.
 Zurück geht es mit zwei Fingern: zusammenziehen.|To go back, pinch with two fingers.|Geri dönmek için iki parmağını birleştir.|Para volver, junta dos dedos.|للرجوع، قرّب إصبعين من بعضهما.
 Zurück geht es mit dem Mausrad: herauszoomen.|To go back, zoom out with the mouse wheel.|Geri dönmek için fare tekerleğiyle uzaklaş.|Para volver, aleja con la rueda del ratón.|للرجوع، صغّر بعجلة الفأرة.
 Du steuerst jetzt {}.|You now control {}.|Artık {} karakterini yönetiyorsun.|Ahora controlas a {}.|أنت تتحكم الآن في {}.
@@ -405,7 +405,7 @@ Dir fehlt noch 1 Münze. Hilf jemandem oder tausche Sterne.|You need 1 more coin
 Dir fehlen noch {} Münzen. Hilf jemandem oder tausche Sterne.|You need {} more coins. Help someone or swap stars.|{} jeton daha gerek. Birine yardım et ya da yıldız değiştir.|Te faltan {} monedas. Ayuda a alguien o cambia estrellas.|تنقصك {} عملات. ساعد أحدًا أو استبدل النجوم.
 Bezahlen|Pay|Öde|Pagar|ادفع
 Dein Einkauf: {} Teile, zusammen {} Münzen. Du hast {}.|Your shopping: {} items, {} coins in total. You have {}.|Alışverişin: {} ürün, toplam {} jeton. Sende {} var.|Tu compra: {} artículos, {} monedas en total. Tienes {}.|مشترياتك: {} قطع، المجموع {} عملات. لديك {}.
-Der Einkaufswagen ist leer. Tippe Waren an und wähle „In den Wagen“.|The cart is empty. Tap goods and choose "Into the cart".|Araba boş. Ürünlere dokun ve "Arabaya koy"u seç.|El carrito está vacío. Toca productos y elige "Al carrito".|العربة فارغة. المس البضائع واختر «إلى العربة».
+Noch nichts dabei. Nimm Waren in die Hand oder schieb einen Einkaufswagen und leg sie hinein.|Nothing yet. Take goods in your hand, or push a cart and put them in.|Henüz bir şey yok. Ürünleri eline al ya da bir alışveriş arabası itip içine koy.|Todavía no llevas nada. Coge productos con la mano o empuja un carrito y mételos dentro.|لا شيء بعد. خذ البضائع بيدك أو ادفع عربة تسوّق وضعها فيها.
 Eingekauft! Alles ist jetzt im Rucksack.|All paid! Everything is in your backpack now.|Alışveriş tamam! Hepsi artık sırt çantanda.|¡Compra hecha! Todo está ahora en la mochila.|تم الشراء! كل شيء الآن في حقيبة الظهر.
 Erst an der Kasse bezahlen!|Pay at the checkout first!|Önce kasada öde!|¡Primero paga en la caja!|ادفع عند الصندوق أولًا!
 Dein Rabatt: {} Prozent auf den nächsten Kauf|Your discount: {} percent off your next purchase|İndirimin: bir sonraki alışverişte yüzde {}|Tu descuento: {} por ciento en la próxima compra|خصمك: {} بالمئة على الشراء التالي
@@ -1020,7 +1020,7 @@ Klein|Small|Küçük|Pequeño|صغير
 Mittel|Medium|Orta|Mediano|متوسط
 Groß|Large|Büyük|Grande|كبير
 Neues Blatt|New sheet|Yeni sayfa|Hoja nueva|ورقة جديدة
-Laufen: Greif nach vorn, halte den Zeigefinger-Knopf und zieh dich heran. Dinge nimmst du genauso: Knopf halten zum Greifen, loslassen zum Ablegen, mit Schwung zum Werfen. Auch Armschwung und linker Stick gehen.|Walking: Reach forward, hold the trigger and pull yourself along. Pick things up the same way: hold to grab, let go to put down, swing to throw. Swinging your arms and the left stick work too.|Yürümek: Öne uzan, işaret parmağı düğmesini basılı tut ve kendini çek. Eşyaları da böyle alırsın: tutmak için basılı tut, bırakmak için bırak, atmak için salla. Kol sallamak ve sol çubuk da olur.|Caminar: estira la mano, mantén el gatillo y tira de ti hacia delante. Las cosas se cogen igual: mantén para agarrar, suelta para dejar, con impulso para lanzar. También sirven balancear los brazos y el stick izquierdo.|المشي: مُدّ يدك إلى الأمام، اضغط زر السبابة مع الاستمرار واسحب نفسك. وهكذا تمسك الأشياء: اضغط للإمساك، اترك للوضع، ولوّح للرمي. يمكنك أيضًا تحريك ذراعيك أو العصا اليسرى.
+Laufen: Greif nach vorn, halte den Zeigefinger-Knopf und zieh dich heran. Dinge nimmst du genauso: Knopf drücken zum Nehmen, Y oder B zum Ablegen, mit Schwung zum Werfen. Auch Armschwung und linker Stick gehen.|Walking: Reach forward, hold the trigger and pull yourself along. Pick things up the same way: press to take, Y or B to put down, swing to throw. Swinging your arms and the left stick work too.|Yürümek: Öne uzan, işaret parmağı düğmesini basılı tut ve kendini çek. Eşyaları da böyle alırsın: almak için bas, bırakmak için Y ya da B, atmak için salla. Kol sallamak ve sol çubuk da olur.|Caminar: estira la mano, mantén el gatillo y tira de ti hacia delante. Las cosas se cogen igual: pulsa para coger, Y o B para dejar, con impulso para lanzar. También sirven balancear los brazos y el stick izquierdo.|المشي: مُدّ يدك إلى الأمام، واضغط زر السبابة واسحب نفسك. تأخذ الأشياء بالطريقة نفسها: اضغط لتأخذ، Y أو B لتضع، ولوّح لترمي. يمكنك أيضًا تحريك ذراعيك أو استخدام العصا اليسرى.
 Merk dir die Reihenfolge!|Remember the order!|Sırayı aklında tut!|¡Recuerda el orden!|تذكّر الترتيب!
 Was kommt zuerst?|What comes first?|Önce ne gelir?|¿Qué va primero?|ما الذي يأتي أولًا؟
 Skihütte, Rodelbahn, Eisbahn und Bobbahn|Ski lodge, sled run, ice rink and bobsleigh|Kayak evi, kızak pisti, buz pateni ve bob pisti|Refugio, pista de trineos, de hielo y de bobsleigh|كوخ التزلج ومنحدر المزلجات وحلبة الجليد ومسار البوب
@@ -1427,6 +1427,12 @@ Keins soll folgen|None should follow|Hiçbiri takip etmesin|Que no me siga ningu
 Futter, Bälle und neue Tiere gibt es im Shop.|Food, balls and new pets are in the shop.|Mama, toplar ve yeni hayvanlar mağazada.|Comida, pelotas y mascotas nuevas en la tienda.|الطعام والكرات والحيوانات الجديدة في المتجر.
 Zum Shop|To the shop|Mağazaya git|Ir a la tienda|إلى المتجر
 Pflege|Care|Bakım|Cuidado|العناية
+Nimm zuerst einen Einkaufswagen und schieb ihn.|Take a shopping cart first and push it.|Önce bir alışveriş arabası al ve it.|Primero coge un carrito y empújalo.|خذ عربة تسوّق أولًا وادفعها.
+Brille an|Headset view on|Gözlük açık|Visión VR sí|تشغيل النظارة
+Brille aus|Headset view off|Gözlük kapalı|Visión VR no|إيقاف النظارة
+Menü|Menu|Menü|Menú|القائمة
+Karten-Auswahl|Choose a map|Harita seçimi|Elegir mapa|اختيار الخريطة
+Freischalten|Unlock|Kilidi aç|Desbloquear|فتح
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
