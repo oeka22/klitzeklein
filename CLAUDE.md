@@ -45,6 +45,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Hügelstadt, Villa, Barockhaus, Schloss | `haeuser karte anfang ebenen` |
 | Restaurant, Strandcafé, Säle (`offen`, `hoch`) | `gastro rollen aufgaben welt bucht karte laden` |
 | Sonnenbucht, Strand, Strandclub, Café, Kletterpark, Hafen | `bucht karte rollen aufgaben welt` |
+| Aufstellen der Welt in der Brille, Konfetti, Schnee | `aufstellen storestart vr` |
 | Malen | `malen brillenmalen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
@@ -111,6 +112,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Menüs liegen seitlich: `SB` ist ihre Breite, `BW()` die freie Bildbreite links davon. Kamerarechnungen mit `BW()` statt `W2`, Klickpunkte weiter mit `W2`. Der Rest des Bildes wird mit `setViewOffset` rechts angehängt (`projektion`)
 - Bahnen: Verlauf in `BAHN` (bahnen.js), gebaut von `bahnBau`, Aussuchen und Fahrstuhl in `bahnSpiel` im echten Ort (`s.S===S`, deshalb räumt `spAus` dort nichts weg). Gefahren wird auf der langen, breiten Strecke `KURS` in eigener Landschaft (`bahnWelt`). Fahrstühle in `LIFT`. Zwischen zwei Lagen mindestens 0,8 Abstand lassen, nichts darf in eine Fahrbahn ragen (der Test prüft das)
 - Weite Landschaften (`spWelt`, `weltRand`): In der Brille gilt die Sichtweite (`cam.far`) in echten Metern, mal `rig.scale`. Sie muss bis zum Himmel reichen, sonst klafft ein Loch
+- Punktwolken (`T.Points`: Konfetti, Schnee, Glühwürmchen) immer mit `punkte(o)` anmelden, Größe in `userData.g`. Ihre Größe zählt in der Brille in echten Metern, ohne Umrechnung werden sie dort riesig und verdecken alles
+- In der Brille stellt `xrStart` die Welt erst auf, wenn die Kopfhöhe bekannt und ruhig ist, `xrWacht` stellt sie neu auf, wenn die Höhe springt oder sie über Augenhöhe hängt. Nie direkt nach dem Start der Sitzung `placeRig()` rufen
 - Tragen: Plätze `hand` (rechts) und `hand2` (links), Haltung nach Größe in `griff()` (Puppe) und `handZeig()` (Figurensicht, Brille). `ROLLT` nennt, was man schiebt oder am Band zieht (`schubAn`, `schubTick`)
 - Dinge entstehen und landen dort, wo der Spieler hinschaut (`sichtOrt()`, `herholen()`), nicht irgendwo im Ort
 - Speicher: Nur der aktuelle Ort behält seine Formen (am PC auch der letzte), sonst schließt der Browser auf dem iPhone die Seite. `aufraeumen()` in `goPlace` lässt alles andere schlafen (`schlafen`, `wecken`, `LEER`) und gibt Wände, Umland und Landkarten frei. Was man je Ort baut, muss dort auch wieder freigegeben werden. Wer die Netze eines Dings aus einem anderen Ort braucht, weckt es vorher
