@@ -1,4 +1,4 @@
-import{LAUTE}from'./tierlaute.js';
+import{LAUTE}from'./tierlaute.js';import{wahl,bereit,entpackt}from'./tonwahl.js';
 /* Töne: alles wird hier gerechnet, nur die Tiere sind echte Aufnahmen (tierlaute.js). Jeder Ton ist eine Funktion, die eine kurze Welle füllt.
    Holz klingt wie Holz, weil dieselben Eigenschwingungen angeregt werden wie bei einem echten Brett.
    Regel: weich und warm. Grundtöne unter 1000 Hz, nichts Schrilles, Einschwingen nie hart (tests/toene.mjs prüft das) */
@@ -120,15 +120,18 @@ export const BENUTZT={kuehlschrank:['kuehlschrank','legen'],kleiderschrank:['tue
 export const licht=t=>/lampe$|laterne|tannenbaum|ev_kuerbis|ev_disco/.test(t);
 
 /* Ausgabe: ein gemeinsamer Weg mit weicher Höhengrenze, wenig Raumklang und Schutz vor Übersteuern */
-let A=null,ein=null,hall=null,dran=0;const fertig={},spaeter={};
+let A=null,ein=null,hall=null,dran=0;const fertig={},spaeter={},eigen={};let stumm=null;
 const roh=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 export function start(AC){if(A===AC)return;A=AC;const tp=AC.createBiquadFilter(),k=AC.createDynamicsCompressor();ein=AC.createGain();tp.type='lowpass';tp.frequency.value=6200;tp.Q.value=.4;k.threshold.value=-16;k.ratio.value=4;k.attack.value=.004;k.release.value=.18;ein.connect(tp).connect(k).connect(AC.destination);
   const n=Math.floor(.32*AC.sampleRate),ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c),zu=Z(7+c*31);let l=0;for(let i=0;i<n;i++){l+=(zu()-l)*.3;d[i]=l*Math.exp(-i/n*6)}}hall=AC.createConvolver();hall.buffer=ir;const hg=AC.createGain();hg.gain.value=.16;ein.connect(hall).connect(hg).connect(tp);
+  /* Eigene Dateien aus der Verwaltung (tonwahl.js) */for(const k in eigen)delete eigen[k];bereit().then(async()=>{for(const k in wahl)if(wahl[k].daten&&!k.startsWith('um_'))try{eigen[k]=await entpackt(AC,k)}catch{}});
   for(const k in LAUTE)spaeter[k]??=AC.decodeAudioData(roh(LAUTE[k])).then(b=>{fertig[k]=b}).catch(()=>{delete spaeter[k]});
   /* In ruhigen Momenten vorrechnen, damit beim ersten Antippen nichts stockt */const l=Object.keys(TON);let i=0;const vor=()=>{if(A!==AC||i>=l.length)return;try{welle(l[i++])}catch{}setTimeout(vor,60)};setTimeout(vor,700)}
 export const weg=()=>ein;
-export function welle(n){if(!fertig[n]&&TON[n]){const d=mach(n),b=A.createBuffer(1,d.length,RATE);b.getChannelData(0).set(d);fertig[n]=b}return fertig[n]}
-export function spiele(n,v=1,w=0,r=1){const V=TIERE[n],b=welle(V?V[dran++%V.length]:n);if(!b)return null;const q=A.createBufferSource(),g=A.createGain();q.buffer=b;q.playbackRate.value=r;g.gain.value=v;q.connect(g).connect(ein);q.start(A.currentTime+w);return q}
+export function welle(n){if(wahl[n]?.aus)return stumm??=A.createBuffer(1,RATE,RATE);if(eigen[n])return eigen[n];if(!fertig[n]&&TON[n]){const d=mach(n),b=A.createBuffer(1,d.length,RATE);b.getChannelData(0).set(d);fertig[n]=b}return fertig[n]}
+export function spiele(n,v=1,w=0,r=1){const V=TIERE[n],m=V?V[dran++%V.length]:n,e=wahl[m],b=e?.aus?null:welle(m);if(!b)return null;v*=e?.laut??1;const q=A.createBufferSource(),g=A.createGain();q.buffer=b;q.playbackRate.value=r;g.gain.value=v;q.connect(g).connect(ein);q.start(A.currentTime+w);return q}
+/* Für die Verwaltung: den Klang, wie er gerade im Spiel ist, auch wenn er stumm geschaltet ist */
+export async function probe(AC,n){start(AC);await bereit();if(wahl[n]?.daten)return entpackt(AC,n);if(TON[n]){const d=mach(n),b=AC.createBuffer(1,d.length,RATE);b.getChannelData(0).set(d);return b}await spaeter[n];return fertig[n]}
 /* Weicher Einzelton für Melodien und kleine Zeichen: klingt wie ein Daumenklavier. Hohe Töne rutschen eine Oktave tiefer */
 export function ton(f,d,ty,v,w,to){while(Math.max(f,to)>1000){f/=2;to/=2}const t=A.currentTime+w,scharf=ty==='square'||ty==='sawtooth',zupf=!scharf&&Math.abs(to-f)<f*.03&&d>.06,g=A.createGain(),o=A.createOscillator(),dd=zupf?Math.max(.32,d*1.5):Math.max(.09,d);o.type=scharf?'triangle':'sine';o.frequency.setValueAtTime(f,t);if(!zupf)o.frequency.exponentialRampToValueAtTime(to,t+dd);const vv=v*(scharf?1.5:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vv,t+(zupf?.005:Math.min(.03,dd*.25)));g.gain.exponentialRampToValueAtTime(.0006,t+dd);o.connect(g).connect(ein);o.start(t);o.stop(t+dd+.03);if(zupf){const o2=A.createOscillator(),g2=A.createGain();o2.frequency.value=f*3.01;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vv*.13,t+.003);g2.gain.exponentialRampToValueAtTime(.0004,t+.09);o2.connect(g2).connect(ein);o2.start(t);o2.stop(t+.12)}}
 let nb=null;export function geraeusch(d,v,f,w){if(!nb){nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const a=nb.getChannelData(0),zu=Z(77);for(let i=0;i<a.length;i++)a[i]=zu()}const t=A.currentTime+w,s=A.createBufferSource(),q=A.createBiquadFilter(),l=A.createBiquadFilter(),g=A.createGain();f=Math.min(2800,f);s.buffer=nb;q.type='bandpass';q.frequency.value=f;q.Q.value=.6;l.type='lowpass';l.frequency.value=Math.min(4200,f*1.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.02,d*.2));g.gain.exponentialRampToValueAtTime(.0006,t+d);s.connect(q).connect(l).connect(g).connect(ein);s.start(t,Math.random()*1.2,d+.02)}

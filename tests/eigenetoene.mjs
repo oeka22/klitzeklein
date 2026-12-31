@@ -1,0 +1,24 @@
+/* Eigene Töne: Verwaltung zeigt jeden Klang, Datei und Stummschalten wirken im Spiel, eigene-toene.json gilt für alle */
+import{open,pruefe,ende}from'./browser.mjs';import fs from'fs';
+const{b,p}=await open(1100,850);const E=(f,a)=>p.evaluate(f,a),W=ms=>p.waitForTimeout(ms),U='http://localhost:8099/';let z;
+const alle=await E(async()=>{const t=await import('./toene.js'),l=await import('./tierlaute.js');return[...Object.keys(t.TON),...Object.keys(l.LAUTE)]}),um=fs.readdirSync('umgebung').filter(f=>f.endsWith('.mp3')).map(f=>'um_'+f.slice(0,-4));
+/* kleine WAV-Datei: 0,4 Sekunden Ton */
+const wav=(()=>{const n=3200,d=Buffer.alloc(44+n*2);d.write('RIFF',0);d.writeUInt32LE(36+n*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(8000,24);d.writeUInt32LE(16000,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(n*2,40);for(let i=0;i<n;i++)d.writeInt16LE(Math.sin(i*.35)*9000|0,44+i*2);return d})();
+await p.goto(U+'admin.html');await p.fill('#pin','4711');await p.click('#tuerKn');await p.click('#nav button:has-text("Töne")');await W(400);
+await E(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await W(200);
+z=await E(()=>[...document.querySelectorAll('.ton')].map(e=>e.dataset.ton));const soll=[...alle,...um];pruefe('Jeder Klang steht genau einmal in der Liste',soll.every(k=>z.filter(q=>q===k).length===1)&&z.length===soll.length,[soll.filter(k=>!z.includes(k)),z.filter(k=>!soll.includes(k))]);
+const Z=k=>p.locator(`.ton[data-ton="${k}"]`);
+for(const k of['reden_kind','katze1','um_garten']){await Z(k).locator('button.haupt').click();await W(500);z=await Z(k).locator('button.haupt').textContent();pruefe('Anhören: '+k,z==='Stopp'||k!=='um_garten'&&z==='Anhören',z)}await Z('um_garten').locator('button.haupt').click();
+await Z('reden_kind').locator('input[type=file]').setInputFiles({name:'hallo.wav',mimeType:'audio/wav',buffer:wav});await W(500);z=await Z('reden_kind').textContent();pruefe('Datei ersetzt den Ton',/ersetzt: hallo\.wav/.test(z),z);
+await Z('holz').locator('input[type=file]').setInputFiles({name:'kein.txt',mimeType:'audio/wav',buffer:Buffer.from('kein Ton')});await W(400);z=[await Z('holz').textContent(),await p.textContent('#meldung')];pruefe('Falsche Datei wird abgelehnt und erklärt',/Original/.test(z[0])&&/kein Ton/.test(z[1]),z);
+await Z('tuer').locator('button:text-is("Stumm")').click();await W(300);await E(()=>{const r=document.querySelector('.ton[data-ton="glas"] input[type=range]');r.value=50;r.dispatchEvent(new Event('change'))});await W(300);
+await p.screenshot({path:'toene1.png'});
+const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#tdatei')]);const datei=fs.readFileSync(await dl.path(),'utf8'),j=JSON.parse(datei);pruefe('Datei für alle: nur Geändertes, mit Klang',Object.keys(j).sort().join()==='glas,reden_kind,tuer'&&j.tuer.aus&&j.glas.laut===.5&&j.reden_kind.daten.length>4000,Object.keys(j));
+await p.setViewportSize({width:390,height:780});await W(200);pruefe('Am Handy passt die Seite in die Breite',await E(()=>document.documentElement.scrollWidth<=innerWidth),await E(()=>document.documentElement.scrollWidth));await p.screenshot({path:'toene2.png'});await p.setViewportSize({width:1100,height:850});
+/* im Spiel */
+const spiel=()=>E(async()=>{const t=await import(new URL(Object.values(JSON.parse(document.querySelector('script[type=importmap]').textContent).imports).find(v=>v.includes('/toene.js')),location.href).href),A=new AudioContext();t.start(A);let k;for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,300));k=t.welle('reden_kind');if(Math.abs(k.duration-.4)<.02)break}return[+k.duration.toFixed(2),t.spiele('tuer')===null,!!t.spiele('holz')]});
+await p.goto(U);await p.waitForFunction(()=>window.KK?.V);z=await spiel();pruefe('Im Spiel: eigene Datei klingt, Stummes bleibt still, der Rest wie immer',Math.abs(z[0]-.4)<.02&&z[1]&&z[2],z);
+/* anderes Gerät: nur die Datei für alle */
+{const c=await b.newContext(),q=await c.newPage();await q.route('**/eigene-toene.json*',r=>r.fulfill({contentType:'application/json',body:datei}));await q.goto(U+'admin.html');z=await q.evaluate(async()=>{const m=JSON.parse(document.querySelector('script[type=importmap]').textContent).imports['./tonwahl.js'],w=await import(new URL(m,location.href).href);await w.bereit();return Object.keys(w.wahl).sort().join()+w.wahl.reden_kind.daten.byteLength});pruefe('Auf anderen Geräten gilt eigene-toene.json',z==='glas,reden_kind,tuer'+wav.length,z);await c.close()}
+await p.goto(U+'admin.html');await p.fill('#pin','4711');await p.click('#tuerKn');await p.click('#nav button:has-text("Töne")');await W(400);await p.fill('#tsuch','Tür');await W(200);await Z('tuer').locator('button:text-is("Zurücksetzen")').click();await W(300);z=await Z('tuer').textContent();pruefe('Suchen und zurücksetzen',/Original/.test(z),z);
+await ende(b)

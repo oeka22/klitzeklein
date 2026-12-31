@@ -62,6 +62,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Menü „Tiere“ | `tiermenue tiere sprachen` |
 | Tiere, Tricks, Futter, Kostüme im Shop | `tiere tierform laden neu` |
 | Kleine Bilder in Menüs, Packungen | `bilder markt sprachen` |
+| Umgebung rings um die Orte (`umfeld.js`) | `umfeld speicher aussehen` |
+| Töne-Seite der Verwaltung, eigene Töne | `eigenetoene admin` |
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Start als Store-App (`?app=quest`), Manifest, Symbole, `lib/` | `storestart vr start` |
 | Texte | `sprachen` |
@@ -84,6 +86,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `tierhandel.js` | Tierladen: Gehege, Käfige, Volieren, Aquarien (`s.k` = Tierart), Futter- und Spielzeugregale, Räume. Nutzt die Regale aus `markt.js` |
 | `gastro.js` | Restaurant und Strandcafé: große Säle aus mehreren Zimmern, Möbel, Wände, Glasdach, Empore. Schalter an `RT`: `eigen`, `offen`, `hoch`, `treppe`, `luft`, `z1`, `block` (oben in der Datei erklärt) |
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
+| `umfeld.js` | Umgebung jedes Ortes: Häuserreihen der Landkarte auf Stufen, im Bogen um den Ort (`REIHEN`, `HANG`), Häuser mit Dachfiguren (`GROSS`), Bäume, Palmen, Schneeberge. Handy und Quest weniger (`klein`) |
+| `tonwahl.js`, `eigene-toene.json` | Eigene Töne aus der Verwaltung: Datei oder Aufnahme, Lautstärke, stumm. Die JSON gilt für alle Spieler, die Auswahl auf dem Gerät liegt in IndexedDB |
 | `festung.js` | Schneefestung: Burg (`bau`), Eisgang, Burghof, Eisrutsche und die Rechnung der Schneeballschlacht (`schlachtSchritt`) |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
 | `toene.js` | Alle Klänge, gerechnet statt aufgenommen: Material (`woraus`), Benutzung (`BENUTZT`), Regen |
@@ -147,6 +151,8 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Brille (31.12. nach dem ersten Test auf der echten Quest gewünscht): Karte und Puppenhaus immer gerade von vorn, Auge auf halber Höhe, dreht sich nie, geht nie über das Haus hinaus (`vrA`, `vrRig`, `vrMass`), Zimmer antippen fährt davor (`vrZ`). Rundum umsehen nur in der Figurensicht, dort Augenhöhe wie ein Erwachsener für alle (`xrAuge`). Knopfleiste (`leiste`: Zurück, Brille an/aus, Menü) und Menütafel hängen fest im Blickfeld (`hudOrt`), nie irgendwo im Raum. Von der Karte führt „Zurück“ zur Karten-Auswahl mit Schriftzug (`xrTitel`)
 - Brille, Ablegen: Kleines bleibt nach dem Loslassen in der Hand, Y (links) und B (rechts) legen ab und lassen den Wagen los (`tasteAb`), X (links) und A (rechts) packen in den Rucksack (`tasteEin`, mit leerer Hand das Menü), ein Schild am Ding zeigt die Taste (`schildZeig`). Bei Handerkennung tippt man das Schild an, dort legt Loslassen ab
 - Brille, Sichtfeld (31.12.): Alles, was man öffnet, steht genau vor einem und mit Abstand zum Rand des Blickfelds, sonst bekommt man Kopfschmerzen (`hudOrt`, `xbOrt`, `spKomfort`). Karte und Puppenhaus so nah, als stünde man direkt daran und könnte hineingreifen (`VR`, `vrMass`). Der Test `brillensicht` prüft beides
+- Um jeden Ort steht die Stadt der Karte, nie leere Wiese (31.12.). Sonnenbucht mit Küstenhäusern und Palmen, Schneetal verschneit, der Wald bleibt Wald
+- Jeder neue Klang braucht einen Namen in `TONGRUPPEN` (admin.html), der Test `eigenetoene` prüft das
 - Berührte Sterne fliegen vor die Augen, mit Ring, „+1“, Ton und Vibration (`spFang`)
 - Figuren sprechen mit zwei leisen Holztönen (`stimmeVon`, `reden_…`). Nie gerechnete Silben oder Gebrabbel, das klang beängstigend (31.12.)
 - Einkaufen: Ware in der Hand oder im Wagen zählt an der Kasse (`imKorb`). In den Wagen geht nur, wenn man ihn gerade schiebt (`schiebWagen`), in jeder Ansicht
