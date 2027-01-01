@@ -1657,6 +1657,19 @@ Käufe gibt es nur in der App aus dem Store. Bist du mit dem Internet verbunden?
 Deine Käufe sind wieder da.|Your purchases are back.|Satın aldıkların geri geldi.|Tus compras han vuelto.|عادت مشترياتك.
 Keine früheren Käufe gefunden.|No earlier purchases found.|Önceki satın alım bulunamadı.|No se han encontrado compras anteriores.|لم يُعثر على مشتريات سابقة.
 Alles ist offen|Everything is open|Her şey açık|Todo está abierto|كل شيء مفتوح
+Noch {}-mal|{} more times|{} kez daha|{} veces más|{} مرات أخرى
+Kauftest läuft|Purchase test is on|Satın alma testi açık|Prueba de compra activa|اختبار الشراء يعمل
+Kauftest, nur auf diesem Gerät|Purchase test, this device only|Satın alma testi, yalnızca bu cihazda|Prueba de compra, solo en este dispositivo|اختبار الشراء، على هذا الجهاز فقط
+Ändern|Change|Değiştir|Cambiar|تغيير
+Nur gespielt|Pretend only|Sadece oyun|Solo simulada|تجريبي فقط
+Echt kaufen|Real purchase|Gerçek satın alma|Compra real|شراء حقيقي
+Die Schlösser sind zu sehen. Käufe kosten nichts und verschwinden nach dem Test.|Locks are shown. Purchases are free and disappear after the test.|Kilitler görünüyor. Satın almalar ücretsizdir ve testten sonra kaybolur.|Se ven los candados. Las compras no cuestan nada y desaparecen tras la prueba.|الأقفال ظاهرة. المشتريات مجانية وتختفي بعد الاختبار.
+Die Schlösser sind zu sehen. Käufe kosten wirklich Geld, außer mit einem Testkonto.|Locks are shown. Purchases cost real money, except with a test account.|Kilitler görünüyor. Test hesabı dışında satın almalar gerçek para tutar.|Se ven los candados. Las compras cuestan dinero real, salvo con una cuenta de prueba.|الأقفال ظاهرة. المشتريات تكلف مالاً حقيقياً إلا مع حساب اختبار.
+Alles ist so, wie andere Spieler es sehen.|Everything looks the way other players see it.|Her şey diğer oyuncuların gördüğü gibi.|Todo se ve como lo ven los demás jugadores.|كل شيء كما يراه اللاعبون الآخرون.
+Suche den Laden der App …|Looking for the app store …|Uygulama mağazası aranıyor …|Buscando la tienda de la app …|جارٍ البحث عن متجر التطبيق …
+Laden gefunden. Preise: {} von {}.|Store found. Prices: {} of {}.|Mağaza bulundu. Fiyatlar: {} / {}.|Tienda encontrada. Precios: {} de {}.|تم العثور على المتجر. الأسعار: {} من {}.
+Hier gibt es keinen Laden. Das geht nur in der App aus dem Store.|There is no store here. This only works in the app from the store.|Burada mağaza yok. Bu yalnızca mağazadaki uygulamada çalışır.|Aquí no hay tienda. Solo funciona en la app de la tienda.|لا يوجد متجر هنا. يعمل هذا فقط في التطبيق من المتجر.
+Zur Karte|To the map|Haritaya|Al mapa|إلى الخريطة
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
