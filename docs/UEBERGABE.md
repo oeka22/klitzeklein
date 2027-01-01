@@ -64,6 +64,7 @@ Auf dem iPhone schloss Chrome die Seite nach mehreren Ortswechseln: Alle Orte la
 - [ ] Beispiel-Event „Happy New Year“ (31.12.2026 bis 1.1.2027) steht in `config.json` und gilt für alle. Behalten oder löschen?
 - [ ] Repository und Adresse heißen noch `klitzeklein`. Umbenennen ändert die Spieladresse, und weil Spielstände an der Adresse hängen, vorher überlegen. Bisher nicht entschieden
 - [ ] Multiplayer: Server, Raumcode, Avatare. Alle Änderungen laufen schon als Nachrichten durch `dispatch(op)`
+- [ ] Kaufen mit echtem Geld ist gebaut, aber ausgeschaltet (`kauf.js`). Vor dem Einschalten: Produkte im Meta-Dashboard, Paket 1.1.0, Probekauf auf der echten Quest, Satz zu Käufen in `datenschutz.html`. Wer Schneetal früher für 40 Sterne freigeschaltet hat, muss es nach dem Einschalten wie alle kaufen
 - [ ] Supabase ist nicht eingerichtet (`server` in `config.json` ist leer). Konto und Schlüssel legt der Nutzer selbst an, Anleitung im README
 - [ ] Vor einem öffentlichen Angebot für Kinder: Datenschutzerklärung und Einwilligung der Eltern klären
 

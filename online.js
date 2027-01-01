@@ -56,7 +56,7 @@ const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const neuerCode=()=>{const b=crypto.getRandomValues(new Uint8Array(48));let s='';for(const x of b){if(x<248&&s.length<12)s+=ABC[x%31]}return s.replace(/(.{4})(.{4})(.{4})/,'$1-$2-$3')};
 export const norm=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
 export async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-export const ARTEN={sterne:'Sterne',muenzen:'Münzen',rabatt:'Rabatt in Prozent',tier:'Tier',ort:'Ort',platz:'Figurenplatz'};
+export const ARTEN={sterne:'Sterne',muenzen:'Münzen',rabatt:'Rabatt in Prozent',tier:'Tier',ort:'Ort',platz:'Figurenplatz',alles:'Alles offen (Orte und Möbelpakete)'};
 export const codes=()=>lies(KK,[]),setzeCodes=l=>schreib(KK,l);
 const vorbei=a=>a&&new Date(a+(a.length===10?'T23:59:59':''))<new Date;
 /* Ergebnis: {art,wert} oder {fehler:'gibtsnicht'|'benutzt'|'abgelaufen'|'spaeter'} */

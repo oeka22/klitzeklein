@@ -20,7 +20,7 @@ create table if not exists public.kk_geschenke (
   erstellt timestamptz not null default now(), abgeholt timestamptz
 );
 create table if not exists public.kk_codes (
-  code text primary key, art text not null check (art in ('sterne','muenzen','rabatt','tier','ort','platz')), wert text not null default '',
+  code text primary key, art text not null check (art in ('sterne','muenzen','rabatt','tier','ort','platz','alles')), wert text not null default '',
   notiz text not null default '', ablauf date, max int not null default 1 check (max >= 0), erstellt timestamptz not null default now()
 );
 create table if not exists public.kk_einloesungen (

@@ -75,6 +75,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Töne | `toene` (`node tests/toene.mjs --liste` zeigt Lautstärke und Tonhöhe) |
 | Start als Store-App (`?app=quest`), Manifest, Symbole, `lib/` | `storestart vr start` |
 | Texte | `sprachen` |
+| Echtes Geld, gesperrte Orte (`kauf.js`) | `geld geldbrille karte moebel admin` |
 | Admin, Server | `admin server` |
 
 Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, Armschwung in `vr`/`figur`. Einmal wiederholen, bevor man sucht.
@@ -99,6 +100,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 | `haeuser.js` | Hügelstadt: Plätze (`PLATZ`), Häuser mit Wahrzeichen, Altstadt, Gelände, Straße. Eingebaut in `huegelBauen`. `KARTEN` hält je Stadt Plätze, Häuser, Farben und Bäume |
 | `umfeld.js` | Umgebung jedes Ortes: Häuserreihen der Landkarte auf Stufen, im Bogen um den Ort (`REIHEN`, `HANG`), Häuser mit Dachfiguren (`GROSS`), Bäume, Palmen, Schneeberge. Handy und Quest weniger (`klein`) |
 | `ziel.js` | Was der Strahl in der Brille trifft: Punkt an der Spitze, Leuchten und Rand. Zeichnet vorhandene Netze noch einmal, kopiert nichts |
+| `kauf.js` | Käufe mit echtem Geld: Produkte, Laden der App (Digital Goods API), Besitz, Probe auf dem eigenen Gerät |
 | `tonwahl.js`, `eigene-toene.json` | Eigene Töne aus der Verwaltung: Datei oder Aufnahme, Lautstärke, stumm. Die JSON gilt für alle Spieler, die Auswahl auf dem Gerät liegt in IndexedDB |
 | `festung.js` | Schneefestung: Burg (`bau`), Eisgang, Burghof, Eisrutsche und die Rechnung der Schneeballschlacht (`schlachtSchritt`) |
 | `bucht.js` | Sonnenbucht: Gegenstände (`dinge`), Räume (`zimmer`), Orte (`orte`), Buchten am Strand |
@@ -195,6 +197,7 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Geschäfte künftig auf zwei Stockwerken statt alles auf einer Ebene, die Treppenräume sind Verkaufsraum (29.12. gewünscht, zuerst Tierladen). Zimmer mit Treppe: `stiege:1` in `RT`, unten und oben in derselben Spalte (`istFlur`). Unter die Treppe passen niedrige Regale, Treppenfuß rechts und Treppenende links frei lassen
 - Aufgaben müssen immer lösbar sein: Gesuchtes nur dort verstecken, wo man es von vorn sieht (`vonVorn`), Verschwundenes kommt wieder (`auftragHeil`), „Tipp“ zeigt das Zimmer (`suchTipp`), nach `suchSek` funkelt es von selbst
 - Bei jedem Umbau bleiben alle bisherigen Funktionen erhalten (29.12.): vorher und nachher vergleichen, was man dort benutzen, übernehmen und finden kann, und in `tests/gastro.mjs` (Liste `SOLL`) festhalten
+- Echtes Geld (1.1.2027, Preisliste vom Nutzer): `kauf.js`. Gratis sind Zuhause, Supermarkt, Kaufhaus, Tierladen, Polizei, Fußballplatz, Strand, Winterplatz, der Garten kostet Sterne. Produktkennungen nie ändern, sie stehen im Store. Ausgeschaltet (`kauf.an` fehlt in `config.json`) ist alles offen. Erst einschalten, wenn der Kauf in der App geprüft ist, vorher dem Store-Thread Bescheid geben (Datenschutzseite). Neuer Ort: entscheiden, ob er zu einem Paket gehört (`PRODUKTE`). Ob ein Ort betreten werden darf, sagt `offenDa(k)`, das Kauffenster öffnet `geldTor(k)`. Preise nie selbst hinschreiben, sie kommen aus dem Laden (`plan` gilt nur für die Probe)
 - Gefundene Sterne sind groß und wirken wie auf den Rutschen (`sternNehmen`, `spFang(weltF,…)`), Sterne und Münzen stehen in der Brille dauerhaft über den drei Knöpfen (`standB`, 1.1.2027)
 - Brille: Jeden Raum betritt man an der vorderen Wand, Blick hinein (`vornRein`). Wer beim Laufen zur Seite schaut, wird sanft in diese Richtung gedreht (`blickDrehen`, `blickDreh` im Admin-Menü). An Tafel und Staffelei steht man 1,8 Meter entfernt und malt mit dem Strahl (`malFern`)
 - Verwaltung: „Für alle speichern“ schreibt `config.json` und `eigene-toene.json` direkt ins Repository (`fuerAlle` in admin.html). Der GitHub-Schlüssel liegt nur im Browser des Besitzers (`klitzeklein-github`), nie im Code oder in `config.json`. Deshalb vor Änderungen an diesen Dateien immer erst `git pull`

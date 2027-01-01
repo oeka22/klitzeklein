@@ -1639,6 +1639,24 @@ Sitzkissen|Floor cushion|Yer minderi|Puf|وسادة جلوس
 Dunkle Möbel mit bunten Lichtern, Gaming-Ecke und Spielautomat.|Dark furniture with colourful lights, a gaming corner and an arcade machine.|Renkli ışıklı koyu mobilyalar, oyun köşesi ve oyun makinesi.|Muebles oscuros con luces de colores, rincón gamer y máquina recreativa.|أثاث داكن بأضواء ملونة وركن ألعاب وآلة أركيد.
 Helles Holz, Rosenstoff, Standuhr und Teetisch.|Light wood, rose fabric, a grandfather clock and a tea table.|Açık renk ahşap, güllü kumaş, ayaklı saat ve çay masası.|Madera clara, tela de rosas, reloj de pie y mesa de té.|خشب فاتح وقماش بالورود وساعة كبيرة وطاولة شاي.
 Samt, Marmor und Gold wie in einem Palast.|Velvet, marble and gold like in a palace.|Saraydaki gibi kadife, mermer ve altın.|Terciopelo, mármol y oro como en un palacio.|مخمل ورخام وذهب كما في القصر.
+Mit echtem Geld|With real money|Gerçek parayla|Con dinero real|بمال حقيقي
+Käufe|Purchases|Satın alımlar|Compras|المشتريات
+Käufe wiederherstellen|Restore purchases|Satın alımları geri yükle|Restaurar compras|استعادة المشتريات
+Alles zusammen|Everything together|Hepsi birlikte|Todo junto|الكل معًا
+Alle diese Orte gehören dazu:|All these places are included:|Bütün bu yerler dahil:|Incluye todos estos lugares:|كل هذه الأماكن مشمولة:
+Ein ganzer Ort zum Spielen, für immer.|A whole place to play in, forever.|Oynamak için koca bir yer, sonsuza dek.|Un lugar entero para jugar, para siempre.|مكان كامل للعب، إلى الأبد.
+Möbel für alle Zimmer. Du darfst sie so oft aufstellen, wie du willst.|Furniture for every room. Place it as often as you like.|Her oda için mobilya. İstediğin kadar yerleştirebilirsin.|Muebles para todas las habitaciones. Colócalos tantas veces como quieras.|أثاث لكل الغرف. ضعه كما تشاء من المرات.
+Alle Orte und alle vier Möbelpakete, für immer.|All places and all four furniture packs, forever.|Bütün yerler ve dört mobilya paketinin hepsi, sonsuza dek.|Todos los lugares y los cuatro paquetes de muebles, para siempre.|كل الأماكن وكل حزم الأثاث الأربع، إلى الأبد.
+Kaufen kannst du das in der LiyaVille-App im Meta Store.|You can buy this in the LiyaVille app from the Meta Store.|Bunu Meta Store'daki LiyaVille uygulamasında satın alabilirsin.|Puedes comprarlo en la app LiyaVille de la Meta Store.|يمكنك شراء هذا في تطبيق LiyaVille من متجر Meta.
+Das kostet echtes Geld. Bist du noch nicht erwachsen? Dann frag zuerst deine Eltern.|This costs real money. Not an adult yet? Then ask your parents first.|Bu gerçek paraya mal olur. Henüz yetişkin değil misin? Önce ailene sor.|Esto cuesta dinero real. ¿Aún no eres adulto? Pregunta antes a tus padres.|هذا يكلف مالًا حقيقيًا. لست بالغًا بعد؟ اسأل والديك أولًا.
+Alles, was dir fehlt, kostet einzeln {}.|Everything you are missing costs {} separately.|Eksik olan her şey tek tek {} tutar.|Todo lo que te falta cuesta {} por separado.|كل ما ينقصك يكلف {} بشكل منفصل.
+Oder alles auf einmal:|Or everything at once:|Ya da hepsi birden:|O todo de una vez:|أو الكل دفعة واحدة:
+Das Kaufen hat nicht geklappt. Es wurde nichts freigeschaltet.|The purchase did not work. Nothing was unlocked.|Satın alma olmadı. Hiçbir şey açılmadı.|La compra no ha funcionado. No se ha desbloqueado nada.|لم ينجح الشراء. لم يُفتح أي شيء.
+Gekauft! Das gehört jetzt für immer dir.|Bought! This is yours forever now.|Satın alındı! Artık sonsuza dek senin.|¡Comprado! Ahora es tuyo para siempre.|تم الشراء! أصبح هذا لك إلى الأبد.
+Käufe gibt es nur in der App aus dem Store. Bist du mit dem Internet verbunden?|Purchases are only available in the store app. Are you connected to the internet?|Satın alma yalnızca mağazadaki uygulamada var. İnternete bağlı mısın?|Las compras solo están en la app de la tienda. ¿Tienes conexión a internet?|المشتريات متاحة فقط في تطبيق المتجر. هل أنت متصل بالإنترنت؟
+Deine Käufe sind wieder da.|Your purchases are back.|Satın aldıkların geri geldi.|Tus compras han vuelto.|عادت مشترياتك.
+Keine früheren Käufe gefunden.|No earlier purchases found.|Önceki satın alım bulunamadı.|No se han encontrado compras anteriores.|لم يُعثر على مشتريات سابقة.
+Alles ist offen|Everything is open|Her şey açık|Todo está abierto|كل شيء مفتوح
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}
