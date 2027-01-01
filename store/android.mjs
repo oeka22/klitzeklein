@@ -6,6 +6,8 @@ const ziel=process.argv[2];if(!['meta','play'].includes(ziel)){console.error('me
 const hier=path.dirname(fileURLToPath(import.meta.url)),spiel=path.dirname(hier),lade=createRequire(import.meta.url),meta=ziel==='meta';
 const{TwaManifest,TwaGenerator,ConsoleLog}=lade(meta?'@meta-quest/bubblewrap-core':'@bubblewrap/core');
 const v=JSON.parse(fs.readFileSync(path.join(hier,'version.json'),'utf8')),host='oeka22.github.io',weg='/klitzeklein/';
+/* Käufe gehen nur mit der App-Nummer aus dem Meta-Dashboard (steht dort in der Adresse), ohne sie entsteht ein Paket ohne Kauffunktion */
+const kauf=meta&&/^\d{10,}$/.test(v.metaAppId||'');if(meta&&!kauf)console.warn('Achtung: metaAppId fehlt in version.json, Paket ohne Kauffunktion');
 /* Symbole kommen aus dem Ordner symbol/, nicht aus dem Netz */
 const srv=http.createServer((q,r)=>{const f=path.join(spiel,'symbol',path.basename(q.url));if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type','image/png');r.end(fs.readFileSync(f))});
 await new Promise(o=>srv.listen(0,'127.0.0.1',o));const bild=n=>`http://127.0.0.1:${srv.address().port}/${n}.png`;
@@ -14,7 +16,7 @@ const{fetchUtils}=lade((meta?'@meta-quest/bubblewrap-core':'@bubblewrap/core')+'
 const m=new TwaManifest({packageId:'io.github.oeka22.klitzeklein',host,name:'LiyaVille',launcherName:'LiyaVille',display:meta?'standalone':'fullscreen',
  themeColor:'#8fd8ee',themeColorDark:'#4a1f45',navigationColor:'#8fd8ee',navigationColorDark:'#4a1f45',navigationDividerColor:'#8fd8ee',navigationDividerColorDark:'#4a1f45',backgroundColor:'#8fd8ee',
  startUrl:weg+(meta?'?app=quest':'?app=android'),iconUrl:bild('symbol-512'),maskableIconUrl:bild('symbol-maskierbar-512'),splashScreenFadeOutDuration:300,enableNotifications:false,enableSiteSettingsShortcut:!meta,
- appVersion:v.name,appVersionCode:v.nummer,shortcuts:[],generatorApp:'bubblewrap-cli',webManifestUrl:`https://${host}${weg}manifest.webmanifest`,fullScopeUrl:`https://${host}${weg}`,fallbackType:'customtabs',features:{},orientation:'default',signingKey:{path:'',alias:''},
+ appVersion:v.name,appVersionCode:v.nummer,shortcuts:[],generatorApp:'bubblewrap-cli',webManifestUrl:`https://${host}${weg}manifest.webmanifest`,fullScopeUrl:`https://${host}${weg}`,fallbackType:'customtabs',features:kauf?{horizonBilling:{enabled:true}}:{},alphaDependencies:{enabled:kauf},...(kauf?{applicationId:v.metaAppId}:{}),orientation:'default',signingKey:{path:'',alias:''},
  isMetaQuest:meta,horizonOSAppMode:'immersive',minSdkVersion:meta?32:23});
 const fehler=m.validate();if(fehler)throw Error(fehler);
 const o=path.join(hier,'bau',ziel);fs.rmSync(o,{recursive:true,force:true});fs.mkdirSync(o,{recursive:true});await new TwaGenerator().createTwaProject(o,m,new ConsoleLog('store'));srv.close();
