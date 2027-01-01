@@ -55,7 +55,8 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Symbole, Tasten, Ort betreten in der Brille | `brillensymbole brillensicht greifen` |
 | Strahl, Hervorheben in der Brille (`ziel.js`) | `ziel greifen brillensicht brillensymbole karte` |
 | Merkspiele | `rollen merkbrille neu` |
-| Malen | `malen brillenmalen` |
+| Malen | `malen brillenmalen betreten` |
+| Betreten, Laufen und Mitdrehen, Sterne in der Brille | `betreten vr brillendrehen greifen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
 | Schneefestung, Schneeballschlacht | `festung winterspiele karte` |
 | Skispringen, Eislauf, Curling, Rekorde | `winterspiele karte admin` |
@@ -194,6 +195,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Geschäfte künftig auf zwei Stockwerken statt alles auf einer Ebene, die Treppenräume sind Verkaufsraum (29.12. gewünscht, zuerst Tierladen). Zimmer mit Treppe: `stiege:1` in `RT`, unten und oben in derselben Spalte (`istFlur`). Unter die Treppe passen niedrige Regale, Treppenfuß rechts und Treppenende links frei lassen
 - Aufgaben müssen immer lösbar sein: Gesuchtes nur dort verstecken, wo man es von vorn sieht (`vonVorn`), Verschwundenes kommt wieder (`auftragHeil`), „Tipp“ zeigt das Zimmer (`suchTipp`), nach `suchSek` funkelt es von selbst
 - Bei jedem Umbau bleiben alle bisherigen Funktionen erhalten (29.12.): vorher und nachher vergleichen, was man dort benutzen, übernehmen und finden kann, und in `tests/gastro.mjs` (Liste `SOLL`) festhalten
+- Gefundene Sterne sind groß und wirken wie auf den Rutschen (`sternNehmen`, `spFang(weltF,…)`), Sterne und Münzen stehen in der Brille dauerhaft über den drei Knöpfen (`standB`, 1.1.2027)
+- Brille: Jeden Raum betritt man an der vorderen Wand, Blick hinein (`vornRein`). Wer beim Laufen zur Seite schaut, wird sanft in diese Richtung gedreht (`blickDrehen`, `blickDreh` im Admin-Menü). An Tafel und Staffelei steht man 1,8 Meter entfernt und malt mit dem Strahl (`malFern`)
+- Verwaltung: „Für alle speichern“ schreibt `config.json` und `eigene-toene.json` direkt ins Repository (`fuerAlle` in admin.html). Der GitHub-Schlüssel liegt nur im Browser des Besitzers (`klitzeklein-github`), nie im Code oder in `config.json`. Deshalb vor Änderungen an diesen Dateien immer erst `git pull`
 - Die Dachfiguren der Landkarte stehen auch auf den großen Häusern (`motivBau`, `HS.dachfigur`, 29.12.)
 - Nach einem Spiel landet man dort, wo man es gestartet hat (`spHer`)
 - Polizeistation (31.12. gewünscht, Vorbild Spielwelten wie Toca Boca, nichts nachgebaut): unten Wache, Empfang mit Treppe, Garage mit Hundestaffel, oben Zellen, Leitstelle, Spurenlabor. Voll eingerichtet, freundlich, nie bedrohlich. Türen (Tiefe 0,65 bis 1,75) und Treppenenden frei lassen, der Test `polizei` prüft alle Wege
