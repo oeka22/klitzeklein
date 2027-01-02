@@ -1670,6 +1670,7 @@ Suche den Laden der App …|Looking for the app store …|Uygulama mağazası ar
 Laden gefunden. Preise: {} von {}.|Store found. Prices: {} of {}.|Mağaza bulundu. Fiyatlar: {} / {}.|Tienda encontrada. Precios: {} de {}.|تم العثور على المتجر. الأسعار: {} من {}.
 Hier gibt es keinen Laden. Das geht nur in der App aus dem Store.|There is no store here. This only works in the app from the store.|Burada mağaza yok. Bu yalnızca mağazadaki uygulamada çalışır.|Aquí no hay tienda. Solo funciona en la app de la tienda.|لا يوجد متجر هنا. يعمل هذا فقط في التطبيق من المتجر.
 Zur Karte|To the map|Haritaya|Al mapa|إلى الخريطة
+Kostüm finden|Find costume|Kostümü bul|Busca el disfraz|ابحث عن الزي
 Oma {}|Grandma {}|{} Nine|Abuela {}|الجدة {}
 Frau {}|Ms {}|{} Hanım|Señora {}|السيدة {}
 Herr {}|Mr {}|{} Bey|Señor {}|السيد {}

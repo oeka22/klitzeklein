@@ -55,6 +55,7 @@ Tests nie parallel starten, alle nutzen Port 8099. `CHROME=/pfad/zu/chrome` nimm
 | Symbole, Tasten, Ort betreten in der Brille | `brillensymbole brillensicht greifen` |
 | Strahl, Hervorheben in der Brille (`ziel.js`) | `ziel greifen brillensicht brillensymbole karte` |
 | Merkspiele | `rollen merkbrille neu` |
+| Abstand zwischen Figuren, Laufwege, Sitzplätze | `abstand welt aufgaben tiere leben fahrstuhl` |
 | Malen | `malen brillenmalen betreten` |
 | Betreten, Laufen und Mitdrehen, Sterne in der Brille | `betreten vr brillendrehen greifen` |
 | Rutschen, Bob, Rodel | `bahnen karte` |
@@ -198,6 +199,9 @@ Manchmal wackelig (Zufall oder langsamer Rechner): Torwart in `brillenspiele`, A
 - Aufgaben müssen immer lösbar sein: Gesuchtes nur dort verstecken, wo man es von vorn sieht (`vonVorn`), Verschwundenes kommt wieder (`auftragHeil`), „Tipp“ zeigt das Zimmer (`suchTipp`), nach `suchSek` funkelt es von selbst
 - Bei jedem Umbau bleiben alle bisherigen Funktionen erhalten (29.12.): vorher und nachher vergleichen, was man dort benutzen, übernehmen und finden kann, und in `tests/gastro.mjs` (Liste `SOLL`) festhalten
 - Echtes Geld (1.1.2027, Preisliste vom Nutzer): `kauf.js`. Gratis sind Zuhause, Supermarkt, Kaufhaus, Tierladen, Polizei, Fußballplatz, Strand, Winterplatz, der Garten kostet Sterne. Produktkennungen nie ändern, sie stehen im Store. Ausgeschaltet (`kauf.an` fehlt in `config.json`) ist alles offen. Erst einschalten, wenn der Kauf in der App geprüft ist, vorher dem Store-Thread Bescheid geben (Datenschutzseite). Probekauf nur auf dem eigenen Gerät: `kaufTest()`, in der Brille siebenmal auf den Schriftzug der Karten-Auswahl (die Store-App ist eine reine Brillen-App, nach „Brille beenden“ gibt es dort vermutlich kein Fenster). Neuer Ort: entscheiden, ob er zu einem Paket gehört (`PRODUKTE`). Ob ein Ort betreten werden darf, sagt `offenDa(k)`, das Kauffenster öffnet `geldTor(k)`. Preise nie selbst hinschreiben, sie kommen aus dem Laden (`plan` gilt nur für die Probe)
+- Figuren überschneiden sich nie und gehen nie durch andere hindurch (2.1.2027): Abschnitt „Figuren halten Abstand“ in `index.html` (`ausweichen`, `platzMachen`, `entzerren`, `freiPlatz`), auf Treppen immer nur einer. Sitzplätze nebeneinander mindestens 0,69 auseinander, `abstand` prüft alles
+- Merkspiele in der Brille: einen Meter weiter weg als früher (`merkFern`), die Tafel bleibt nah
+- Ausnahme von „ohne Text“: Fehlt die Berufskleidung, steht kurz „Kostüm finden“ neben dem Symbol (2.1.2027)
 - Gefundene Sterne sind groß und wirken wie auf den Rutschen (`sternNehmen`, `spFang(weltF,…)`), Sterne und Münzen stehen in der Brille dauerhaft über den drei Knöpfen (`standB`, 1.1.2027)
 - Brille: Jeden Raum betritt man an der vorderen Wand, Blick hinein (`vornRein`). Wer beim Laufen zur Seite schaut, wird sanft in diese Richtung gedreht (`blickDrehen`, `blickDreh` im Admin-Menü). An Tafel und Staffelei steht man 1,8 Meter entfernt und malt mit dem Strahl (`malFern`)
 - Verwaltung: „Für alle speichern“ schreibt `config.json` und `eigene-toene.json` direkt ins Repository (`fuerAlle` in admin.html). Der GitHub-Schlüssel liegt nur im Browser des Besitzers (`klitzeklein-github`), nie im Code oder in `config.json`. Deshalb vor Änderungen an diesen Dateien immer erst `git pull`
